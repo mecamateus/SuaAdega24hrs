@@ -33,7 +33,7 @@ export function FormProduto({ produto, categorias }: { produto?: Produto & { ati
       className="grid gap-5 lg:grid-cols-[200px_1fr]"
     >
       {produto && <input type="hidden" name="id" value={produto.id} />}
-      <label className="group relative grid aspect-square cursor-pointer place-items-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.03] hover:bg-white/[0.06]">
+      <label className="group relative mx-auto grid aspect-square w-full max-w-[200px] cursor-pointer place-items-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.03] hover:bg-white/[0.06]">
         {previa ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={previa} alt="" className="h-full w-full object-contain p-3" />
