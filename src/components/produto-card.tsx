@@ -5,7 +5,7 @@ import { ImagemProduto } from "./imagem-produto";
 import { Stepper } from "./loja/gaveta-carrinho";
 import { useCarrinho } from "@/lib/carrinho";
 import { reais } from "@/lib/formatar";
-import { precoFinal, type Produto } from "@/lib/tipos";
+import { avisoPromocao, precoFinal, type Produto } from "@/lib/tipos";
 
 export function ProdutoCard({ produto, categoriaSlug }: { produto: Produto; categoriaSlug?: string }) {
   const { itens, adicionar, alterar } = useCarrinho();
@@ -37,7 +37,11 @@ export function ProdutoCard({ produto, categoriaSlug }: { produto: Produto; cate
           <div className="leading-tight">
             {produto.preco_promocional != null && <div className="text-[11px] text-white/35 line-through">{reais(produto.preco)}</div>}
             <div className="font-display text-lg font-semibold tracking-tight">{reais(precoFinal(produto))}</div>
-            {ultimas && <div className="text-[10px] text-orange-300/90">Últimas {produto.estoque}</div>}
+            {avisoPromocao(produto.promocao) && !esgotado ? (
+              <div className="text-[10px] text-marca/90">{avisoPromocao(produto.promocao)}</div>
+            ) : (
+              ultimas && <div className="text-[10px] text-orange-300/90">Últimas {produto.estoque}</div>
+            )}
             {esgotado && <div className="text-[10px] text-white/50">Esgotado</div>}
           </div>
           {noCarrinho > 0 ? (

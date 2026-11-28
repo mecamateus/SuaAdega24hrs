@@ -1,4 +1,4 @@
-import { Activity, Boxes, ClipboardList, LayoutDashboard, Store, Truck, Warehouse } from "lucide-react";
+import { BadgePercent, Activity, Boxes, ClipboardList, LayoutDashboard, Store, Truck, Warehouse } from "lucide-react";
 import { CascaPainel } from "@/components/painel/casca";
 import { SinoAlertas } from "@/components/painel/alertas";
 import { listarAlertas, vistoEm } from "@/lib/alertas";
@@ -19,6 +19,7 @@ export default async function MatrizLayout({ children }: LayoutProps<"/matriz">)
     { href: "/matriz/atividade", rotulo: "Atividade das filiais", icone: <Activity /> },
     { href: "/matriz/reposicao", rotulo: "Reposição", icone: <Truck />, contador: pendentes },
     { href: "/matriz/estoque", rotulo: "Estoque", icone: <Warehouse /> },
+    { href: "/matriz/promocoes", rotulo: "Promoções", icone: <BadgePercent /> },
     { href: "/matriz/pedidos", rotulo: "Pedidos", icone: <ClipboardList /> },
     { href: "/admin", rotulo: "Entrar numa filial", icone: <Boxes /> },
   ];

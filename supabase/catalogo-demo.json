@@ -154,7 +154,6 @@
       "pack": 12,
       "gelada": true,
       "preco": 64.9,
-      "promo": 59.9,
       "estoque": 30,
       "min": 6,
       "destaque": true,
@@ -2217,6 +2216,200 @@
       "min": 15,
       "marca": "Halls",
       "sku": "SNK-022"
+    }
+  ],
+  "promocoes": [
+    {
+      "produto": "Heineken Lata 350ml — Pack 12",
+      "preco": 59.9,
+      "quantidade": 120,
+      "vendidas": 38,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Heineken Long Neck 330ml",
+      "preco": 6.49,
+      "quantidade": 200,
+      "vendidas": 64,
+      "dias": 5,
+      "filial": null
+    },
+    {
+      "produto": "Skol Pilsen Lata 269ml",
+      "preco": 2.59,
+      "quantidade": 300,
+      "vendidas": 241,
+      "dias": 3,
+      "filial": null
+    },
+    {
+      "produto": "Corona Extra Long Neck 330ml",
+      "preco": 6.99,
+      "quantidade": 60,
+      "vendidas": 12,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Amstel Lata 350ml",
+      "preco": 3.79,
+      "quantidade": 150,
+      "vendidas": 40,
+      "dias": null,
+      "filial": null
+    },
+    {
+      "produto": "Eisenbahn Unfiltered Lata 350ml",
+      "preco": 4.99,
+      "quantidade": 60,
+      "vendidas": 18,
+      "dias": 7,
+      "filial": "savassi"
+    },
+    {
+      "produto": "Vodka Smirnoff 998ml",
+      "preco": 39.9,
+      "quantidade": 30,
+      "vendidas": 9,
+      "dias": 10,
+      "filial": null
+    },
+    {
+      "produto": "Gin Gordon's London Dry 750ml",
+      "preco": 69.9,
+      "quantidade": 10,
+      "vendidas": 3,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Campari 998ml",
+      "preco": 52.9,
+      "quantidade": 12,
+      "vendidas": 10,
+      "dias": 5,
+      "filial": "pampulha"
+    },
+    {
+      "produto": "Whisky Johnnie Walker Black Label 1L",
+      "preco": 179.9,
+      "quantidade": 6,
+      "vendidas": 2,
+      "dias": 14,
+      "filial": null
+    },
+    {
+      "produto": "Pérgola Tinto Suave 1L",
+      "preco": 24.9,
+      "quantidade": 30,
+      "vendidas": 11,
+      "dias": null,
+      "filial": null
+    },
+    {
+      "produto": "Espumante Francisco de Aguirre VFA Brut 750ml",
+      "preco": 49.9,
+      "quantidade": 10,
+      "vendidas": 4,
+      "dias": 10,
+      "filial": null
+    },
+    {
+      "produto": "Chandon Brut Rosé 750ml",
+      "preco": 99.9,
+      "quantidade": 6,
+      "vendidas": 1,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Beats Senses Lata 269ml",
+      "preco": 5.49,
+      "quantidade": 100,
+      "vendidas": 73,
+      "dias": 3,
+      "filial": null
+    },
+    {
+      "produto": "Jack Daniel's & Coca-Cola Lata 350ml",
+      "preco": 10.9,
+      "quantidade": 40,
+      "vendidas": 15,
+      "dias": 7,
+      "filial": "centro"
+    },
+    {
+      "produto": "Monster Energy 473ml",
+      "preco": 8.99,
+      "quantidade": 60,
+      "vendidas": 22,
+      "dias": 5,
+      "filial": null
+    },
+    {
+      "produto": "Red Bull Melancia 250ml",
+      "preco": 8.99,
+      "quantidade": 40,
+      "vendidas": 7,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Guaraná Antarctica Lata 269ml",
+      "preco": 2.99,
+      "quantidade": 60,
+      "vendidas": 30,
+      "dias": null,
+      "filial": null
+    },
+    {
+      "produto": "Pepsi 2L",
+      "preco": 7.49,
+      "quantidade": 30,
+      "vendidas": 26,
+      "dias": 4,
+      "filial": null
+    },
+    {
+      "produto": "Gelo em Cubos 5kg",
+      "preco": 12.9,
+      "quantidade": 40,
+      "vendidas": 12,
+      "dias": null,
+      "filial": null
+    },
+    {
+      "produto": "Carvão Vegetal 5kg",
+      "preco": 24.9,
+      "quantidade": 15,
+      "vendidas": 5,
+      "dias": 7,
+      "filial": "pampulha"
+    },
+    {
+      "produto": "Ruffles Original 115g",
+      "preco": 9.99,
+      "quantidade": 30,
+      "vendidas": 8,
+      "dias": 7,
+      "filial": null
+    },
+    {
+      "produto": "Pringles Creme e Cebola 104g",
+      "preco": 13.9,
+      "quantidade": 20,
+      "vendidas": 6,
+      "dias": 5,
+      "filial": null
+    },
+    {
+      "produto": "Chocolate Lacta Laka 80g",
+      "preco": 5.99,
+      "quantidade": 40,
+      "vendidas": 15,
+      "dias": 7,
+      "filial": null
     }
   ]
 }

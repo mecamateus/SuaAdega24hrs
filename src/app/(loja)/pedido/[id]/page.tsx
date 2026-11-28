@@ -16,7 +16,7 @@ function mensagemWhatsApp(p: Pedido, loja: Loja, link: string) {
     `*Pedido #${p.numero}* — pagamento aprovado (${p.forma_pagamento === "pix" ? "Pix" : p.forma_pagamento === "nupay" ? "NuPay" : "cartão"}) ✅`,
     `Status: *em preparação*`,
     "",
-    ...p.itens.map((i) => `• ${i.quantidade}× ${i.nome}${i.gelada ? " (gelada)" : ""} — ${reais(i.preco_unitario * i.quantidade)}`),
+    ...p.itens.map((i) => `• ${i.quantidade}× ${i.nome}${i.gelada ? " (gelada)" : ""}${i.promocao_id ? " (promoção)" : ""} — ${reais(i.preco_unitario * i.quantidade)}`),
     "",
     `Subtotal: ${reais(p.subtotal)}`,
     ...(p.taxa_entrega ? [`Entrega: ${reais(p.taxa_entrega)}`] : []),

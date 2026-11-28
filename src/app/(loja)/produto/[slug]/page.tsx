@@ -59,6 +59,12 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
             <span className="font-display text-4xl font-semibold tracking-tight">{reais(precoFinal(p))}</span>
             {p.preco_promocional != null && <span className="text-white/35 line-through">{reais(p.preco)}</span>}
           </div>
+          {p.promocao && (
+            <p className="mt-3 rounded-2xl bg-marca/10 px-3 py-2 text-sm text-marca">
+              Promoção: {reais(p.promocao.preco)} nas próximas {p.promocao.restantes} unidades
+              {p.promocao.fim && ` até ${new Date(p.promocao.fim).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" })}`}. Depois volta para {reais(p.preco)}.
+            </p>
+          )}
           <p className={`mt-1.5 flex items-center gap-1.5 text-sm ${p.estoque > 0 ? "text-emerald-300/90" : "text-red-300"}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${p.estoque > 0 ? "bg-emerald-400" : "bg-red-400"}`} />
             {p.estoque > 0 ? `${p.estoque} em estoque agora` : "Esgotado no momento"}
