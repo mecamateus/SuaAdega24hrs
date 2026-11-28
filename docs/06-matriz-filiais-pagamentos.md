@@ -12,8 +12,8 @@
 | Perfil | Onde | O que faz |
 |---|---|---|
 | Cliente | loja online (`/`, `/f/<slug>`) | escolhe a filial, monta o carrinho, paga (Pix, cartão, NuPay) e o pedido abre no WhatsApp da filial |
-| Admin da filial (`admin_filial`, `membros.loja_id` = filial) | `/admin`, `/pdv` | pedidos, estoque, lançamento manual, pedido de reposição à matriz, configurações da filial |
-| Admin da matriz (`admin_matriz`/`dono`, `membros.loja_id` nulo) | `/matriz` (+ qualquer `/admin`) | visão de todas as filiais, cadastro de filiais, aprovação/envio de reposição, estoque da rede |
+| Admin da filial (`admin_filial`, `membros.loja_id` = filial) | `/admin`, `/pdv` | pedidos, estoque, compras locais com nota (e cadastro de produto novo), perdas/ajustes, reposição da matriz, configurações |
+| Admin da matriz (`admin_matriz`/`dono`, `membros.loja_id` nulo) | `/matriz` (+ qualquer `/admin`) | visão de todas as filiais, atividade das filiais (compras com nota, perdas, ajustes), cadastro de filiais, reposição, estoque da rede |
 
 A RLS (`pode_na_loja`, `eh_matriz`) garante no banco que a equipe de uma filial só enxerga e altera a própria filial.
 
@@ -24,7 +24,23 @@ A RLS (`pode_na_loja`, `eh_matriz`) garante no banco que a equipe de uma filial 
 3. Filial confirma o recebimento (`receber_solicitacao`) — entra no estoque da filial, status **recebida**.
    A matriz pode **recusar**; a filial pode **cancelar** enquanto estiver pendente.
 
-Lançamento manual (entrada de fornecedor, perda, saída, ajuste): `movimentar_estoque(p_loja, …)`. Tudo gera histórico em `movimentacoes_estoque`.
+## Compras locais (filial compra de fornecedor da região)
+
+- Tela **Compras locais** no painel da filial (`/admin/compras`), função `registrar_compra`.
+- **Nota fiscal obrigatória**: foto da nota, PDF ou foto do cupom (JPG/PNG/WEBP/PDF, até 4 MB; fotos são reduzidas no celular antes do envio).
+  O servidor confere o tipo pelo conteúdo do arquivo. Fica no Storage privado `notas-fiscais/<empresa>/<filial>/…`;
+  só a filial dona e a matriz abrem (link assinado de 5 minutos).
+- Na mesma compra a filial pode **cadastrar produto novo** (nome, categoria, preço de venda, custo…). Ele ganha SKU `LOC-XXX-nnn`
+  e fica **exclusivo daquela filial** (aparece só na loja online dela; na matriz aparece marcado como “local”).
+- A filial **não lança entrada direta**: mercadoria só entra por compra com nota ou por reposição da matriz.
+  Perda, saída avulsa e ajuste de inventário continuam manuais, com **motivo obrigatório**.
+
+## Transparência para a matriz
+
+`/matriz/atividade`: compras locais com a nota, produtos novos, perdas (com valor), ajustes, saídas e reposições de todas as filiais,
+com filtro por filial e por tipo. A visão geral da matriz mostra o resumo dos últimos 7 dias. View SQL: `atividade_rede`.
+
+Lançamento manual: `movimentar_estoque(p_loja, …)` (entrada direta só na matriz). Tudo gera histórico em `movimentacoes_estoque`.
 
 ## Pagamento online
 

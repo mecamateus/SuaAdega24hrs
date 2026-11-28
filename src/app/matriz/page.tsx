@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { escolherLojaPainel } from "@/app/actions/sessao";
 import { exigirMatriz } from "@/lib/auth";
-import { listarLojas, listarPedidos, listarSolicitacoes, resumir, saldosPorLoja } from "@/lib/dados";
+import { listarCompras, listarLojas, listarPedidos, listarSolicitacoes, movimentacoes, resumir, saldosPorLoja } from "@/lib/dados";
 import { reais } from "@/lib/formatar";
 import { AutoAtualizar } from "@/components/painel/auto-atualizar";
 import { BarrasDias, Indicador, Painel, Titulo } from "@/components/painel/ui";
@@ -10,7 +10,16 @@ export const metadata = { title: "Matriz — visão geral" };
 
 export default async function MatrizHome() {
   await exigirMatriz();
-  const [lojas, pedidos, solicitacoes, saldos] = await Promise.all([listarLojas(), listarPedidos({ desdeDias: 7, limite: 5000 }), listarSolicitacoes(), saldosPorLoja()]);
+  const [lojas, pedidos, solicitacoes, saldos, compras, movs] = await Promise.all([
+    listarLojas(),
+    listarPedidos({ desdeDias: 7, limite: 5000 }),
+    listarSolicitacoes(),
+    saldosPorLoja(),
+    listarCompras({ desdeDias: 7 }),
+    movimentacoes(null, 300, { semVendas: true, desdeDias: 7 }),
+  ]);
+  const perdas = movs.filter((m) => m.tipo === "perda").reduce((t, m) => t - m.quantidade, 0);
+  const novos = compras.flatMap((c) => c.itens.filter((i) => i.produto_novo)).length;
   const filiais = lojas.filter((l) => l.tipo === "filial");
   const geral = resumir(pedidos);
   const porFilial = filiais.map((l) => {
@@ -40,6 +49,16 @@ export default async function MatrizHome() {
         <Indicador rotulo="Últimos 7 dias" valor={reais(geral.semana.faturamento)} detalhe={`${geral.semana.pedidos} pedidos`} />
         <Indicador rotulo="Reposições pendentes" valor={String(pendentes.length)} detalhe={`${emTransito} em trânsito`} href="/matriz/reposicao" />
       </div>
+
+      <Link href="/matriz/atividade" className="vidro-leve flex flex-wrap items-center gap-x-6 gap-y-1 rounded-2xl px-4 py-3 text-sm transition hover:bg-white/[0.06]">
+        <span className="font-medium">Filiais nos últimos 7 dias</span>
+        <span className="text-suave">
+          {compras.length} compras locais · <span className="text-white">{reais(compras.reduce((t, c) => t + c.valor_total, 0))}</span>
+        </span>
+        <span className="text-suave">{novos} produtos novos cadastrados</span>
+        <span className={perdas ? "text-red-300" : "text-suave"}>{perdas} un. de perda</span>
+        <span className="ml-auto text-xs text-marca">ver atividade →</span>
+      </Link>
 
       <div className="grid gap-6 xl:grid-cols-[1fr_1.2fr]">
         <Painel titulo="Faturamento da rede · 7 dias">

@@ -16,7 +16,7 @@ export interface ProdutoSimples {
   matriz?: number;
 }
 
-function Busca({ produtos, onEscolher, placeholder }: { produtos: ProdutoSimples[]; onEscolher: (p: ProdutoSimples) => void; placeholder: string }) {
+export function Busca({ produtos, onEscolher, placeholder }: { produtos: ProdutoSimples[]; onEscolher: (p: ProdutoSimples) => void; placeholder: string }) {
   const [q, setQ] = useState("");
   const achados = useMemo(() => {
     const t = normalizar(q.trim());
@@ -55,8 +55,11 @@ function Busca({ produtos, onEscolher, placeholder }: { produtos: ProdutoSimples
   );
 }
 
-/** Entrada manual (nota do fornecedor), perda, saída avulsa ou ajuste de inventário */
-export function FormMovimentacao({ lojaId, produtos }: { lojaId: string; produtos: ProdutoSimples[] }) {
+/**
+ * Lançamento manual. Na filial: perda, saída avulsa e ajuste (com motivo) — entrada de mercadoria
+ * só pela compra com nota. Na matriz: também a entrada do fornecedor.
+ */
+export function FormMovimentacao({ lojaId, produtos, permitirEntrada = false }: { lojaId: string; produtos: ProdutoSimples[]; permitirEntrada?: boolean }) {
   const [pendente, iniciar] = useTransition();
   const [msg, setMsg] = useState<Msg>(null);
   const [produto, setProduto] = useState<ProdutoSimples | null>(null);
@@ -84,15 +87,15 @@ export function FormMovimentacao({ lojaId, produtos }: { lojaId: string; produto
         <Busca produtos={produtos} onEscolher={setProduto} placeholder="Buscar produto por nome ou SKU…" />
       )}
       <div className="grid grid-cols-[1fr_100px] gap-3">
-        <select name="tipo" className="campo text-sm" defaultValue="entrada">
-          <option value="entrada">Entrada (compra / fornecedor)</option>
+        <select name="tipo" className="campo text-sm" defaultValue={permitirEntrada ? "entrada" : "perda"}>
+          {permitirEntrada && <option value="entrada">Entrada (compra / fornecedor)</option>}
           <option value="perda">Perda / quebra / vencido</option>
           <option value="saida">Saída avulsa</option>
           <option value="ajuste">Ajuste de inventário (±)</option>
         </select>
         <input name="quantidade" type="number" required placeholder="Qtd." className="campo text-sm" />
       </div>
-      <input name="observacao" placeholder="Nota fiscal, fornecedor, motivo…" className="campo text-sm" />
+      <input name="observacao" required={!permitirEntrada} minLength={3} placeholder={permitirEntrada ? "Nota fiscal, fornecedor, motivo…" : "Motivo (obrigatório) — fica visível para a matriz"} className="campo text-sm" />
       <button disabled={pendente || !produto} className="w-full rounded-full bg-marca py-2.5 text-sm font-semibold text-black disabled:opacity-40">
         {pendente ? "Registrando…" : "Registrar movimentação"}
       </button>

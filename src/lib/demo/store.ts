@@ -1,7 +1,7 @@
 import "server-only";
 import demo from "../../../supabase/catalogo-demo.json";
 import { saldoDemo } from "./saldo";
-import type { Endereco, FormaPagamento, Loja, Pedido, Produto, Solicitacao, StatusPedido, TipoMovimentacao } from "../tipos";
+import type { Compra, Endereco, FormaPagamento, Loja, Pedido, Produto, ProdutoNovo, Solicitacao, StatusPedido, TipoMovimentacao, TipoNota } from "../tipos";
 
 /**
  * Banco em memória usado quando o Supabase não está configurado (demonstração no Vercel).
@@ -21,6 +21,7 @@ export interface Movimentacao {
   saldo_apos: number;
   observacao: string | null;
   created_at: string;
+  compra_id?: string | null;
 }
 
 interface Banco {
@@ -31,7 +32,9 @@ interface Banco {
   pedidos: Pedido[];
   solicitacoes: Solicitacao[];
   movs: Movimentacao[];
-  seq: { pedido: number; solicitacao: number; mov: number };
+  compras: Compra[];
+  notas: Map<string, { tipo: TipoNota; dados: Buffer | null; url?: string }>;
+  seq: { pedido: number; solicitacao: number; mov: number; compra: number };
 }
 
 function produtosDemo() {
@@ -98,7 +101,7 @@ function criarBanco(): Banco {
     }
     estoque.set(l.id, m);
   }
-  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], seq: { pedido: 1000, solicitacao: 100, mov: 1 } };
+  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
 
   // Histórico de exemplo: pedidos dos últimos 7 dias em cada filial
   const r = rng(42);
@@ -173,6 +176,37 @@ function criarBanco(): Banco {
   nova("centro", baixos("centro", 3), "recebida", 50, "Reposição semanal");
   nova("pampulha", baixos("pampulha", 2), "enviada", 5, "Fim de semana com jogo no Mineirão");
   nova("savassi", baixos("savassi", 4), "pendente", 1, "Acabando antes da sexta");
+
+  // Compras locais de exemplo (com nota) e algumas perdas — o que a matriz acompanha
+  const exemplo = (loja: string, horas: number, fornecedor: string, nota: string, itens: { id?: string; novo?: ProdutoNovo; q: number; custo: number }[]) => {
+    const quando = new Date(agora - horas * 3600000).toISOString();
+    const c = registrarCompraInterno(db, loja, { fornecedor, fornecedor_cnpj: null, numero_nota: nota, data_compra: quando.slice(0, 10), observacao: null, nota_tipo: "image/png" }, itens.map((i) => ({ produto_id: i.id, novo: i.novo, quantidade: i.q, custo_unitario: i.custo })), quando);
+    db.notas.set(c.id, { tipo: "image/png", dados: null, url: "/demo/cupom-exemplo.png" });
+  };
+  const id = (nome: string) => produtos.find((p) => p.nome.startsWith(nome))?.id;
+  exemplo("pampulha", 30, "Atacadão Pampulha", "000.482.117", [
+    { id: id("Heineken Long Neck"), q: 24, custo: 5.2 },
+    { id: id("Gelo"), q: 20, custo: 6.5 },
+  ]);
+  exemplo("savassi", 20, "Cervejaria Verace (venda direta)", "8841", [
+    { novo: { nome: "Cerveja Artesanal Verace IPA 500ml", categoria_id: "cervejas", marca: "Verace", volume_ml: 500, teor_alcoolico: 6.5, embalagem: "garrafa", vende_gelada: true, preco: 26.9 }, q: 12, custo: 15 },
+  ]);
+  exemplo("centro", 6, "Supermercado BH", "CF-e 35261", [
+    { id: id("Coca-Cola Lata"), q: 36, custo: 3.1 },
+    { novo: { nome: "Amendoim Japonês Dori 150g", categoria_id: "snacks-chocolates", marca: "Dori", embalagem: "pacote", preco: 8.9 }, q: 20, custo: 4.4 },
+  ]);
+  const perda = (loja: string, nome: string, q: number, motivo: string, horas: number) => {
+    const pid = id(nome);
+    if (!pid) return;
+    const s = estoque.get(loja)!.get(pid)!;
+    const tira = Math.min(q, s.q);
+    if (!tira) return;
+    s.q -= tira;
+    db.movs.unshift({ id: db.seq.mov++, loja_id: loja, produto_id: pid, tipo: "perda", quantidade: -tira, saldo_apos: s.q, observacao: motivo, created_at: new Date(agora - horas * 3600000).toISOString() });
+  };
+  perda("savassi", "Heineken Long Neck", 2, "Garrafas quebradas na descarga", 9);
+  perda("pampulha", "Vinho", 1, "Rolha estourada", 26);
+  db.movs.sort((a, b) => b.created_at.localeCompare(a.created_at));
   return db;
 }
 
@@ -182,10 +216,10 @@ export const banco = () => (g.__sa24demo ??= criarBanco());
 // ---------------------------------------------------------------------
 // Leitura
 // ---------------------------------------------------------------------
-export function produtosDaLoja(lojaId: string): Produto[] {
+export function produtosDaLoja(lojaId: string, todos = false): Produto[] {
   const db = banco();
   const saldo = db.estoque.get(lojaId);
-  return db.produtos.map((p) => {
+  return db.produtos.filter((p) => todos || !p.loja_exclusiva_id || p.loja_exclusiva_id === lojaId).map((p) => {
     const s = saldo?.get(p.id);
     return { ...p, estoque: s?.q ?? 0, estoque_minimo: s?.min ?? 0 };
   });
@@ -194,18 +228,20 @@ export function produtosDaLoja(lojaId: string): Produto[] {
 // ---------------------------------------------------------------------
 // Regras (espelho das funções SQL)
 // ---------------------------------------------------------------------
-function registrar(lojaId: string, produtoId: string, tipo: TipoMovimentacao, delta: number, obs: string | null) {
-  const db = banco();
+function registrar(lojaId: string, produtoId: string, tipo: TipoMovimentacao, delta: number, obs: string | null, compraId: string | null = null, db: Banco = banco(), quando = new Date().toISOString()) {
   const m = db.estoque.get(lojaId)!;
   const s = m.get(produtoId) ?? { q: 0, min: 0 };
   if (s.q + delta < 0) throw new Error(`Saldo insuficiente de ${db.produtos.find((p) => p.id === produtoId)?.nome ?? "produto"}`);
   s.q += delta;
   m.set(produtoId, s);
-  db.movs.unshift({ id: db.seq.mov++, loja_id: lojaId, produto_id: produtoId, tipo, quantidade: delta, saldo_apos: s.q, observacao: obs, created_at: new Date().toISOString() });
+  db.movs.unshift({ id: db.seq.mov++, loja_id: lojaId, produto_id: produtoId, tipo, quantidade: delta, saldo_apos: s.q, observacao: obs, created_at: quando, compra_id: compraId });
   return s.q;
 }
 
 export function movimentar(lojaId: string, produtoId: string, tipo: "entrada" | "saida" | "perda" | "ajuste", quantidade: number, obs: string | null) {
+  const loja = banco().lojas.find((l) => l.id === lojaId);
+  if (tipo === "entrada" && loja?.tipo !== "matriz") throw new Error("Entrada de mercadoria na filial é pela compra com nota fiscal");
+  if (tipo !== "entrada" && (obs ?? "").trim().length < 3) throw new Error("Informe o motivo");
   const delta = tipo === "entrada" ? Math.abs(quantidade) : tipo === "ajuste" ? quantidade : -Math.abs(quantidade);
   return registrar(lojaId, produtoId, tipo, delta, obs);
 }
@@ -332,4 +368,65 @@ export function atualizarLoja(id: string, dados: Partial<Omit<Loja, "id" | "tipo
   const l = banco().lojas.find((x) => x.id === id);
   if (!l) throw new Error("Filial não encontrada");
   Object.assign(l, dados);
+}
+
+// ---------------------------------------------------------------------
+// Compras locais (sempre com nota)
+// ---------------------------------------------------------------------
+type DadosCompra = Pick<Compra, "fornecedor" | "fornecedor_cnpj" | "numero_nota" | "data_compra" | "observacao" | "nota_tipo">;
+type ItemEntrada = { produto_id?: string; novo?: ProdutoNovo; quantidade: number; custo_unitario: number };
+
+function registrarCompraInterno(db: Banco, lojaId: string, d: DadosCompra, itens: ItemEntrada[], quando = new Date().toISOString()) {
+  const loja = db.lojas.find((l) => l.id === lojaId);
+  if (!loja) throw new Error("Filial não encontrada");
+  if (!itens.length) throw new Error("Compra sem itens");
+  const compra: Compra = { ...d, id: `c${db.seq.compra}`, numero: db.seq.compra++, loja_id: lojaId, valor_total: 0, created_at: quando, itens: [] };
+  for (const i of itens) {
+    let pid = i.produto_id;
+    let novo = false;
+    if (i.novo) {
+      const slug = `${slugify(i.novo.nome)}-${loja.slug}`;
+      if (db.produtos.some((p) => p.id === slug)) throw new Error(`Já existe "${i.novo.nome}" nesta filial`);
+      const n = db.produtos.filter((p) => p.loja_exclusiva_id === lojaId).length + 1;
+      db.produtos.push({
+        id: slug,
+        slug,
+        nome: i.novo.nome.trim(),
+        marca: i.novo.marca || null,
+        sku: `LOC-${loja.slug.slice(0, 3).toUpperCase()}-${String(n).padStart(3, "0")}`,
+        ean: i.novo.ean || null,
+        categoria_id: i.novo.categoria_id,
+        volume_ml: i.novo.volume_ml ?? null,
+        teor_alcoolico: i.novo.teor_alcoolico ?? null,
+        embalagem: i.novo.embalagem || null,
+        vende_gelada: !!i.novo.vende_gelada,
+        retornavel: false,
+        preco: i.novo.preco,
+        preco_promocional: null,
+        imagem_url: null,
+        imagem_credito: null,
+        imagem_credito_url: null,
+        destaque: false,
+        loja_exclusiva_id: lojaId,
+      });
+      for (const [lid, m] of db.estoque) m.set(slug, { q: 0, min: lid === lojaId ? Math.max(2, Math.round(i.quantidade / 3)) : 0 });
+      pid = slug;
+      novo = true;
+    }
+    const p = db.produtos.find((x) => x.id === pid && (!x.loja_exclusiva_id || x.loja_exclusiva_id === lojaId));
+    if (!p) throw new Error("Produto inválido");
+    registrar(lojaId, p.id, "entrada", i.quantidade, `Compra local #${compra.numero} — ${d.fornecedor}`, compra.id, db, quando);
+    compra.itens.push({ produto_id: p.id, nome: p.nome, quantidade: i.quantidade, custo_unitario: i.custo_unitario, produto_novo: novo });
+    compra.valor_total += i.quantidade * i.custo_unitario;
+  }
+  compra.valor_total = Math.round(compra.valor_total * 100) / 100;
+  db.compras.push(compra);
+  return compra;
+}
+
+export function registrarCompra(lojaId: string, d: DadosCompra, itens: ItemEntrada[], arquivo: Buffer) {
+  const db = banco();
+  const c = registrarCompraInterno(db, lojaId, d, itens);
+  db.notas.set(c.id, { tipo: d.nota_tipo, dados: arquivo });
+  return c;
 }

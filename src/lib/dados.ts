@@ -3,7 +3,7 @@ import { cache } from "react";
 import { supabaseServico, supabaseServidor } from "./supabase/server";
 import { TENANT_SLUG } from "./supabase/config";
 import * as demo from "./demo/store";
-import type { Endereco, Loja, Pedido, Produto, Solicitacao, StatusPedido } from "./tipos";
+import type { Compra, Endereco, Loja, Pedido, Produto, Solicitacao, StatusPedido, TipoNota } from "./tipos";
 
 /**
  * Acesso a dados das áreas administrativas e da loja.
@@ -44,17 +44,21 @@ export const listarLojas = cache(async (): Promise<Loja[]> => {
   return (data ?? []).map((l) => lojaDoBanco(l, n(t.taxa_entrega), n(t.pedido_minimo)));
 });
 
-/** Produtos ativos com o saldo de UMA loja */
-export const produtosDaLoja = cache(async (lojaId: string): Promise<Produto[]> => {
+/**
+ * Produtos ativos com o saldo de UMA loja. Inclui os exclusivos daquela filial;
+ * `todos` traz também os exclusivos das outras filiais (visão da matriz).
+ */
+export const produtosDaLoja = cache(async (lojaId: string, todos = false): Promise<Produto[]> => {
   const sb = await supabaseServidor();
-  if (!sb) return demo.produtosDaLoja(lojaId);
+  if (!sb) return demo.produtosDaLoja(lojaId, todos);
   const t = (await tenantAtual())!;
   const [{ data: produtos }, { data: saldos }] = await Promise.all([
     sb
       .from("produtos")
-      .select("id, slug, nome, sku, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque")
+      .select("id, slug, nome, sku, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, loja_exclusiva_id")
       .eq("tenant_id", t.id)
       .eq("ativo", true)
+      .or(todos ? "id.not.is.null" : `loja_exclusiva_id.is.null,loja_exclusiva_id.eq.${lojaId}`)
       .order("nome"),
     sb.from("estoque").select("produto_id, quantidade, minimo").eq("loja_id", lojaId),
   ]);
@@ -169,17 +173,55 @@ export async function listarSolicitacoes(f: { lojaId?: string } = {}): Promise<S
   }));
 }
 
-/** Últimas movimentações de estoque de uma loja */
-export async function movimentacoes(lojaId: string, limite = 30) {
+/** Últimas movimentações de estoque (de uma loja ou da rede toda), sem as vendas */
+export async function movimentacoes(lojaId: string | null, limite = 30, opcoes: { semVendas?: boolean; desdeDias?: number } = {}) {
+  const desde = opcoes.desdeDias != null ? new Date(Date.now() - opcoes.desdeDias * 86400000).toISOString() : null;
   const sb = await supabaseServidor();
-  if (!sb) return demo.banco().movs.filter((m) => m.loja_id === lojaId).slice(0, limite);
-  const { data } = await sb
+  if (!sb)
+    return demo
+      .banco()
+      .movs.filter((m) => (!lojaId || m.loja_id === lojaId) && (!opcoes.semVendas || m.tipo !== "venda") && (!desde || m.created_at >= desde))
+      .slice(0, limite)
+      .map((m) => ({ ...m, compra_id: m.compra_id ?? null }));
+  let q = sb
     .from("movimentacoes_estoque")
-    .select("id, loja_id, produto_id, tipo, quantidade, saldo_apos, observacao, created_at")
-    .eq("loja_id", lojaId)
+    .select("id, loja_id, produto_id, tipo, quantidade, saldo_apos, observacao, created_at, compra_id")
     .order("created_at", { ascending: false })
     .limit(limite);
+  if (lojaId) q = q.eq("loja_id", lojaId);
+  if (opcoes.semVendas) q = q.neq("tipo", "venda");
+  if (desde) q = q.gte("created_at", desde);
+  const { data } = await q;
   return data ?? [];
+}
+
+/** Compras locais com nota (de uma filial ou da rede toda) */
+export async function listarCompras(f: { lojaId?: string; desdeDias?: number } = {}): Promise<Compra[]> {
+  const desde = f.desdeDias != null ? new Date(Date.now() - f.desdeDias * 86400000).toISOString() : null;
+  const sb = await supabaseServidor();
+  if (!sb)
+    return demo
+      .banco()
+      .compras.filter((c) => (!f.lojaId || c.loja_id === f.lojaId) && (!desde || c.created_at >= desde))
+      .map((c) => ({ ...c, itens: c.itens.map((i) => ({ ...i })) }))
+      .reverse();
+  let q = sb
+    .from("compras")
+    .select("id, numero, loja_id, fornecedor, fornecedor_cnpj, numero_nota, data_compra, valor_total, nota_tipo, observacao, created_at, itens_compra(produto_id, quantidade, custo_unitario, produto_novo, produtos(nome))")
+    .order("created_at", { ascending: false })
+    .limit(300);
+  if (f.lojaId) q = q.eq("loja_id", f.lojaId);
+  if (desde) q = q.gte("created_at", desde);
+  const { data } = await q;
+  return (data ?? []).map((c) => ({
+    ...c,
+    valor_total: n(c.valor_total),
+    nota_tipo: c.nota_tipo as TipoNota,
+    itens: (c.itens_compra ?? []).map((i: Record<string, unknown>) => {
+      const p = (Array.isArray(i.produtos) ? i.produtos[0] : i.produtos) as { nome: string } | null;
+      return { produto_id: i.produto_id as string, nome: p?.nome ?? "?", quantidade: i.quantidade as number, custo_unitario: n(i.custo_unitario), produto_novo: !!i.produto_novo };
+    }),
+  }));
 }
 
 // ---------------------------------------------------------------------
@@ -207,3 +249,6 @@ export function resumir(pedidos: Pedido[]) {
     dias,
   };
 }
+
+/** Instante de N dias atrás (ISO) */
+export const diasAtras = (dias: number) => new Date(Date.now() - dias * 86400000).toISOString();

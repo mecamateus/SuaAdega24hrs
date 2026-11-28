@@ -13,10 +13,10 @@ export default async function EstoqueMatriz(props: PageProps<"/matriz/estoque">)
   const lojas = await listarLojas();
   const matriz = lojas.find((l) => l.tipo === "matriz")!;
   const filiais = lojas.filter((l) => l.tipo === "filial" && l.ativo);
-  const [produtos, saldos, categorias] = await Promise.all([produtosDaLoja(matriz.id), saldosPorLoja(), carregarCategorias()]);
+  const [produtos, saldos, categorias] = await Promise.all([produtosDaLoja(matriz.id, true), saldosPorLoja(), carregarCategorias()]);
   const cat = typeof sp.cat === "string" ? sp.cat : null;
   const lista = produtos.filter((p) => !cat || p.categoria_id === cat);
-  const simples = produtos.map((p) => ({ id: p.id, nome: p.nome, sku: p.sku, estoque: p.estoque, minimo: p.estoque_minimo }));
+  const simples = produtos.filter((p) => !p.loja_exclusiva_id).map((p) => ({ id: p.id, nome: p.nome, sku: p.sku, estoque: p.estoque, minimo: p.estoque_minimo }));
 
   return (
     <div className="space-y-6">
@@ -25,7 +25,7 @@ export default async function EstoqueMatriz(props: PageProps<"/matriz/estoque">)
       <div className="grid gap-6 xl:grid-cols-[380px_1fr]">
         <Painel titulo="Entrada na matriz" className="h-fit">
           <p className="mb-3 text-xs text-suave">Compras de fornecedor entram aqui e depois seguem para as filiais pela reposição.</p>
-          <FormMovimentacao lojaId={matriz.id} produtos={simples} />
+          <FormMovimentacao lojaId={matriz.id} produtos={simples} permitirEntrada />
         </Painel>
 
         <Painel
@@ -60,6 +60,9 @@ export default async function EstoqueMatriz(props: PageProps<"/matriz/estoque">)
                     <td className="px-4 py-1.5 sm:px-5">
                       <span className="mr-2 font-mono text-[11px] text-suave">{p.sku}</span>
                       {p.nome}
+                      {p.loja_exclusiva_id && (
+                        <span className="ml-2 rounded-full bg-marca/15 px-1.5 text-[10px] text-marca">local · {lojas.find((l) => l.id === p.loja_exclusiva_id)?.nome.replace("Filial ", "")}</span>
+                      )}
                     </td>
                     <td className={`px-2 py-1.5 text-right font-semibold ${p.estoque <= p.estoque_minimo ? "text-orange-300" : "text-marca"}`}>{p.estoque}</td>
                     {filiais.map((f) => {

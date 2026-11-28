@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // Tudo aqui depende de estoque/sessão em tempo real, então as rotas são dinâmicas.
   // Cache Components fica desligado até termos páginas que se beneficiem de "use cache".
   cacheComponents: false,
+  // nota fiscal anexada na compra local (fotos são reduzidas no navegador; PDF até 4 MB)
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
