@@ -43,26 +43,20 @@ export default async function Home() {
         </div>
       </section>
 
-      <section>
-        <TituloSecao>Categorias</TituloSecao>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {categorias.map((c) => {
-            const cor = COR_CATEGORIA[c.slug] ?? "#a8a29e";
-            return (
-              <Link
-                key={c.id}
-                href={`/categoria/${c.slug}`}
-                className="vidro group flex items-center gap-3 rounded-2xl p-3 transition hover:-translate-y-0.5 hover:border-white/15"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ color: cor, background: `${cor}1f` }}>
-                  <IconeCategoria slug={c.slug} className="h-5 w-5" />
-                </span>
-                <span className="text-sm leading-tight text-white/80 group-hover:text-white">{c.nome}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      {/* atalhos de categoria só no celular — no computador o menu lateral já está visível */}
+      <nav className="scroll-x -mx-4 -mt-6 flex gap-2 overflow-x-auto px-4 lg:hidden" aria-label="Categorias">
+        {categorias.map((c) => {
+          const cor = COR_CATEGORIA[c.slug] ?? "#a8a29e";
+          return (
+            <Link key={c.id} href={`/categoria/${c.slug}`} className="vidro flex shrink-0 items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 text-sm text-white/80">
+              <span className="grid h-7 w-7 place-items-center rounded-full" style={{ color: cor, background: `${cor}1f` }}>
+                <IconeCategoria slug={c.slug} className="h-3.5 w-3.5" />
+              </span>
+              {c.nome}
+            </Link>
+          );
+        })}
+      </nav>
 
       {ofertas.length > 0 && (
         <section>
