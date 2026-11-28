@@ -1,0 +1,42 @@
+// Gera supabase/seed.sql a partir de supabase/catalogo-demo.json
+// Uso: npm run seed:gerar
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+const dados = JSON.parse(readFileSync(new URL("../supabase/catalogo-demo.json", import.meta.url), "utf8"));
+
+// UUIDs determinísticos para o seed ser reexecutável
+const uuid = (s) => {
+  const h = createHash("sha1").update("suaadega24hrs:" + s).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+};
+const q = (v) => (v === null || v === undefined ? "null" : typeof v === "number" || typeof v === "boolean" ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
+export const slugify = (s) =>
+  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const t = dados.tenant;
+const tid = uuid("tenant:" + t.slug);
+const lid = uuid("loja:" + t.slug);
+const out = [];
+
+out.push(`-- GERADO por scripts/gerar-seed.mjs — não editar à mão`);
+out.push(`insert into tenants (id, slug, nome, whatsapp, taxa_entrega, pedido_minimo, raio_entrega_km) values (${q(tid)}, ${q(t.slug)}, ${q(t.nome)}, ${q(t.whatsapp)}, ${t.taxa_entrega}, ${t.pedido_minimo}, ${t.raio_entrega_km}) on conflict (id) do nothing;`);
+out.push(`insert into lojas (id, tenant_id, nome, endereco, principal) values (${q(lid)}, ${q(tid)}, 'Loja principal', ${q(JSON.stringify(t.endereco))}::jsonb, true) on conflict (id) do nothing;`);
+
+dados.categorias.forEach((c, i) => {
+  out.push(`insert into categorias (id, tenant_id, nome, slug, icone, ordem) values (${q(uuid("cat:" + c.slug))}, ${q(tid)}, ${q(c.nome)}, ${q(c.slug)}, ${q(c.icone)}, ${i}) on conflict (id) do nothing;`);
+});
+
+for (const p of dados.produtos) {
+  const slug = slugify(p.nome);
+  const pid = uuid("prod:" + slug);
+  out.push(
+    `insert into produtos (id, tenant_id, categoria_id, nome, slug, marca, volume_ml, teor_alcoolico, embalagem, unidades_por_pack, retornavel, vende_gelada, preco, preco_promocional, destaque) values (` +
+      [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.marca ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, !!p.destaque].map(q).join(", ") +
+      `) on conflict (id) do nothing;`
+  );
+  out.push(`insert into estoque (tenant_id, loja_id, produto_id, quantidade, minimo) values (${q(tid)}, ${q(lid)}, ${q(pid)}, ${p.estoque}, ${p.min}) on conflict do nothing;`);
+}
+
+writeFileSync(new URL("../supabase/seed.sql", import.meta.url), out.join("\n") + "\n");
+console.log(`seed.sql: ${dados.categorias.length} categorias, ${dados.produtos.length} produtos`);

@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #0c0a09;
+  --superficie: #1c1917;
+  --borda: #292524;
+  --texto: #fafaf9;
+  --suave: #a8a29e;
+  --marca: #f59e0b;
+  --marca-forte: #d97706;
+  --gelado: #38bdf8;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-marca: var(--marca);
+  --color-marca-forte: var(--marca-forte);
+  --color-gelado: var(--gelado);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* PWA instalada: respeita notch/barra do sistema */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.scroll-x {
+  scrollbar-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
+}
