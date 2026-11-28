@@ -3,6 +3,7 @@ import { exigirMatriz } from "@/lib/auth";
 import { carregarCategorias } from "@/lib/catalogo";
 import { listarLojas, produtosDaLoja, saldosPorLoja } from "@/lib/dados";
 import { FormMovimentacao } from "@/components/painel/estoque";
+import { IncluirNaRede } from "@/components/painel/incluir-rede";
 import { Painel, Titulo } from "@/components/painel/ui";
 
 export const metadata = { title: "Estoque da rede" };
@@ -61,7 +62,10 @@ export default async function EstoqueMatriz(props: PageProps<"/matriz/estoque">)
                       <span className="mr-2 font-mono text-[11px] text-suave">{p.sku}</span>
                       {p.nome}
                       {p.loja_exclusiva_id && (
-                        <span className="ml-2 rounded-full bg-marca/15 px-1.5 text-[10px] text-marca">local · {lojas.find((l) => l.id === p.loja_exclusiva_id)?.nome.replace("Filial ", "")}</span>
+                        <span className="ml-2 inline-flex items-center gap-1.5">
+                          <span className="rounded-full bg-white/10 px-1.5 text-[10px] text-white/70">só {lojas.find((l) => l.id === p.loja_exclusiva_id)?.nome.replace("Filial ", "")}</span>
+                          <IncluirNaRede produtoId={p.id} nome={p.nome} compacto />
+                        </span>
                       )}
                     </td>
                     <td className={`px-2 py-1.5 text-right font-semibold ${p.estoque <= p.estoque_minimo ? "text-orange-300" : "text-marca"}`}>{p.estoque}</td>

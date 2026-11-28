@@ -40,6 +40,12 @@ A RLS (`pode_na_loja`, `eh_matriz`) garante no banco que a equipe de uma filial 
 `/matriz/atividade`: compras locais com a nota, produtos novos, perdas (com valor), ajustes, saídas e reposições de todas as filiais,
 com filtro por filial e por tipo. A visão geral da matriz mostra o resumo dos últimos 7 dias. View SQL: `atividade_rede`.
 
+- **Incluir em todas as filiais**: no card da compra (atividade) e no estoque da rede, a matriz leva um produto local
+  para o catálogo de todas (`incluir_produto_na_rede`); nas outras filiais ele começa com estoque zero.
+- **Alertas de estoque** (sino no topo dos dois painéis): compras locais, perdas, ajustes, saídas e reposição dos últimos 3 dias.
+  Matriz vê a rede toda; filial vê o que afeta a própria filial. Contador de não vistos e aviso flutuante quando chega algo novo
+  com a tela aberta (Supabase Realtime; na demonstração, atualiza a cada 15 s).
+
 Lançamento manual: `movimentar_estoque(p_loja, …)` (entrada direta só na matriz). Tudo gera histórico em `movimentacoes_estoque`.
 
 ## Pagamento online

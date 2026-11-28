@@ -21,6 +21,7 @@ export function CascaPainel({
   menu,
   topo,
   aviso,
+  alertas,
   children,
 }: {
   titulo: string;
@@ -29,6 +30,7 @@ export function CascaPainel({
   menu: ItemMenu[];
   topo?: ReactNode;
   aviso?: ReactNode;
+  alertas?: ReactNode;
   children: ReactNode;
 }) {
   const rota = usePathname();
@@ -43,10 +45,11 @@ export function CascaPainel({
           <div className="flex items-center gap-3 px-2 py-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/logo.svg" alt="" className="h-9 w-9 rounded-xl" />
-            <div className="min-w-0 leading-tight">
+            <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate font-display font-semibold">{titulo}</div>
               <div className="truncate text-xs text-suave">{subtitulo}</div>
             </div>
+            {alertas}
           </div>
           {topo}
           <nav className="scroll-x -mx-1 flex gap-1 overflow-x-auto px-1 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">

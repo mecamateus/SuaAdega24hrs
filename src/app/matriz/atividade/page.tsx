@@ -45,6 +45,7 @@ export default async function AtividadeRede(props: PageProps<"/matriz/atividade"
   const nomeLoja = (id: string) => lojas.find((l) => l.id === id)?.nome ?? "?";
   const nomeProduto = new Map(catalogo.map((p) => [p.id, p.nome]));
   const custo = new Map(catalogo.map((p) => [p.id, p.preco_promocional ?? p.preco]));
+  const exclusivos = new Set(catalogo.filter((p) => p.loja_exclusiva_id).map((p) => p.id));
 
   // resumo 7 dias
   const semana = diasAtras(7);
@@ -154,7 +155,7 @@ export default async function AtividadeRede(props: PageProps<"/matriz/atividade"
             {compras.length === 0 && <p className="vidro-leve rounded-2xl p-4 text-sm text-suave">Nenhuma compra local no período.</p>}
             <div className={filtro === "compras" ? "grid gap-3 lg:grid-cols-2 2xl:grid-cols-3" : "space-y-3"}>
               {compras.map((c) => (
-                <CartaoCompra key={c.id} c={c} loja={nomeLoja(c.loja_id)} />
+                <CartaoCompra key={c.id} c={c} loja={nomeLoja(c.loja_id)} exclusivos={exclusivos} />
               ))}
             </div>
           </section>
