@@ -151,7 +151,7 @@ export async function listarSolicitacoes(f: { lojaId?: string } = {}): Promise<S
   }
   let q = sb
     .from("solicitacoes_estoque")
-    .select("id, numero, loja_id, status, observacao, resposta, created_at, enviada_em, recebida_em, itens_solicitacao(produto_id, quantidade, enviada, produtos(nome, sku))")
+    .select("id, numero, loja_id, status, observacao, resposta, created_at, enviada_em, recebida_em, solicitado_por, enviado_por, recebido_por, itens_solicitacao(produto_id, quantidade, enviada, produtos(nome, sku))")
     .order("created_at", { ascending: false })
     .limit(200);
   if (f.lojaId) q = q.eq("loja_id", f.lojaId);
@@ -166,6 +166,7 @@ export async function listarSolicitacoes(f: { lojaId?: string } = {}): Promise<S
     created_at: s.created_at,
     enviada_em: s.enviada_em,
     recebida_em: s.recebida_em,
+    autores: { pedido: s.solicitado_por, envio: s.enviado_por, recebimento: s.recebido_por },
     itens: (s.itens_solicitacao ?? []).map((i: Record<string, unknown>) => {
       const p = (Array.isArray(i.produtos) ? i.produtos[0] : i.produtos) as { nome: string; sku: string | null } | null;
       return { produto_id: i.produto_id as string, nome: p?.nome ?? "?", sku: p?.sku ?? null, quantidade: i.quantidade as number, enviada: (i.enviada as number) ?? null };
@@ -182,10 +183,10 @@ export async function movimentacoes(lojaId: string | null, limite = 30, opcoes: 
       .banco()
       .movs.filter((m) => (!lojaId || m.loja_id === lojaId) && (!opcoes.semVendas || m.tipo !== "venda") && (!desde || m.created_at >= desde))
       .slice(0, limite)
-      .map((m) => ({ ...m, compra_id: m.compra_id ?? null }));
+      .map((m) => ({ ...m, compra_id: m.compra_id ?? null, autor: m.autor ?? null }));
   let q = sb
     .from("movimentacoes_estoque")
-    .select("id, loja_id, produto_id, tipo, quantidade, saldo_apos, observacao, created_at, compra_id")
+    .select("id, loja_id, produto_id, tipo, quantidade, saldo_apos, observacao, created_at, compra_id, autor:usuario_id")
     .order("created_at", { ascending: false })
     .limit(limite);
   if (lojaId) q = q.eq("loja_id", lojaId);
@@ -207,7 +208,7 @@ export async function listarCompras(f: { lojaId?: string; desdeDias?: number } =
       .reverse();
   let q = sb
     .from("compras")
-    .select("id, numero, loja_id, fornecedor, fornecedor_cnpj, numero_nota, data_compra, valor_total, nota_tipo, observacao, created_at, itens_compra(produto_id, quantidade, custo_unitario, produto_novo, produtos(nome))")
+    .select("id, numero, loja_id, fornecedor, fornecedor_cnpj, numero_nota, data_compra, valor_total, nota_tipo, observacao, created_at, autor:registrado_por, itens_compra(produto_id, quantidade, custo_unitario, produto_novo, produtos(nome))")
     .order("created_at", { ascending: false })
     .limit(300);
   if (f.lojaId) q = q.eq("loja_id", f.lojaId);

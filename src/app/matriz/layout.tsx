@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function MatrizLayout({ children }: LayoutProps<"/matriz">) {
   const sessao = await exigirMatriz();
-  const [solicitacoes, alertas, visto] = await Promise.all([listarSolicitacoes(), listarAlertas(null), vistoEm("matriz")]);
+  const [solicitacoes, alertas, visto] = await Promise.all([listarSolicitacoes(), listarAlertas(null, sessao.autor), vistoEm("matriz")]);
   const pendentes = solicitacoes.filter((s) => s.status === "pendente").length;
   const menu = [
     { href: "/matriz", rotulo: "Visão geral", icone: <LayoutDashboard /> },

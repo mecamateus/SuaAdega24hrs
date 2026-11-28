@@ -7,6 +7,7 @@ import { escolherFilial } from "@/app/actions/sessao";
 import { COR_CATEGORIA, IconeCategoria } from "../icone-categoria";
 import { GavetaCarrinho } from "./gaveta-carrinho";
 import { useCarrinho } from "@/lib/carrinho";
+import { VARIANTE } from "@/lib/supabase/config";
 import { reais } from "@/lib/formatar";
 import type { Adega, Categoria } from "@/lib/tipos";
 
@@ -190,9 +191,11 @@ function MenuLateral({
             Falar no WhatsApp
           </a>
         )}
-        <Link href="/login" className="block py-1 text-center text-[11px] text-white/35 hover:text-white/70">
-          Área da empresa
-        </Link>
+        {VARIANTE === "web" && (
+          <Link href="/login" className="block py-1 text-center text-[11px] text-white/35 hover:text-white/70">
+            Área da empresa
+          </Link>
+        )}
       </div>
     </nav>
   );

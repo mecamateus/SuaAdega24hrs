@@ -22,7 +22,8 @@ export const cookieVisto = (escopo: string) => `sa24_visto_${escopo.replace(/[^a
  * Mudanças de estoque que não são venda: compras locais, perdas, ajustes, saídas e reposição.
  * lojaId null = rede toda (matriz); senão só o que afeta aquela filial.
  */
-export async function listarAlertas(lojaId: string | null, dias = 3): Promise<Alerta[]> {
+export async function listarAlertas(lojaId: string | null, eu: string | null, dias = 3): Promise<Alerta[]> {
+  const minha = (autor: string | null | undefined) => !!eu && autor === eu;
   const desde = diasAtras(dias);
   const lojas = await listarLojas();
   const matriz = lojas.find((l) => l.tipo === "matriz");
@@ -41,6 +42,7 @@ export async function listarAlertas(lojaId: string | null, dias = 3): Promise<Al
 
   const out: Alerta[] = [];
   for (const c of compras) {
+    if (minha(c.autor)) continue;
     const novos = c.itens.filter((i) => i.produto_novo).length;
     out.push({
       id: `c-${c.id}`,
@@ -54,7 +56,7 @@ export async function listarAlertas(lojaId: string | null, dias = 3): Promise<Al
     });
   }
   for (const m of movs) {
-    if (m.compra_id || !["perda", "ajuste", "saida", "entrada"].includes(m.tipo)) continue;
+    if (m.compra_id || !["perda", "ajuste", "saida", "entrada"].includes(m.tipo) || minha(m.autor)) continue;
     const rotulo: Record<string, string> = { perda: "Perda", ajuste: "Ajuste de inventário", saida: "Saída avulsa", entrada: "Entrada" };
     out.push({
       id: `m-${m.id}`,
@@ -69,13 +71,14 @@ export async function listarAlertas(lojaId: string | null, dias = 3): Promise<Al
   }
   for (const s of solicitacoes) {
     const un = s.itens.reduce((t, i) => t + (i.enviada ?? i.quantidade), 0);
-    const ev = (quando: string | null, sufixo: string, titulo: string, grave = false) =>
+    const ev = (quando: string | null, sufixo: string, titulo: string, grave = false, autor?: string | null) =>
       quando &&
+      !minha(autor) &&
       quando >= desde &&
       out.push({ id: `s-${s.id}-${sufixo}`, quando, loja: nomeLoja(s.loja_id), tipo: "reposicao", titulo, detalhe: `${s.itens.length} produtos · ${un} un.`, href: destino("reposicao", s.loja_id), grave });
-    ev(s.created_at, "p", `Reposição #${s.numero} pedida à matriz`, naMatriz && s.status === "pendente");
-    ev(s.enviada_em, "e", `Reposição #${s.numero} enviada pela matriz`, !naMatriz && s.status === "enviada");
-    ev(s.recebida_em, "r", `Reposição #${s.numero} recebida na filial`);
+    ev(s.created_at, "p", `Reposição #${s.numero} pedida à matriz`, naMatriz && s.status === "pendente", s.autores?.pedido);
+    ev(s.enviada_em, "e", `Reposição #${s.numero} enviada pela matriz`, !naMatriz && s.status === "enviada", s.autores?.envio);
+    ev(s.recebida_em, "r", `Reposição #${s.numero} recebida na filial`, false, s.autores?.recebimento);
     if (s.status === "recusada" || s.status === "cancelada") ev(s.created_at, "x", `Reposição #${s.numero} ${s.status}`);
   }
   return out.sort((a, b) => b.quando.localeCompare(a.quando));

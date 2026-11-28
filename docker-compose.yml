@@ -1,0 +1,39 @@
+# SuaAdega24hrs — site da empresa (loja + painéis) e aplicativo do cliente (só a loja)
+#
+#   cp .env.example .env    # preencha com os dados do Supabase (nuvem ou auto-hospedado)
+#   docker compose up -d --build
+#
+# Sem as variáveis do Supabase, sobe em modo demonstração (dados em memória).
+# Na frente, use um proxy com HTTPS (Caddy, Traefik, Nginx) apontando os domínios para as portas.
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_VARIANTE: web
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+        NEXT_PUBLIC_TENANT_SLUG: ${NEXT_PUBLIC_TENANT_SLUG:-loja-modelo}
+    image: suaadega24hrs-web
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      PAGAMENTO_GATEWAY: ${PAGAMENTO_GATEWAY:-simulado}
+      PAGAMENTO_WEBHOOK_SECRET: ${PAGAMENTO_WEBHOOK_SECRET:-}
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_VARIANTE: app
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+        NEXT_PUBLIC_TENANT_SLUG: ${NEXT_PUBLIC_TENANT_SLUG:-loja-modelo}
+    image: suaadega24hrs-app
+    restart: unless-stopped
+    ports: ["3001:3000"]
+    environment:
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      PAGAMENTO_GATEWAY: ${PAGAMENTO_GATEWAY:-simulado}

@@ -80,6 +80,8 @@ export interface Solicitacao {
   created_at: string;
   enviada_em: string | null;
   recebida_em: string | null;
+  /** quem pediu, enviou e recebeu */
+  autores?: { pedido?: string | null; envio?: string | null; recebimento?: string | null };
   itens: ItemSolicitacao[];
 }
 
@@ -217,6 +219,8 @@ export interface Compra {
   nota_tipo: TipoNota;
   observacao: string | null;
   created_at: string;
+  /** quem registrou (id do usuário; na demonstração, o perfil) */
+  autor?: string | null;
   itens: ItemCompra[];
 }
 

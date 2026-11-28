@@ -6,11 +6,13 @@
 
 **Demonstração ao vivo**
 - Web: https://suaadega24hrs-web.vercel.app
-- App (no computador abre numa moldura de celular): https://suaadega24hrs-app.vercel.app
+- App do cliente — só a loja online (no computador abre numa moldura de celular): https://suaadega24hrs-app.vercel.app
 - Loja de cada filial: `/f/savassi`, `/f/pampulha`, `/f/centro`
 - Área da empresa: `/login` → admin da matriz (`/matriz`) ou admin de filial (`/admin`)
 
 Matriz, filiais, reposição de estoque e pagamento online: [docs/06-matriz-filiais-pagamentos.md](docs/06-matriz-filiais-pagamentos.md)
+
+Deploy próprio com Docker (`docker compose up -d --build`): [docs/04-deploy.md](docs/04-deploy.md#docker-empresa-que-hospeda-por-conta-própria)
 
 | Área | Rota | Quem usa |
 |---|---|---|

@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Imagem Docker: servidor Node enxuto (.next/standalone). O Vercel ignora esta opção.
+  output: process.env.BUILD_STANDALONE === "1" ? "standalone" : undefined,
   // Tudo aqui depende de estoque/sessão em tempo real, então as rotas são dinâmicas.
   // Cache Components fica desligado até termos páginas que se beneficiem de "use cache".
   cacheComponents: false,
