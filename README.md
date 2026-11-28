@@ -4,6 +4,10 @@
 
 > Responsável pelo produto e pelo desenvolvimento: **Mateus Garcia Afonso** ([@mecamateus](https://github.com/mecamateus))
 
+**Demonstração ao vivo**
+- Web: https://suaadega24hrs-web.vercel.app
+- App (no computador abre numa moldura de celular): https://suaadega24hrs-app.vercel.app
+
 | Área | Rota | Quem usa |
 |---|---|---|
 | Loja on-line (web + app instalável) | `/` | Cliente final |
