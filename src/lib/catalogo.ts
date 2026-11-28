@@ -17,6 +17,7 @@ function vitrineDemo(): Vitrine {
       slug,
       nome: p.nome,
       marca: "marca" in p ? (p.marca ?? null) : null,
+      sku: p.sku,
       ean: "ean" in p ? (p.ean ?? null) : null,
       categoria_id: p.c,
       volume_ml: p.volume_ml ?? null,
@@ -69,7 +70,7 @@ export const carregarVitrine = cache(async (): Promise<Vitrine> => {
     sb
       .from("produtos")
       .select(
-        "id, slug, nome, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, estoque(quantidade, minimo)"
+        "id, slug, nome, sku, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, estoque(quantidade, minimo)"
       )
       .eq("tenant_id", adega.id)
       .eq("ativo", true)

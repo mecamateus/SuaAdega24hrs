@@ -25,6 +25,7 @@ export interface Produto {
   slug: string;
   nome: string;
   marca: string | null;
+  sku: string | null;
   ean: string | null;
   categoria_id: string | null;
   volume_ml: number | null;
