@@ -74,7 +74,7 @@ export function TelaPdv({
       <section className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-3 border-b border-borda p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo.svg" alt="" className="h-9 w-9 rounded-lg" />
+          <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-lg" />
           <div className="leading-tight">
             <div className="font-bold">{totem ? "Autoatendimento" : "Caixa"}</div>
             <div className="text-xs text-suave">{operador ? `${adega} · ${operador}` : adega}</div>

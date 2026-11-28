@@ -28,7 +28,7 @@ export function MolduraCelular({ nome }: { nome: string }) {
     <div className="fixed inset-0 z-[100] flex items-center justify-center gap-16 overflow-auto bg-[radial-gradient(ellipse_at_top,#3b2a0a,#0c0a09_60%)] p-6">
       <div className="hidden max-w-sm lg:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/logo.svg" alt="" className="h-16 w-16 rounded-2xl" />
+        <img src="/icons/logo-24h.svg" alt="" className="h-16 w-16 rounded-2xl" />
         <h1 className="mt-6 text-4xl font-black leading-tight">
           {nome}
           <span className="block text-marca">no seu celular.</span>

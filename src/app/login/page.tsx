@@ -18,7 +18,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
     <main className="grid min-h-dvh place-items-center p-6">
       <div className="vidro w-full max-w-md rounded-[2rem] p-7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/logo.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl" />
+        <img src="/icons/logo-24h.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl" />
         <h1 className="mt-4 text-center font-display text-2xl font-semibold">Acesso da empresa</h1>
         <p className="mt-1 text-center text-sm text-suave">Painel da filial, painel da matriz e caixa</p>
         {sp.erro === "apresentacao" && <p className="mt-4 rounded-lg bg-red-500/10 p-2 text-center text-sm text-red-400">Não foi possível abrir a sessão de apresentação.</p>}
