@@ -13,7 +13,9 @@ export function VoltarApresentacao() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- leitura única do contexto da janela
     setNoIframe(window.self !== window.top);
   }, []);
-  if (rota === "/apresentacao" || noIframe) return null;
+  // nos painéis da matriz e da filial o menu lateral já tem a saída; o botão atrapalhava
+  const painel = rota.startsWith("/admin") || rota.startsWith("/matriz");
+  if (rota === "/apresentacao" || painel || noIframe) return null;
   return (
     <a
       href={URL_APRESENTACAO}
