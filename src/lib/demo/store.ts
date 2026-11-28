@@ -225,6 +225,10 @@ export function como<T>(autor: string, acao: () => T): T {
   }
 }
 export const banco = () => (g.__sa24demo ??= criarBanco());
+/** Volta a demonstração ao estado inicial */
+export const reiniciar = () => {
+  g.__sa24demo = criarBanco();
+};
 
 // ---------------------------------------------------------------------
 // Leitura

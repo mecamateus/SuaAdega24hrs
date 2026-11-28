@@ -4,17 +4,31 @@ import { redirect } from "next/navigation";
 import { COOKIE_DEMO, COOKIE_PAINEL_LOJA, sessaoAtual } from "@/lib/auth";
 import { COOKIE_LOJA } from "@/lib/catalogo";
 import { listarLojas } from "@/lib/dados";
-import { supabaseServidor } from "@/lib/supabase/server";
+import { garantirNotasExemplo, tokenDoPerfil } from "@/lib/apresentacao";
+import * as demo from "@/lib/demo/store";
+import { modoApresentacao, supabaseServico, supabaseServidor } from "@/lib/supabase/server";
 
 const ANO = 60 * 60 * 24 * 365;
 
-/** Demonstração: entra como admin da matriz ou de uma filial (sem Supabase não há login de verdade). */
+/**
+ * Entrar por perfil (admin da matriz ou de uma filial):
+ *  - sem Supabase: sessão de demonstração em cookie;
+ *  - com Supabase em modo apresentação: usuário de demonstração de verdade, sessão aberta por link gerado no servidor.
+ */
 export async function entrarDemo(perfil: string, volta: string) {
-  if (await supabaseServidor()) redirect("/login");
+  const sb = await supabaseServidor();
+  if (sb && !modoApresentacao()) redirect("/login");
   const lojas = await listarLojas();
   const valido = perfil === "matriz" || lojas.some((l) => l.tipo === "filial" && `filial:${l.slug}` === perfil);
   if (!valido) redirect("/login");
-  (await cookies()).set(COOKIE_DEMO, perfil, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 12 });
+  if (sb) {
+    const token = await tokenDoPerfil(perfil);
+    const { error } = await sb.auth.verifyOtp({ type: "magiclink", token_hash: token });
+    if (error) redirect("/login?erro=apresentacao");
+    await garantirNotasExemplo().catch(() => {});
+  } else {
+    (await cookies()).set(COOKIE_DEMO, perfil, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 12 });
+  }
   const destino = volta.startsWith("/") && !volta.startsWith("//") ? volta : perfil === "matriz" ? "/matriz" : "/admin";
   redirect(perfil !== "matriz" && destino.startsWith("/matriz") ? "/admin" : destino);
 }
@@ -42,4 +56,19 @@ export async function escolherFilial(slug: string) {
   if ((await listarLojas()).some((l) => l.slug === slug && l.tipo === "filial" && l.ativo))
     (await cookies()).set(COOKIE_LOJA, slug, { sameSite: "lax", path: "/", maxAge: ANO });
   redirect("/");
+}
+
+/** Apresentação: volta o estoque ao inicial e recria 7 dias de pedidos, compras, perdas e reposições. */
+export async function recriarDadosExemplo() {
+  const s = await sessaoAtual();
+  if (!s?.matriz) redirect("/login");
+  if (s.demo) {
+    demo.reiniciar();
+  } else {
+    const svc = supabaseServico();
+    if (!modoApresentacao() || !svc) redirect("/matriz");
+    await svc.rpc("demo_reiniciar");
+    await garantirNotasExemplo().catch(() => {});
+  }
+  redirect("/matriz");
 }

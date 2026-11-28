@@ -5,6 +5,7 @@ import { SinoAlertas } from "@/components/painel/alertas";
 import { listarAlertas, vistoEm } from "@/lib/alertas";
 import { exigirPainelFilial } from "@/lib/auth";
 import { listarLojas, listarPedidos, listarSolicitacoes } from "@/lib/dados";
+import { modoApresentacao } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       menu={menu}
       topo={seletor}
       alertas={<SinoAlertas key={escopo} alertas={alertas} visto={visto} escopo={escopo} mostrarLoja={false} />}
-      aviso={sessao.demo ? <p className="rounded-xl bg-marca/10 p-2.5 text-xs text-marca">Demonstração: os dados reiniciam quando o servidor reinicia.</p> : null}
+      aviso={
+        sessao.demo || modoApresentacao() ? (
+          <p className="rounded-xl bg-marca/10 p-2.5 text-xs text-marca">{sessao.demo ? "Demonstração: os dados ficam na memória do servidor." : "Ambiente de apresentação."}</p>
+        ) : null
+      }
     >
       {children}
     </CascaPainel>

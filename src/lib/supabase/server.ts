@@ -26,7 +26,13 @@ export async function supabaseServidor() {
  * mostrar o pedido recém-criado a quem fez a compra e registrar o retorno do gateway de pagamento.
  */
 export function supabaseServico() {
-  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!supabaseConfigurado() || !chave) return null;
   return createServerClient(SUPABASE_URL, chave, { cookies: { getAll: () => [], setAll: () => {} } });
 }
+
+/**
+ * Ambiente de APRESENTAÇÃO com banco de verdade: login por perfil (sem senha) e botão de recriar os dados de exemplo.
+ * Ligado só com DEMO_APRESENTACAO=1 — nunca no deploy de um cliente.
+ */
+export const modoApresentacao = () => process.env.DEMO_APRESENTACAO === "1" && !!supabaseServico();
