@@ -139,9 +139,7 @@
       "min": 48,
       "destaque": true,
       "ean": "78936683",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/6683/front_pt.28.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/78936683",
+      "img": "/produtos/heineken-long-neck-330ml.webp",
       "sku": "CER-001"
     },
     {
@@ -158,9 +156,7 @@
       "min": 6,
       "destaque": true,
       "ean": "7896045506873",
-      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6873/front_en.12.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896045506873",
+      "img": "/produtos/heineken-lata-350ml-pack-12.webp",
       "sku": "CER-002"
     },
     {
@@ -175,9 +171,7 @@
       "estoque": 360,
       "min": 72,
       "ean": "7891991295277",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/129/5277/front_en.8.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891991295277",
+      "img": "/produtos/brahma-duplo-malte-lata-269ml.webp",
       "sku": "CER-003"
     },
     {
@@ -192,9 +186,7 @@
       "estoque": 480,
       "min": 96,
       "ean": "7891149103102",
-      "img": "https://images.openfoodfacts.org/images/products/789/114/910/3102/front_fr.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891149103102",
+      "img": "/produtos/skol-pilsen-lata-269ml.webp",
       "sku": "CER-004"
     },
     {
@@ -210,9 +202,7 @@
       "estoque": 120,
       "min": 24,
       "ean": "78905351",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/890/5351/front_pt.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/78905351",
+      "img": "/produtos/original-600ml-retornavel.webp",
       "sku": "CER-005"
     },
     {
@@ -451,7 +441,8 @@
       "volume_ml": 355,
       "abv": 5.5,
       "gelada": true,
-      "sku": "CER-021"
+      "sku": "CER-021",
+      "img": "/produtos/colorado-appia-long-neck-355ml.webp"
     },
     {
       "c": "cervejas",
@@ -464,7 +455,8 @@
       "volume_ml": 355,
       "abv": 4.5,
       "gelada": true,
-      "sku": "CER-022"
+      "sku": "CER-022",
+      "img": "/produtos/colorado-ribeirao-lager-long-neck-355ml.webp"
     },
     {
       "c": "cervejas",
@@ -477,7 +469,8 @@
       "volume_ml": 600,
       "abv": 5.0,
       "gelada": true,
-      "sku": "CER-023"
+      "sku": "CER-023",
+      "img": "/produtos/baden-baden-golden-ale-600ml.webp"
     },
     {
       "c": "cervejas",
@@ -490,7 +483,8 @@
       "volume_ml": 355,
       "abv": 4.5,
       "gelada": true,
-      "sku": "CER-024"
+      "sku": "CER-024",
+      "img": "/produtos/patagonia-amber-lager-long-neck-355ml.webp"
     },
     {
       "c": "cervejas",
@@ -1133,7 +1127,8 @@
       "marca": "Quinta do Morgado",
       "volume_ml": 750,
       "abv": 10.5,
-      "sku": "VIN-018"
+      "sku": "VIN-018",
+      "img": "/produtos/quinta-do-morgado-tinto-suave-750ml.webp"
     },
     {
       "c": "drinks-prontos",
@@ -1147,9 +1142,7 @@
       "estoque": 96,
       "min": 24,
       "ean": "5410316992091",
-      "img": "https://images.openfoodfacts.org/images/products/541/031/699/2091/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5410316992091",
+      "img": "/produtos/smirnoff-ice-long-neck-275ml.webp",
       "sku": "DRK-001"
     },
     {
@@ -1164,9 +1157,7 @@
       "estoque": 120,
       "min": 24,
       "ean": "7891149105564",
-      "img": "https://images.openfoodfacts.org/images/products/789/114/910/5564/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891149105564",
+      "img": "/produtos/beats-senses-lata-269ml.webp",
       "sku": "DRK-002"
     },
     {
@@ -1181,9 +1172,7 @@
       "abv": 7.9,
       "gelada": true,
       "ean": "7891991304252",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/130/4252/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891991304252",
+      "img": "/produtos/skol-beats-caipi-lata-269ml.webp",
       "sku": "DRK-003"
     },
     {
@@ -1197,9 +1186,7 @@
       "volume_ml": 275,
       "gelada": true,
       "ean": "7896002111034",
-      "img": "https://images.openfoodfacts.org/images/products/789/600/211/1034/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896002111034",
+      "img": "/produtos/51-ice-balada-275ml.webp",
       "sku": "DRK-004"
     },
     {
@@ -1213,9 +1200,7 @@
       "volume_ml": 269,
       "gelada": true,
       "ean": "7894900337006",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/033/7006/front_es.9.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900337006",
+      "img": "/produtos/absolut-vodka-sprite-lata-269ml.webp",
       "sku": "DRK-005"
     },
     {
@@ -1230,9 +1215,7 @@
       "abv": 5.0,
       "gelada": true,
       "ean": "0798190231204",
-      "img": "https://images.openfoodfacts.org/images/products/079/819/023/1204/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0798190231204",
+      "img": "/produtos/xeque-mate-355ml.webp",
       "sku": "DRK-006"
     },
     {
@@ -1246,7 +1229,8 @@
       "volume_ml": 269,
       "abv": 7.9,
       "gelada": true,
-      "sku": "DRK-007"
+      "sku": "DRK-007",
+      "img": "/produtos/skol-beats-gt-lata-269ml.webp"
     },
     {
       "c": "drinks-prontos",
@@ -1259,7 +1243,8 @@
       "volume_ml": 269,
       "abv": 7.9,
       "gelada": true,
-      "sku": "DRK-008"
+      "sku": "DRK-008",
+      "img": "/produtos/beats-red-mix-lata-269ml.webp"
     },
     {
       "c": "drinks-prontos",
@@ -1272,7 +1257,8 @@
       "volume_ml": 269,
       "abv": 5.0,
       "gelada": true,
-      "sku": "DRK-009"
+      "sku": "DRK-009",
+      "img": "/produtos/smirnoff-ice-lata-269ml.webp"
     },
     {
       "c": "drinks-prontos",
@@ -1285,7 +1271,8 @@
       "volume_ml": 269,
       "abv": 5.0,
       "gelada": true,
-      "sku": "DRK-010"
+      "sku": "DRK-010",
+      "img": "/produtos/gordons-gin-tonica-lata-269ml.webp"
     },
     {
       "c": "drinks-prontos",
