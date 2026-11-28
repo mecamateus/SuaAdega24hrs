@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigurado } from "./config";
 
@@ -28,7 +29,7 @@ export async function supabaseServidor() {
 export function supabaseServico() {
   const chave = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
   if (!supabaseConfigurado() || !chave) return null;
-  return createServerClient(SUPABASE_URL, chave, { cookies: { getAll: () => [], setAll: () => {} } });
+  return createClient(SUPABASE_URL, chave, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 }
 
 /**
