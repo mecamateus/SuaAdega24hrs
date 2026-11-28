@@ -39,14 +39,14 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
       <div className="mt-4 grid gap-6 md:grid-cols-2">
         <div className="vidro h-fit rounded-[2rem] p-3">
           <ImagemProduto produto={p} categoriaSlug={c?.slug} grande className="rounded-3xl" />
-          {p.imagem_url?.includes("openfoodfacts") && p.ean && (
+          {p.imagem_url && p.imagem_credito && (
             <a
-              href={`https://br.openfoodfacts.org/produto/${p.ean}`}
+              href={p.imagem_credito_url ?? undefined}
               target="_blank"
               rel="noreferrer"
               className="mt-2 block text-center text-[11px] text-white/30 hover:text-white/60"
             >
-              Foto: Open Food Facts · CC BY-SA
+              Foto: {p.imagem_credito}
             </a>
           )}
         </div>

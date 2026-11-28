@@ -72,7 +72,9 @@
       "min": 48,
       "destaque": true,
       "ean": "78936683",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/6683/front_pt.28.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/893/6683/front_pt.28.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78936683"
     },
     {
       "c": "cervejas",
@@ -89,7 +91,9 @@
       "min": 6,
       "destaque": true,
       "ean": "7896045506873",
-      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6873/front_en.12.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6873/front_en.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896045506873"
     },
     {
       "c": "cervejas",
@@ -103,7 +107,9 @@
       "estoque": 360,
       "min": 72,
       "ean": "7891991295277",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/129/5277/front_en.8.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/129/5277/front_en.8.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991295277"
     },
     {
       "c": "cervejas",
@@ -117,7 +123,9 @@
       "estoque": 480,
       "min": 96,
       "ean": "7891149103102",
-      "img": "https://images.openfoodfacts.org/images/products/789/114/910/3102/front_fr.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/114/910/3102/front_fr.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891149103102"
     },
     {
       "c": "cervejas",
@@ -132,7 +140,9 @@
       "estoque": 120,
       "min": 24,
       "ean": "78905351",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/890/5351/front_pt.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/890/5351/front_pt.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78905351"
     },
     {
       "c": "cervejas",
@@ -146,7 +156,9 @@
       "estoque": 144,
       "min": 24,
       "ean": "7891991016223",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/101/6223/front_en.12.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/101/6223/front_en.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991016223"
     },
     {
       "c": "cervejas",
@@ -160,7 +172,9 @@
       "estoque": 96,
       "min": 24,
       "ean": "7501064193040",
-      "img": "https://images.openfoodfacts.org/images/products/750/106/419/3040/front_fr.5.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/750/106/419/3040/front_fr.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7501064193040"
     },
     {
       "c": "cervejas",
@@ -174,7 +188,9 @@
       "estoque": 240,
       "min": 48,
       "ean": "7891991297424",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/129/7424/front_pt.5.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/129/7424/front_pt.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991297424"
     },
     {
       "c": "cervejas",
@@ -188,7 +204,9 @@
       "estoque": 200,
       "min": 48,
       "ean": "7891991014762",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/101/4762/front_es.21.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/101/4762/front_es.21.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991014762"
     },
     {
       "c": "cervejas",
@@ -202,7 +220,9 @@
       "abv": 4.6,
       "gelada": true,
       "ean": "7896045506934",
-      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6934/front_en.8.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6934/front_en.8.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896045506934"
     },
     {
       "c": "cervejas",
@@ -216,7 +236,9 @@
       "abv": 4.8,
       "gelada": true,
       "ean": "7891149010509",
-      "img": "https://images.openfoodfacts.org/images/products/789/114/901/0509/front_pt.7.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/114/901/0509/front_pt.7.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891149010509"
     },
     {
       "c": "cervejas",
@@ -230,7 +252,9 @@
       "abv": 4.5,
       "gelada": true,
       "ean": "7897395020101",
-      "img": "https://images.openfoodfacts.org/images/products/789/739/502/0101/front_en.6.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/739/502/0101/front_en.6.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7897395020101"
     },
     {
       "c": "cervejas",
@@ -244,7 +268,9 @@
       "abv": 4.8,
       "gelada": true,
       "ean": "7898367984377",
-      "img": "https://images.openfoodfacts.org/images/products/789/836/798/4377/front_pt.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/836/798/4377/front_pt.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7898367984377"
     },
     {
       "c": "cervejas",
@@ -258,19 +284,25 @@
       "abv": 4.2,
       "gelada": true,
       "ean": "7891991299619",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/129/9619/front_en.6.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/129/9619/front_en.6.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991299619"
     },
     {
       "c": "cervejas",
-      "nome": "Antarctica Subzero Lata 350ml",
+      "nome": "Heineken Lata 473ml",
       "emb": "lata",
-      "preco": 3.39,
+      "preco": 7.99,
       "estoque": 240,
       "min": 48,
-      "marca": "Antarctica",
-      "volume_ml": 350,
-      "abv": 4.5,
-      "gelada": true
+      "marca": "Heineken",
+      "volume_ml": 473,
+      "abv": 5.0,
+      "gelada": true,
+      "ean": "7896045506248",
+      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6248/front_en.15.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896045506248"
     },
     {
       "c": "cervejas",
@@ -284,7 +316,9 @@
       "abv": 5.0,
       "gelada": true,
       "ean": "78905498",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/890/5498/front_fr.13.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/890/5498/front_fr.13.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78905498"
     },
     {
       "c": "cervejas",
@@ -298,7 +332,9 @@
       "abv": 0.0,
       "gelada": true,
       "ean": "7896045506040",
-      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6040/front_en.5.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/604/550/6040/front_en.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896045506040"
     },
     {
       "c": "destilados",
@@ -312,7 +348,9 @@
       "min": 6,
       "destaque": true,
       "ean": "5410316963244",
-      "img": "https://images.openfoodfacts.org/images/products/541/031/696/3244/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/541/031/696/3244/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5410316963244"
     },
     {
       "c": "destilados",
@@ -325,7 +363,9 @@
       "estoque": 18,
       "min": 4,
       "ean": "7312040017034",
-      "img": "https://images.openfoodfacts.org/images/products/731/204/001/7034/front_en.42.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/731/204/001/7034/front_en.42.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7312040017034"
     },
     {
       "c": "destilados",
@@ -339,18 +379,24 @@
       "min": 3,
       "destaque": true,
       "ean": "5000267014609",
-      "img": "https://images.openfoodfacts.org/images/products/500/026/701/4609/front_es.10.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/500/026/701/4609/front_es.10.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5000267014609"
     },
     {
       "c": "destilados",
-      "nome": "Whiskey Jack Daniel's Old No. 7 1L",
-      "marca": "Jack Daniel's",
+      "nome": "Whisky Buchanan's Deluxe 12 anos 1L",
+      "marca": "Buchanan's",
       "volume_ml": 1000,
       "abv": 40.0,
       "emb": "garrafa",
-      "preco": 169.9,
+      "preco": 179.9,
       "estoque": 10,
-      "min": 2
+      "min": 2,
+      "ean": "50196364",
+      "img": "https://images.openfoodfacts.org/images/products/000/005/019/6364/front_pt.10.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/50196364"
     },
     {
       "c": "destilados",
@@ -363,7 +409,9 @@
       "estoque": 12,
       "min": 3,
       "ean": "5000281015248",
-      "img": "https://images.openfoodfacts.org/images/products/500/028/101/5248/front_en.25.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/500/028/101/5248/front_en.25.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5000281015248"
     },
     {
       "c": "destilados",
@@ -374,18 +422,26 @@
       "emb": "garrafa",
       "preco": 15.9,
       "estoque": 48,
-      "min": 12
+      "min": 12,
+      "ean": "7896002100441",
+      "img": "https://images.openfoodfacts.org/images/products/789/600/210/0441/front_fr.10.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896002100441"
     },
     {
       "c": "destilados",
-      "nome": "Cachaça Ypióca Prata 965ml",
-      "marca": "Ypióca",
-      "volume_ml": 965,
-      "abv": 38.0,
+      "nome": "Cachaça Leblon 750ml",
+      "marca": "Leblon",
+      "volume_ml": 750,
+      "abv": 40.0,
       "emb": "garrafa",
-      "preco": 19.9,
+      "preco": 89.9,
       "estoque": 30,
-      "min": 6
+      "min": 6,
+      "ean": "7898924668016",
+      "img": "https://images.openfoodfacts.org/images/products/789/892/466/8016/front_en.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7898924668016"
     },
     {
       "c": "destilados",
@@ -398,18 +454,24 @@
       "estoque": 8,
       "min": 2,
       "ean": "5998227598774",
-      "img": "https://images.openfoodfacts.org/images/products/599/822/759/8774/front_hu.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/599/822/759/8774/front_hu.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5998227598774"
     },
     {
       "c": "destilados",
-      "nome": "Vodka Orloff 1L",
+      "nome": "Vodka Grey Goose 1L",
       "emb": "garrafa",
-      "preco": 29.9,
+      "preco": 249.9,
       "estoque": 24,
       "min": 6,
-      "marca": "Orloff",
+      "marca": "Grey Goose",
       "volume_ml": 1000,
-      "abv": 37.5
+      "abv": 40.0,
+      "ean": "0080480280017",
+      "img": "https://images.openfoodfacts.org/images/products/008/048/028/0017/front_en.18.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0080480280017"
     },
     {
       "c": "destilados",
@@ -422,7 +484,9 @@
       "volume_ml": 750,
       "abv": 37.5,
       "ean": "5000289020602",
-      "img": "https://images.openfoodfacts.org/images/products/500/028/902/0602/front_fr.12.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/500/028/902/0602/front_fr.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5000289020602"
     },
     {
       "c": "destilados",
@@ -435,7 +499,9 @@
       "volume_ml": 1000,
       "abv": 40.0,
       "ean": "5000299606070",
-      "img": "https://images.openfoodfacts.org/images/products/500/029/960/6070/front_en.12.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/500/029/960/6070/front_en.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5000299606070"
     },
     {
       "c": "destilados",
@@ -448,7 +514,9 @@
       "volume_ml": 1000,
       "abv": 40.0,
       "ean": "0080432400432",
-      "img": "https://images.openfoodfacts.org/images/products/008/043/240/0432/front_en.38.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/008/043/240/0432/front_en.38.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0080432400432"
     },
     {
       "c": "destilados",
@@ -461,7 +529,9 @@
       "volume_ml": 750,
       "abv": 38.0,
       "ean": "0811538010955",
-      "img": "https://images.openfoodfacts.org/images/products/081/153/801/0955/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/081/153/801/0955/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0811538010955"
     },
     {
       "c": "destilados",
@@ -474,18 +544,24 @@
       "volume_ml": 980,
       "abv": 39.0,
       "ean": "5010677012850",
-      "img": "https://images.openfoodfacts.org/images/products/501/067/701/2850/front_it.9.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/501/067/701/2850/front_it.9.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5010677012850"
     },
     {
       "c": "destilados",
-      "nome": "Cachaça Velho Barreiro 910ml",
+      "nome": "Cachaça Velho Barreiro 700ml",
       "emb": "garrafa",
       "preco": 17.9,
       "estoque": 30,
       "min": 6,
       "marca": "Velho Barreiro",
-      "volume_ml": 910,
-      "abv": 39.0
+      "volume_ml": 700,
+      "abv": 39.0,
+      "ean": "7896050200377",
+      "img": "https://images.openfoodfacts.org/images/products/789/605/020/0377/front_en.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896050200377"
     },
     {
       "c": "destilados",
@@ -498,7 +574,9 @@
       "volume_ml": 998,
       "abv": 24.0,
       "ean": "3057770000805",
-      "img": "https://images.openfoodfacts.org/images/products/305/777/000/0805/front_en.5.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/305/777/000/0805/front_en.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/3057770000805"
     },
     {
       "c": "vinhos",
@@ -511,7 +589,9 @@
       "estoque": 24,
       "min": 6,
       "ean": "7804320985633",
-      "img": "https://images.openfoodfacts.org/images/products/780/432/098/5633/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/780/432/098/5633/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7804320985633"
     },
     {
       "c": "vinhos",
@@ -522,7 +602,11 @@
       "emb": "garrafa",
       "preco": 29.9,
       "estoque": 36,
-      "min": 6
+      "min": 6,
+      "ean": "0579229215569",
+      "img": "https://images.openfoodfacts.org/images/products/057/922/921/5569/front_en.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0579229215569"
     },
     {
       "c": "vinhos",
@@ -536,63 +620,85 @@
       "estoque": 12,
       "min": 3,
       "ean": "7790975197456",
-      "img": "https://images.openfoodfacts.org/images/products/779/097/519/7456/front_en.16.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/779/097/519/7456/front_en.16.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7790975197456"
     },
     {
       "c": "vinhos",
-      "nome": "Santa Helena Reservado Cabernet Sauvignon 750ml",
+      "nome": "Santa Emiliana Reserva Cabernet Sauvignon 750ml",
       "emb": "garrafa",
       "preco": 34.9,
       "estoque": 24,
       "min": 6,
-      "marca": "Santa Helena",
+      "marca": "Santa Emiliana",
       "volume_ml": 750,
-      "abv": 13.0
+      "abv": 13.0,
+      "ean": "7804320756578",
+      "img": "https://images.openfoodfacts.org/images/products/780/432/075/6578/front_es.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7804320756578"
     },
     {
       "c": "vinhos",
-      "nome": "Concha y Toro Reservado Cabernet Sauvignon 750ml",
+      "nome": "Viña Dalbosco Reserva Merlot 750ml",
       "emb": "garrafa",
       "preco": 39.9,
       "estoque": 24,
       "min": 6,
-      "marca": "Concha y Toro",
+      "marca": "Viña Dalbosco",
       "volume_ml": 750,
-      "abv": 13.0
+      "abv": 13.0,
+      "ean": "7804627200712",
+      "img": "https://images.openfoodfacts.org/images/products/780/462/720/0712/front_es.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7804627200712"
     },
     {
       "c": "vinhos",
-      "nome": "Miolo Seleção Cabernet Sauvignon & Merlot 750ml",
+      "nome": "Los Vascos Cromas Gran Reserva Cabernet Sauvignon 750ml",
       "emb": "garrafa",
-      "preco": 54.9,
+      "preco": 129.9,
       "estoque": 12,
       "min": 3,
-      "marca": "Miolo",
+      "marca": "Los Vascos",
       "volume_ml": 750,
-      "abv": 13.0
+      "abv": 14.0,
+      "ean": "7804360000471",
+      "img": "https://images.openfoodfacts.org/images/products/780/436/000/0471/front_es.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7804360000471"
     },
     {
       "c": "vinhos",
-      "nome": "Periquita Tinto 750ml",
+      "nome": "Toro de Piedra Gran Reserva Syrah Cabernet 750ml",
       "emb": "garrafa",
-      "preco": 69.9,
+      "preco": 99.9,
       "estoque": 12,
       "min": 3,
-      "marca": "José Maria da Fonseca",
+      "marca": "Toro de Piedra",
       "volume_ml": 750,
-      "abv": 13.0
+      "abv": 14.0,
+      "ean": "7802940002006",
+      "img": "https://images.openfoodfacts.org/images/products/780/294/000/2006/front_es.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7802940002006"
     },
     {
       "c": "vinhos",
-      "nome": "Espumante Salton Moscatel 750ml",
+      "nome": "Espumante Francisco de Aguirre VFA Brut 750ml",
       "emb": "garrafa",
-      "preco": 44.9,
+      "preco": 59.9,
       "estoque": 12,
       "min": 3,
-      "marca": "Salton",
+      "marca": "Francisco de Aguirre",
       "volume_ml": 750,
-      "abv": 7.5,
-      "gelada": true
+      "abv": 12.0,
+      "gelada": true,
+      "ean": "7804339002765",
+      "img": "https://images.openfoodfacts.org/images/products/780/433/900/2765/front_es.13.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7804339002765"
     },
     {
       "c": "drinks-prontos",
@@ -606,7 +712,9 @@
       "estoque": 96,
       "min": 24,
       "ean": "5410316992091",
-      "img": "https://images.openfoodfacts.org/images/products/541/031/699/2091/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/541/031/699/2091/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/5410316992091"
     },
     {
       "c": "drinks-prontos",
@@ -620,11 +728,13 @@
       "estoque": 120,
       "min": 24,
       "ean": "7891149105564",
-      "img": "https://images.openfoodfacts.org/images/products/789/114/910/5564/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/114/910/5564/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891149105564"
     },
     {
       "c": "drinks-prontos",
-      "nome": "Skol Beats GT Lata 269ml",
+      "nome": "Skol Beats Caipi Lata 269ml",
       "emb": "lata",
       "preco": 6.49,
       "estoque": 96,
@@ -632,31 +742,41 @@
       "marca": "Skol Beats",
       "volume_ml": 269,
       "abv": 7.9,
-      "gelada": true
+      "gelada": true,
+      "ean": "7891991304252",
+      "img": "https://images.openfoodfacts.org/images/products/789/199/130/4252/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991304252"
     },
     {
       "c": "drinks-prontos",
-      "nome": "Beats Red Mix Lata 269ml",
-      "emb": "lata",
+      "nome": "51 Ice Balada 275ml",
+      "emb": "garrafa",
       "preco": 6.49,
       "estoque": 96,
       "min": 24,
-      "marca": "Skol Beats",
-      "volume_ml": 269,
-      "abv": 7.9,
-      "gelada": true
+      "marca": "51",
+      "volume_ml": 275,
+      "gelada": true,
+      "ean": "7896002111034",
+      "img": "https://images.openfoodfacts.org/images/products/789/600/211/1034/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896002111034"
     },
     {
       "c": "drinks-prontos",
-      "nome": "Smirnoff Ice Lata 269ml",
+      "nome": "Absolut Vodka & Sprite Lata 269ml",
       "emb": "lata",
-      "preco": 6.99,
+      "preco": 8.99,
       "estoque": 96,
       "min": 24,
-      "marca": "Smirnoff",
+      "marca": "Absolut",
       "volume_ml": 269,
-      "abv": 5.0,
-      "gelada": true
+      "gelada": true,
+      "ean": "7894900337006",
+      "img": "https://images.openfoodfacts.org/images/products/789/490/033/7006/front_es.9.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900337006"
     },
     {
       "c": "drinks-prontos",
@@ -668,7 +788,11 @@
       "marca": "Xeque Mate",
       "volume_ml": 355,
       "abv": 5.0,
-      "gelada": true
+      "gelada": true,
+      "ean": "0798190231204",
+      "img": "https://images.openfoodfacts.org/images/products/079/819/023/1204/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0798190231204"
     },
     {
       "c": "energeticos",
@@ -682,7 +806,9 @@
       "min": 24,
       "destaque": true,
       "ean": "0040469200030",
-      "img": "https://images.openfoodfacts.org/images/products/004/046/920/0030/front_es.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/004/046/920/0030/front_es.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0040469200030"
     },
     {
       "c": "energeticos",
@@ -695,18 +821,24 @@
       "estoque": 72,
       "min": 24,
       "ean": "0070847022015",
-      "img": "https://images.openfoodfacts.org/images/products/007/084/702/2015/front_pt.6.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/007/084/702/2015/front_pt.6.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0070847022015"
     },
     {
       "c": "energeticos",
-      "nome": "Baly 2L",
-      "marca": "Baly",
-      "volume_ml": 2000,
-      "emb": "garrafa",
+      "nome": "Monster Energy Ultra Lata 473ml",
+      "marca": "Monster",
+      "volume_ml": 473,
+      "emb": "lata",
       "gelada": true,
-      "preco": 14.9,
+      "preco": 10.99,
       "estoque": 48,
-      "min": 12
+      "min": 12,
+      "ean": "0070847033929",
+      "img": "https://images.openfoodfacts.org/images/products/007/084/703/3929/front_en.5.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/0070847033929"
     },
     {
       "c": "energeticos",
@@ -719,7 +851,9 @@
       "volume_ml": 250,
       "gelada": true,
       "ean": "90424496",
-      "img": "https://images.openfoodfacts.org/images/products/000/009/042/4496/front_es.9.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/009/042/4496/front_es.9.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/90424496"
     },
     {
       "c": "energeticos",
@@ -732,18 +866,24 @@
       "volume_ml": 250,
       "gelada": true,
       "ean": "90457517",
-      "img": "https://images.openfoodfacts.org/images/products/000/009/045/7517/front_de.23.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/009/045/7517/front_de.23.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/90457517"
     },
     {
       "c": "energeticos",
-      "nome": "Monster Mango Loco 473ml",
+      "nome": "Monster Ultra Fiesta Mango 473ml",
       "emb": "lata",
       "preco": 11.49,
       "estoque": 48,
       "min": 12,
       "marca": "Monster",
       "volume_ml": 473,
-      "gelada": true
+      "gelada": true,
+      "ean": "7898938890113",
+      "img": "https://images.openfoodfacts.org/images/products/789/893/889/0113/front_es.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7898938890113"
     },
     {
       "c": "energeticos",
@@ -756,7 +896,9 @@
       "volume_ml": 473,
       "gelada": true,
       "ean": "7897395031626",
-      "img": "https://images.openfoodfacts.org/images/products/789/739/503/1626/front_en.9.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/739/503/1626/front_en.9.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7897395031626"
     },
     {
       "c": "refrigerantes",
@@ -769,29 +911,39 @@
       "estoque": 60,
       "min": 12,
       "ean": "7894900027020",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/002/7020/front_pt.8.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/490/002/7020/front_pt.8.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900027020"
     },
     {
       "c": "refrigerantes",
-      "nome": "Guaraná Antarctica 2L",
+      "nome": "Guaraná Antarctica Lata 269ml",
       "marca": "Antarctica",
-      "volume_ml": 2000,
-      "emb": "garrafa",
+      "volume_ml": 269,
+      "emb": "lata",
       "gelada": true,
-      "preco": 9.99,
+      "preco": 3.79,
       "estoque": 60,
-      "min": 12
+      "min": 12,
+      "ean": "7891991012867",
+      "img": "https://images.openfoodfacts.org/images/products/789/199/101/2867/front_en.16.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991012867"
     },
     {
       "c": "refrigerantes",
-      "nome": "Água Tônica Schweppes 350ml",
-      "marca": "Schweppes",
+      "nome": "Água Tônica Antarctica Lata 350ml",
+      "marca": "Antarctica",
       "volume_ml": 350,
       "emb": "lata",
       "gelada": true,
       "preco": 4.99,
       "estoque": 96,
-      "min": 24
+      "min": 24,
+      "ean": "7891991000840",
+      "img": "https://images.openfoodfacts.org/images/products/789/199/100/0840/front_en.13.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991000840"
     },
     {
       "c": "refrigerantes",
@@ -804,7 +956,9 @@
       "estoque": 144,
       "min": 36,
       "ean": "7894900011159",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/001/1159/front_en.15.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/490/001/1159/front_en.15.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900011159"
     },
     {
       "c": "refrigerantes",
@@ -817,7 +971,9 @@
       "estoque": 72,
       "min": 24,
       "ean": "2860900681017",
-      "img": "https://images.openfoodfacts.org/images/products/286/090/068/1017/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/286/090/068/1017/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/2860900681017"
     },
     {
       "c": "refrigerantes",
@@ -830,7 +986,9 @@
       "volume_ml": 2500,
       "gelada": true,
       "ean": "7894900701593",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/070/1593/front_pt.9.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/490/070/1593/front_pt.9.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900701593"
     },
     {
       "c": "refrigerantes",
@@ -843,7 +1001,9 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7894900030013",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/003/0013/front_pt.30.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/490/003/0013/front_pt.30.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900030013"
     },
     {
       "c": "refrigerantes",
@@ -856,7 +1016,9 @@
       "volume_ml": 2000,
       "gelada": true,
       "ean": "7892840800000",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/080/0000/front_pt.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/080/0000/front_pt.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840800000"
     },
     {
       "c": "refrigerantes",
@@ -869,7 +1031,9 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7891991000826",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/100/0826/front_es.50.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/199/100/0826/front_es.50.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891991000826"
     },
     {
       "c": "refrigerantes",
@@ -882,7 +1046,9 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7894900320015",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/032/0015/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/490/032/0015/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900320015"
     },
     {
       "c": "refrigerantes",
@@ -895,18 +1061,24 @@
       "volume_ml": 500,
       "gelada": true,
       "ean": "7892840812850",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/081/2850/front_pt.25.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/081/2850/front_pt.25.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840812850"
     },
     {
       "c": "gelo-carvao-agua",
-      "nome": "Água Mineral Crystal 500ml",
-      "marca": "Crystal",
-      "volume_ml": 500,
+      "nome": "Água Mineral Minalba 510ml",
+      "marca": "Minalba",
+      "volume_ml": 510,
       "emb": "garrafa",
       "gelada": true,
       "preco": 2.99,
       "estoque": 120,
-      "min": 24
+      "min": 24,
+      "ean": "7896065880069",
+      "img": "https://images.openfoodfacts.org/images/products/789/606/588/0069/front_pt.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896065880069"
     },
     {
       "c": "gelo-carvao-agua",
@@ -916,7 +1088,10 @@
       "preco": 14.9,
       "estoque": 40,
       "min": 10,
-      "destaque": true
+      "destaque": true,
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Ice_cube_bag_01.jpg/500px-Ice_cube_bag_01.jpg",
+      "credito": "Alicia Fagerving / Wikimedia Commons · CC BY-SA 4.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Ice_cube_bag_01.jpg"
     },
     {
       "c": "gelo-carvao-agua",
@@ -925,7 +1100,10 @@
       "emb": "saco",
       "preco": 19.9,
       "estoque": 25,
-      "min": 5
+      "min": 5,
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Charcoal_briquettes_in_bags.jpg/500px-Charcoal_briquettes_in_bags.jpg",
+      "credito": "Ossewa / Wikimedia Commons · CC BY-SA 4.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Charcoal_briquettes_in_bags.jpg"
     },
     {
       "c": "gelo-carvao-agua",
@@ -934,18 +1112,25 @@
       "emb": "pacote",
       "preco": 8.9,
       "estoque": 30,
-      "min": 5
+      "min": 5,
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg/500px-Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg",
+      "credito": "Ser Amantio di Nicolao / Wikimedia Commons · CC0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg"
     },
     {
       "c": "gelo-carvao-agua",
-      "nome": "Água com Gás Crystal 500ml",
-      "marca": "Crystal",
-      "volume_ml": 500,
+      "nome": "Água Mineral Minalba com Gás 300ml",
+      "marca": "Minalba",
+      "volume_ml": 300,
       "emb": "garrafa",
       "gelada": true,
-      "preco": 3.49,
+      "preco": 3.29,
       "estoque": 72,
-      "min": 24
+      "min": 24,
+      "ean": "7896065880052",
+      "img": "https://images.openfoodfacts.org/images/products/789/606/588/0052/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896065880052"
     },
     {
       "c": "gelo-carvao-agua",
@@ -953,7 +1138,10 @@
       "emb": "saco",
       "preco": 24.9,
       "estoque": 20,
-      "min": 5
+      "min": 5,
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ice_cube_bag_02.jpg/500px-Ice_cube_bag_02.jpg",
+      "credito": "Alicia Fagerving / Wikimedia Commons · CC BY-SA 4.0",
+      "credito_url": "https://commons.wikimedia.org/wiki/File:Ice_cube_bag_02.jpg"
     },
     {
       "c": "gelo-carvao-agua",
@@ -964,18 +1152,26 @@
       "min": 12,
       "marca": "Crystal",
       "volume_ml": 1500,
-      "gelada": true
+      "gelada": true,
+      "ean": "7894900530032",
+      "img": "https://images.openfoodfacts.org/images/products/789/490/053/0032/front_pt.21.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7894900530032"
     },
     {
       "c": "gelo-carvao-agua",
-      "nome": "Água de Coco Kero Coco 1L",
+      "nome": "Água de Coco Sococo 1L",
       "emb": "caixa",
       "preco": 12.9,
       "estoque": 24,
       "min": 6,
-      "marca": "Kero Coco",
+      "marca": "Sococo",
       "volume_ml": 1000,
-      "gelada": true
+      "gelada": true,
+      "ean": "7896004402192",
+      "img": "https://images.openfoodfacts.org/images/products/789/600/440/2192/front_en.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896004402192"
     },
     {
       "c": "gelo-carvao-agua",
@@ -988,7 +1184,9 @@
       "volume_ml": 500,
       "gelada": true,
       "ean": "7892840808044",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/080/8044/front_en.19.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/080/8044/front_en.19.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840808044"
     },
     {
       "c": "snacks-chocolates",
@@ -1000,7 +1198,9 @@
       "min": 8,
       "destaque": true,
       "ean": "7892840822446",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2446/front_en.28.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2446/front_en.28.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840822446"
     },
     {
       "c": "snacks-chocolates",
@@ -1011,7 +1211,9 @@
       "estoque": 30,
       "min": 8,
       "ean": "7892840817978",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/081/7978/front_pt.4.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/081/7978/front_pt.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840817978"
     },
     {
       "c": "snacks-chocolates",
@@ -1022,7 +1224,9 @@
       "estoque": 20,
       "min": 5,
       "ean": "7896004006277",
-      "img": "https://images.openfoodfacts.org/images/products/789/600/400/6277/front_pt.24.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/600/400/6277/front_pt.24.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896004006277"
     },
     {
       "c": "snacks-chocolates",
@@ -1033,16 +1237,22 @@
       "estoque": 36,
       "min": 10,
       "ean": "7896058599794",
-      "img": "https://images.openfoodfacts.org/images/products/789/605/859/9794/front_pt.10.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/605/859/9794/front_pt.10.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896058599794"
     },
     {
       "c": "snacks-chocolates",
-      "nome": "Chocolate Lacta Ao Leite 80g",
+      "nome": "Chocolate Lacta Laka 80g",
       "marca": "Lacta",
       "emb": "barra",
       "preco": 7.49,
       "estoque": 40,
-      "min": 10
+      "min": 10,
+      "ean": "7622210674319",
+      "img": "https://images.openfoodfacts.org/images/products/762/221/067/4319/front_pt.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7622210674319"
     },
     {
       "c": "snacks-chocolates",
@@ -1053,16 +1263,22 @@
       "estoque": 48,
       "min": 12,
       "ean": "7891000248829",
-      "img": "https://images.openfoodfacts.org/images/products/789/100/024/8829/front_pt.12.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/100/024/8829/front_pt.12.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7891000248829"
     },
     {
       "c": "snacks-chocolates",
-      "nome": "Bis Xtra Ao Leite 45g",
+      "nome": "Bis Ao Leite 140g",
       "marca": "Lacta",
       "emb": "unidade",
-      "preco": 4.49,
+      "preco": 8.99,
       "estoque": 48,
-      "min": 12
+      "min": 12,
+      "ean": "7896019603430",
+      "img": "https://images.openfoodfacts.org/images/products/789/601/960/3430/front_pt.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7896019603430"
     },
     {
       "c": "snacks-chocolates",
@@ -1073,7 +1289,9 @@
       "estoque": 60,
       "min": 15,
       "ean": "78938823",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/8823/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/893/8823/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78938823"
     },
     {
       "c": "snacks-chocolates",
@@ -1084,7 +1302,9 @@
       "min": 8,
       "marca": "Cheetos",
       "ean": "7892840822323",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2323/front_en.4.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2323/front_en.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840822323"
     },
     {
       "c": "snacks-chocolates",
@@ -1095,7 +1315,9 @@
       "min": 8,
       "marca": "Fandangos",
       "ean": "7892840822859",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2859/front_en.4.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2859/front_en.4.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840822859"
     },
     {
       "c": "snacks-chocolates",
@@ -1106,16 +1328,22 @@
       "min": 6,
       "marca": "Cebolitos",
       "ean": "7892840822804",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2804/front_en.3.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2804/front_en.3.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7892840822804"
     },
     {
       "c": "snacks-chocolates",
-      "nome": "Trident Menta 8g",
-      "emb": "unidade",
-      "preco": 2.99,
+      "nome": "Trident Menta 25,2g",
+      "emb": "caixa",
+      "preco": 7.49,
       "estoque": 60,
       "min": 15,
-      "marca": "Trident"
+      "marca": "Trident",
+      "ean": "7622300847791",
+      "img": "https://images.openfoodfacts.org/images/products/762/230/084/7791/front_pt.17.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/7622300847791"
     },
     {
       "c": "snacks-chocolates",
@@ -1126,7 +1354,9 @@
       "min": 20,
       "marca": "Lacta",
       "ean": "78939301",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9301/front_pt.18.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9301/front_pt.18.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78939301"
     },
     {
       "c": "snacks-chocolates",
@@ -1137,7 +1367,9 @@
       "min": 20,
       "marca": "Lacta",
       "ean": "78939318",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9318/front_pt.25.400.jpg"
+      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9318/front_pt.25.400.jpg",
+      "credito": "Open Food Facts · CC BY-SA",
+      "credito_url": "https://br.openfoodfacts.org/produto/78939318"
     }
   ]
 }

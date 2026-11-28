@@ -35,6 +35,8 @@ export interface Produto {
   preco: number;
   preco_promocional: number | null;
   imagem_url: string | null;
+  imagem_credito: string | null;
+  imagem_credito_url: string | null;
   destaque: boolean;
   /** saldo na loja principal */
   estoque: number;

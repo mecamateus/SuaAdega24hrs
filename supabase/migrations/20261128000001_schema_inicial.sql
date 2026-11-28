@@ -107,6 +107,8 @@ create table produtos (
   preco_promocional numeric(10,2) check (preco_promocional is null or preco_promocional >= 0),
   custo             numeric(10,2),
   imagem_url        text,
+  imagem_credito    text,                      -- autor/licença da foto, quando não é da própria adega
+  imagem_credito_url text,
   destaque          boolean not null default false,
   ativo             boolean not null default true,
   created_at        timestamptz not null default now(),

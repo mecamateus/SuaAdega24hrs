@@ -63,7 +63,7 @@ export function CascaLoja({ adega, categorias, demo, children }: Props) {
             <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR" className="underline hover:text-white/60" target="_blank" rel="noreferrer">
               CC BY-SA
             </a>
-            )
+            ) e Wikimedia Commons — crédito de cada foto na página do produto
           </span>
         </footer>
       </div>

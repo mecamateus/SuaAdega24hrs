@@ -27,6 +27,8 @@ function vitrineDemo(): Vitrine {
       preco: p.preco,
       preco_promocional: "promo" in p ? (p.promo ?? null) : null,
       imagem_url: "img" in p ? (p.img ?? null) : null,
+      imagem_credito: "credito" in p ? (p.credito ?? null) : null,
+      imagem_credito_url: "credito_url" in p ? (p.credito_url ?? null) : null,
       destaque: "destaque" in p ? !!p.destaque : false,
       estoque: p.estoque,
       estoque_minimo: p.min,
@@ -67,7 +69,7 @@ export const carregarVitrine = cache(async (): Promise<Vitrine> => {
     sb
       .from("produtos")
       .select(
-        "id, slug, nome, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, destaque, estoque(quantidade, minimo)"
+        "id, slug, nome, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, estoque(quantidade, minimo)"
       )
       .eq("tenant_id", adega.id)
       .eq("ativo", true)
