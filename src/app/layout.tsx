@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { MolduraCelular } from "@/components/moldura-celular";
 import { RegistrarSW } from "@/components/registrar-sw";
+import { VoltarApresentacao } from "@/components/voltar-apresentacao";
 import { VARIANTE } from "@/lib/supabase/config";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <div className="conteudo-app flex min-h-full flex-1 flex-col">{children}</div>
         {VARIANTE === "app" && <MolduraCelular nome="SuaAdega24hrs" />}
+        <VoltarApresentacao />
         <RegistrarSW />
       </body>
     </html>
