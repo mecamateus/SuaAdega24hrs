@@ -1,51 +1,58 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check, Snowflake, Sun } from "lucide-react";
+import { Stepper } from "@/components/loja/gaveta-carrinho";
 import { useCarrinho } from "@/lib/carrinho";
 import { precoFinal, type Produto } from "@/lib/tipos";
 
 export function AdicionarAoCarrinho({ produto }: { produto: Produto }) {
   const { adicionar } = useCarrinho();
-  const router = useRouter();
   const [qtd, setQtd] = useState(1);
   const [gelada, setGelada] = useState(produto.vende_gelada);
+  const [ok, setOk] = useState(false);
   const max = produto.estoque;
 
   if (max <= 0) return null;
 
   return (
-    <div className="mt-5 space-y-3">
+    <div className="mt-6 space-y-3">
       {produto.vende_gelada && (
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          {[true, false].map((g) => (
+        <div className="grid grid-cols-2 gap-2 rounded-2xl bg-white/[0.04] p-1 text-sm">
+          {[
+            { v: true, rotulo: "Gelada", icone: Snowflake },
+            { v: false, rotulo: "Natural", icone: Sun },
+          ].map((o) => (
             <button
-              key={String(g)}
-              onClick={() => setGelada(g)}
-              className={`rounded-xl border py-2.5 ${gelada === g ? "border-gelado bg-gelado/10 text-gelado" : "border-borda"}`}
+              key={o.rotulo}
+              onClick={() => setGelada(o.v)}
+              className={`flex items-center justify-center gap-2 rounded-xl py-2.5 transition ${
+                gelada === o.v ? "bg-white/10 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" : "text-white/50 hover:text-white"
+              }`}
             >
-              {g ? "❄ Gelada" : "Natural"}
+              <o.icone className={`h-4 w-4 ${o.v && gelada ? "text-gelado" : ""}`} /> {o.rotulo}
             </button>
           ))}
         </div>
       )}
       <div className="flex gap-3">
-        <div className="flex items-center rounded-full border border-borda">
-          <button className="h-12 w-12 text-xl" onClick={() => setQtd((q) => Math.max(1, q - 1))} aria-label="Menos">
-            −
-          </button>
-          <span className="w-8 text-center font-bold">{qtd}</span>
-          <button className="h-12 w-12 text-xl" onClick={() => setQtd((q) => Math.min(max, q + 1))} aria-label="Mais">
-            +
-          </button>
+        <div className="flex items-center">
+          <Stepper valor={qtd} max={max} onMudar={(v) => setQtd(Math.max(1, Math.min(max, v)))} />
         </div>
         <button
           onClick={() => {
             adicionar({ produto_id: produto.id, nome: produto.nome, preco: precoFinal(produto), gelada }, qtd);
-            router.push("/carrinho");
+            setOk(true);
+            setTimeout(() => setOk(false), 1400);
           }}
-          className="flex-1 rounded-full bg-marca font-bold text-fundo active:scale-[0.98]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-marca py-3.5 font-semibold text-black transition hover:bg-marca-forte active:scale-[0.98]"
         >
-          Adicionar
+          {ok ? (
+            <>
+              <Check className="h-5 w-5" /> Adicionado
+            </>
+          ) : (
+            "Adicionar ao carrinho"
+          )}
         </button>
       </div>
     </div>

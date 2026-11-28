@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChevronLeft } from "lucide-react";
 import { ImagemProduto } from "@/components/imagem-produto";
 import { AdicionarAoCarrinho } from "./adicionar";
 import { carregarVitrine } from "@/lib/catalogo";
@@ -25,36 +26,42 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
   const ficha = [
     ["Marca", p.marca],
     ["Volume", volume(p.volume_ml)],
-    ["Teor alcoólico", temAlcool(p) ? `${p.teor_alcoolico!.toLocaleString("pt-BR")}%` : "Sem álcool"],
+    ["Teor alcoólico", p.teor_alcoolico == null ? null : temAlcool(p) ? `${p.teor_alcoolico.toLocaleString("pt-BR")}%` : "Sem álcool"],
     ["Embalagem", p.embalagem],
-    ["Retornável", p.retornavel ? "Sim — traga o casco para pagar menos" : null],
+    ["Retornável", p.retornavel ? "Sim — traga o casco" : null],
   ].filter(([, v]) => v);
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <Link href={c ? `/#${c.slug}` : "/"} className="text-sm text-suave">
-        ← {c?.nome ?? "Voltar"}
+    <div className="mx-auto max-w-5xl pt-4">
+      <Link href={c ? `/categoria/${c.slug}` : "/"} className="inline-flex items-center gap-1 text-sm text-white/50 hover:text-white">
+        <ChevronLeft className="h-4 w-4" /> {c?.nome ?? "Voltar"}
       </Link>
-      <div className="mt-3 grid gap-6 sm:grid-cols-2">
-        <ImagemProduto produto={p} categoriaSlug={c?.slug} icone={c?.icone} className="rounded-3xl" />
-        <div>
-          <h1 className="text-2xl font-bold">{p.nome}</h1>
-          <div className="mt-3">
-            {p.preco_promocional != null && <span className="mr-2 text-suave line-through">{reais(p.preco)}</span>}
-            <span className="text-3xl font-black text-marca">{reais(precoFinal(p))}</span>
+      <div className="mt-4 grid gap-6 md:grid-cols-2">
+        <div className="vidro rounded-[2rem] p-3">
+          <ImagemProduto produto={p} categoriaSlug={c?.slug} grande className="rounded-3xl" />
+        </div>
+        <div className="vidro flex flex-col rounded-[2rem] p-6">
+          {p.marca && <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">{p.marca}</p>}
+          <h1 className="mt-2 font-display text-3xl font-semibold leading-tight tracking-tight">{p.nome}</h1>
+          <div className="mt-5 flex items-baseline gap-3">
+            <span className="font-display text-4xl font-semibold tracking-tight">{reais(precoFinal(p))}</span>
+            {p.preco_promocional != null && <span className="text-white/35 line-through">{reais(p.preco)}</span>}
           </div>
-          <p className={`mt-1 text-sm ${p.estoque > 0 ? "text-emerald-400" : "text-red-400"}`}>
+          <p className={`mt-1.5 flex items-center gap-1.5 text-sm ${p.estoque > 0 ? "text-emerald-300/90" : "text-red-300"}`}>
+            <span className={`h-1.5 w-1.5 rounded-full ${p.estoque > 0 ? "bg-emerald-400" : "bg-red-400"}`} />
             {p.estoque > 0 ? `${p.estoque} em estoque agora` : "Esgotado no momento"}
           </p>
           <AdicionarAoCarrinho produto={p} />
-          <dl className="mt-6 divide-y divide-borda rounded-2xl border border-borda bg-superficie text-sm">
-            {ficha.map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4 px-4 py-3">
-                <dt className="text-suave">{k}</dt>
-                <dd className="text-right">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          {ficha.length > 0 && (
+            <dl className="mt-auto divide-y divide-white/[0.06] pt-6 text-sm">
+              {ficha.map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-white/45">{k}</dt>
+                  <dd className="text-right first-letter:uppercase">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </div>
     </div>

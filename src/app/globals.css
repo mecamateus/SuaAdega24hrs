@@ -1,14 +1,16 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
 
 :root {
-  --fundo: #0c0a09;
+  --fundo: #0a0908;
   --superficie: #1c1917;
   --borda: #292524;
   --texto: #fafaf9;
   --suave: #a8a29e;
-  --marca: #f59e0b;
-  --marca-forte: #d97706;
-  --gelado: #38bdf8;
+  --marca: #fbbf24;
+  --marca-forte: #f59e0b;
+  --gelado: #7dd3fc;
 }
 
 @theme inline {
@@ -20,7 +22,8 @@
   --color-marca: var(--marca);
   --color-marca-forte: var(--marca-forte);
   --color-gelado: var(--gelado);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -33,6 +36,84 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ---------- Glass ---------- */
+
+/* painel de vidro padrão */
+@utility vidro {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
+  border: 1px solid rgb(255 255 255 / 0.09);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 32px -12px rgb(0 0 0 / 0.5);
+}
+
+/* vidro mais leve, para itens dentro de painéis */
+@utility vidro-leve {
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.07);
+}
+
+/* campo de formulário */
+@utility campo {
+  width: 100%;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  &::placeholder {
+    color: rgb(168 162 158 / 0.8);
+  }
+  &:focus {
+    border-color: rgb(251 191 36 / 0.6);
+    background: rgb(255 255 255 / 0.06);
+  }
+}
+
+/* fundo ambiente: luzes desfocadas por trás do vidro */
+.ambiente {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--fundo);
+  pointer-events: none;
+}
+.ambiente::before,
+.ambiente::after,
+.ambiente span {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+}
+.ambiente::before {
+  width: 46vw;
+  height: 46vw;
+  left: -10vw;
+  top: -14vw;
+  background: radial-gradient(circle, #b45309, transparent 70%);
+  opacity: 0.55;
+}
+.ambiente::after {
+  width: 40vw;
+  height: 40vw;
+  right: -12vw;
+  top: 18vh;
+  background: radial-gradient(circle, #6d28d9, transparent 70%);
+  opacity: 0.35;
+}
+.ambiente span {
+  width: 36vw;
+  height: 36vw;
+  left: 30vw;
+  bottom: -20vw;
+  background: radial-gradient(circle, #0e7490, transparent 70%);
+  opacity: 0.3;
+}
+
 /* PWA instalada: respeita notch/barra do sistema */
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom);
@@ -43,6 +124,36 @@ body {
 }
 .scroll-x::-webkit-scrollbar {
   display: none;
+}
+
+.scroll-fino {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.12) transparent;
+}
+
+@keyframes entrar-direita {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes entrar-esquerda {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+.anim-direita {
+  animation: entrar-direita 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-esquerda {
+  animation: entrar-esquerda 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-surgir {
+  animation: surgir 0.2s ease-out;
 }
 
 /* variante "app" no computador: só a moldura de celular aparece */
