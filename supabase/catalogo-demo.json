@@ -337,6 +337,126 @@
       "credito_url": "https://br.openfoodfacts.org/produto/7896045506040"
     },
     {
+      "c": "cervejas",
+      "nome": "Petra Puro Malte Lata 350ml",
+      "emb": "lata",
+      "preco": 3.49,
+      "estoque": 240,
+      "min": 48,
+      "marca": "Petra",
+      "volume_ml": 350,
+      "abv": 4.7,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Devassa Puro Malte Lata 350ml",
+      "emb": "lata",
+      "preco": 3.99,
+      "estoque": 180,
+      "min": 36,
+      "marca": "Devassa",
+      "volume_ml": 350,
+      "abv": 4.8,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Bohemia Puro Malte Lata 350ml",
+      "emb": "lata",
+      "preco": 3.99,
+      "estoque": 180,
+      "min": 36,
+      "marca": "Bohemia",
+      "volume_ml": 350,
+      "abv": 4.8,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Colorado Appia Long Neck 355ml",
+      "emb": "long neck",
+      "preco": 8.99,
+      "estoque": 72,
+      "min": 12,
+      "marca": "Colorado",
+      "volume_ml": 355,
+      "abv": 5.5,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Colorado Ribeirão Lager Long Neck 355ml",
+      "emb": "long neck",
+      "preco": 7.49,
+      "estoque": 72,
+      "min": 12,
+      "marca": "Colorado",
+      "volume_ml": 355,
+      "abv": 4.5,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Baden Baden Golden Ale 600ml",
+      "emb": "garrafa",
+      "preco": 19.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Baden Baden",
+      "volume_ml": 600,
+      "abv": 5.0,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Patagonia Amber Lager Long Neck 355ml",
+      "emb": "long neck",
+      "preco": 8.49,
+      "estoque": 72,
+      "min": 12,
+      "marca": "Patagonia",
+      "volume_ml": 355,
+      "abv": 4.5,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Beck's Long Neck 330ml",
+      "emb": "long neck",
+      "preco": 6.49,
+      "estoque": 96,
+      "min": 24,
+      "marca": "Beck's",
+      "volume_ml": 330,
+      "abv": 5.0,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Império Puro Malte Lata 350ml",
+      "emb": "lata",
+      "preco": 3.29,
+      "estoque": 240,
+      "min": 48,
+      "marca": "Império",
+      "volume_ml": 350,
+      "abv": 4.5,
+      "gelada": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Skol Litrão 1L (retornável)",
+      "emb": "garrafa",
+      "preco": 7.99,
+      "estoque": 60,
+      "min": 12,
+      "marca": "Skol",
+      "volume_ml": 1000,
+      "abv": 4.7,
+      "gelada": true
+    },
+    {
       "c": "destilados",
       "nome": "Vodka Smirnoff 998ml",
       "marca": "Smirnoff",
@@ -579,6 +699,116 @@
       "credito_url": "https://br.openfoodfacts.org/produto/3057770000805"
     },
     {
+      "c": "destilados",
+      "nome": "Vodka Ketel One 1L",
+      "emb": "garrafa",
+      "preco": 129.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Ketel One",
+      "volume_ml": 1000,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Vodka Absolut Citron 1L",
+      "emb": "garrafa",
+      "preco": 99.9,
+      "estoque": 10,
+      "min": 3,
+      "marca": "Absolut",
+      "volume_ml": 1000,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Whisky Johnnie Walker Black Label 1L",
+      "emb": "garrafa",
+      "preco": 199.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Johnnie Walker",
+      "volume_ml": 1000,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Whiskey Jack Daniel's Tennessee Honey 1L",
+      "emb": "garrafa",
+      "preco": 179.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Jack Daniel's",
+      "volume_ml": 1000,
+      "abv": 35.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Whisky White Horse 1L",
+      "emb": "garrafa",
+      "preco": 69.9,
+      "estoque": 18,
+      "min": 4,
+      "marca": "White Horse",
+      "volume_ml": 1000,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Whisky Old Parr 12 anos 1L",
+      "emb": "garrafa",
+      "preco": 219.9,
+      "estoque": 6,
+      "min": 2,
+      "marca": "Old Parr",
+      "volume_ml": 1000,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Gin Beefeater London Dry 750ml",
+      "emb": "garrafa",
+      "preco": 109.9,
+      "estoque": 10,
+      "min": 3,
+      "marca": "Beefeater",
+      "volume_ml": 750,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Gin Bombay Sapphire 750ml",
+      "emb": "garrafa",
+      "preco": 139.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Bombay Sapphire",
+      "volume_ml": 750,
+      "abv": 40.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Licor 43 700ml",
+      "emb": "garrafa",
+      "preco": 159.9,
+      "estoque": 6,
+      "min": 2,
+      "marca": "Licor 43",
+      "volume_ml": 700,
+      "abv": 31.0
+    },
+    {
+      "c": "destilados",
+      "nome": "Licor Baileys 750ml",
+      "emb": "garrafa",
+      "preco": 129.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Baileys",
+      "volume_ml": 750,
+      "abv": 17.0
+    },
+    {
       "c": "vinhos",
       "nome": "Casillero del Diablo Reserva Merlot 750ml",
       "marca": "Concha y Toro",
@@ -701,6 +931,119 @@
       "credito_url": "https://br.openfoodfacts.org/produto/7804339002765"
     },
     {
+      "c": "vinhos",
+      "nome": "Santa Helena Reservado Cabernet Sauvignon 750ml",
+      "emb": "garrafa",
+      "preco": 34.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Santa Helena",
+      "volume_ml": 750,
+      "abv": 13.0
+    },
+    {
+      "c": "vinhos",
+      "nome": "Concha y Toro Reservado Cabernet Sauvignon 750ml",
+      "emb": "garrafa",
+      "preco": 39.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Concha y Toro",
+      "volume_ml": 750,
+      "abv": 13.0
+    },
+    {
+      "c": "vinhos",
+      "nome": "Miolo Seleção Cabernet Sauvignon & Merlot 750ml",
+      "emb": "garrafa",
+      "preco": 54.9,
+      "estoque": 12,
+      "min": 3,
+      "marca": "Miolo",
+      "volume_ml": 750,
+      "abv": 13.0
+    },
+    {
+      "c": "vinhos",
+      "nome": "Periquita Tinto 750ml",
+      "emb": "garrafa",
+      "preco": 69.9,
+      "estoque": 12,
+      "min": 3,
+      "marca": "José Maria da Fonseca",
+      "volume_ml": 750,
+      "abv": 13.0
+    },
+    {
+      "c": "vinhos",
+      "nome": "Espumante Salton Brut 750ml",
+      "emb": "garrafa",
+      "preco": 49.9,
+      "estoque": 12,
+      "min": 3,
+      "marca": "Salton",
+      "volume_ml": 750,
+      "abv": 11.5,
+      "gelada": true
+    },
+    {
+      "c": "vinhos",
+      "nome": "Chandon Brut Rosé 750ml",
+      "emb": "garrafa",
+      "preco": 119.9,
+      "estoque": 8,
+      "min": 2,
+      "marca": "Chandon",
+      "volume_ml": 750,
+      "abv": 12.0,
+      "gelada": true
+    },
+    {
+      "c": "vinhos",
+      "nome": "Casal Garcia Vinho Verde 750ml",
+      "emb": "garrafa",
+      "preco": 59.9,
+      "estoque": 12,
+      "min": 3,
+      "marca": "Casal Garcia",
+      "volume_ml": 750,
+      "abv": 10.0,
+      "gelada": true
+    },
+    {
+      "c": "vinhos",
+      "nome": "Trapiche Malbec 750ml",
+      "emb": "garrafa",
+      "preco": 54.9,
+      "estoque": 12,
+      "min": 3,
+      "marca": "Trapiche",
+      "volume_ml": 750,
+      "abv": 13.5
+    },
+    {
+      "c": "vinhos",
+      "nome": "Alamos Malbec 750ml",
+      "emb": "garrafa",
+      "preco": 79.9,
+      "estoque": 10,
+      "min": 3,
+      "marca": "Alamos",
+      "volume_ml": 750,
+      "abv": 13.5
+    },
+    {
+      "c": "vinhos",
+      "nome": "Quinta do Morgado Tinto Suave 750ml",
+      "emb": "garrafa",
+      "preco": 22.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Quinta do Morgado",
+      "volume_ml": 750,
+      "abv": 10.5
+    },
+    {
       "c": "drinks-prontos",
       "nome": "Smirnoff Ice Long Neck 275ml",
       "marca": "Smirnoff",
@@ -793,6 +1136,77 @@
       "img": "https://images.openfoodfacts.org/images/products/079/819/023/1204/front_en.3.400.jpg",
       "credito": "Open Food Facts · CC BY-SA",
       "credito_url": "https://br.openfoodfacts.org/produto/0798190231204"
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Skol Beats GT Lata 269ml",
+      "emb": "lata",
+      "preco": 6.49,
+      "estoque": 96,
+      "min": 24,
+      "marca": "Skol Beats",
+      "volume_ml": 269,
+      "abv": 7.9,
+      "gelada": true
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Beats Red Mix Lata 269ml",
+      "emb": "lata",
+      "preco": 6.49,
+      "estoque": 96,
+      "min": 24,
+      "marca": "Skol Beats",
+      "volume_ml": 269,
+      "abv": 7.9,
+      "gelada": true
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Smirnoff Ice Lata 269ml",
+      "emb": "lata",
+      "preco": 6.99,
+      "estoque": 96,
+      "min": 24,
+      "marca": "Smirnoff",
+      "volume_ml": 269,
+      "abv": 5.0,
+      "gelada": true
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Gordon's Gin & Tônica Lata 269ml",
+      "emb": "lata",
+      "preco": 9.99,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Gordon's",
+      "volume_ml": 269,
+      "abv": 5.0,
+      "gelada": true
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Jack Daniel's & Coca-Cola Lata 350ml",
+      "emb": "lata",
+      "preco": 12.9,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Jack Daniel's",
+      "volume_ml": 350,
+      "abv": 5.0,
+      "gelada": true
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Catuaba Selvagem 1L",
+      "emb": "garrafa",
+      "preco": 19.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Catuaba Selvagem",
+      "volume_ml": 1000,
+      "abv": 13.5
     },
     {
       "c": "energeticos",
@@ -899,6 +1313,61 @@
       "img": "https://images.openfoodfacts.org/images/products/789/739/503/1626/front_en.9.400.jpg",
       "credito": "Open Food Facts · CC BY-SA",
       "credito_url": "https://br.openfoodfacts.org/produto/7897395031626"
+    },
+    {
+      "c": "energeticos",
+      "nome": "Red Bull Melancia 250ml",
+      "emb": "lata",
+      "preco": 10.49,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Red Bull",
+      "volume_ml": 250,
+      "gelada": true
+    },
+    {
+      "c": "energeticos",
+      "nome": "Monster Pipeline Punch 473ml",
+      "emb": "lata",
+      "preco": 11.49,
+      "estoque": 36,
+      "min": 12,
+      "marca": "Monster",
+      "volume_ml": 473,
+      "gelada": true
+    },
+    {
+      "c": "energeticos",
+      "nome": "Burn Energy Drink Lata 260ml",
+      "emb": "lata",
+      "preco": 6.99,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Burn",
+      "volume_ml": 260,
+      "gelada": true
+    },
+    {
+      "c": "energeticos",
+      "nome": "Fusion Energy Drink 1L",
+      "emb": "garrafa",
+      "preco": 12.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Fusion",
+      "volume_ml": 1000,
+      "gelada": true
+    },
+    {
+      "c": "energeticos",
+      "nome": "Baly Energy Drink 2L",
+      "emb": "garrafa",
+      "preco": 14.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Baly",
+      "volume_ml": 2000,
+      "gelada": true
     },
     {
       "c": "refrigerantes",
@@ -1066,6 +1535,83 @@
       "credito_url": "https://br.openfoodfacts.org/produto/7892840812850"
     },
     {
+      "c": "refrigerantes",
+      "nome": "Guaraná Antarctica 2L",
+      "emb": "garrafa",
+      "preco": 9.99,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Antarctica",
+      "volume_ml": 2000,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Coca-Cola 600ml",
+      "emb": "garrafa",
+      "preco": 6.99,
+      "estoque": 72,
+      "min": 24,
+      "marca": "Coca-Cola",
+      "volume_ml": 600,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Sprite 2L",
+      "emb": "garrafa",
+      "preco": 8.99,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Sprite",
+      "volume_ml": 2000,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Fanta Uva Lata 350ml",
+      "emb": "lata",
+      "preco": 4.99,
+      "estoque": 72,
+      "min": 24,
+      "marca": "Fanta",
+      "volume_ml": 350,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Kuat Guaraná 2L",
+      "emb": "garrafa",
+      "preco": 7.49,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Kuat",
+      "volume_ml": 2000,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Schweppes Água Tônica Lata 350ml",
+      "emb": "lata",
+      "preco": 4.99,
+      "estoque": 72,
+      "min": 24,
+      "marca": "Schweppes",
+      "volume_ml": 350,
+      "gelada": true
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Pepsi Black Lata 350ml",
+      "emb": "lata",
+      "preco": 4.49,
+      "estoque": 72,
+      "min": 24,
+      "marca": "Pepsi",
+      "volume_ml": 350,
+      "gelada": true
+    },
+    {
       "c": "gelo-carvao-agua",
       "nome": "Água Mineral Minalba 510ml",
       "marca": "Minalba",
@@ -1187,6 +1733,63 @@
       "img": "https://images.openfoodfacts.org/images/products/789/284/080/8044/front_en.19.400.jpg",
       "credito": "Open Food Facts · CC BY-SA",
       "credito_url": "https://br.openfoodfacts.org/produto/7892840808044"
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Água Mineral Crystal 500ml",
+      "emb": "garrafa",
+      "preco": 2.99,
+      "estoque": 120,
+      "min": 24,
+      "marca": "Crystal",
+      "volume_ml": 500,
+      "gelada": true
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Água com Gás Crystal 500ml",
+      "emb": "garrafa",
+      "preco": 3.49,
+      "estoque": 72,
+      "min": 24,
+      "marca": "Crystal",
+      "volume_ml": 500,
+      "gelada": true
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Água de Coco Kero Coco 1L",
+      "emb": "caixa",
+      "preco": 12.9,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Kero Coco",
+      "volume_ml": 1000,
+      "gelada": true
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Gelo Triturado 2kg",
+      "emb": "saco",
+      "preco": 9.9,
+      "estoque": 30,
+      "min": 8
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Carvão Vegetal 5kg",
+      "emb": "saco",
+      "preco": 29.9,
+      "estoque": 15,
+      "min": 4
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Guardanapo de Papel 50 un",
+      "emb": "pacote",
+      "preco": 4.9,
+      "estoque": 40,
+      "min": 10
     },
     {
       "c": "snacks-chocolates",
@@ -1370,6 +1973,78 @@
       "img": "https://images.openfoodfacts.org/images/products/000/007/893/9318/front_pt.25.400.jpg",
       "credito": "Open Food Facts · CC BY-SA",
       "credito_url": "https://br.openfoodfacts.org/produto/78939318"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Torcida Pimenta Mexicana 70g",
+      "emb": "pacote",
+      "preco": 4.99,
+      "estoque": 40,
+      "min": 10,
+      "marca": "Torcida"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Ruffles Cebola e Salsa 115g",
+      "emb": "pacote",
+      "preco": 11.99,
+      "estoque": 24,
+      "min": 6,
+      "marca": "Ruffles"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Pringles Creme e Cebola 104g",
+      "emb": "tubo",
+      "preco": 16.9,
+      "estoque": 20,
+      "min": 5,
+      "marca": "Pringles"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Chocolate Lacta Ao Leite 80g",
+      "emb": "barra",
+      "preco": 7.49,
+      "estoque": 40,
+      "min": 10,
+      "marca": "Lacta"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Bis Xtra Ao Leite 45g",
+      "emb": "unidade",
+      "preco": 4.49,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Lacta"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Snickers 45g",
+      "emb": "unidade",
+      "preco": 4.99,
+      "estoque": 48,
+      "min": 12,
+      "marca": "Snickers"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Mentos Menta 37,5g",
+      "emb": "unidade",
+      "preco": 3.49,
+      "estoque": 60,
+      "min": 15,
+      "marca": "Mentos"
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Halls Extra Forte 28g",
+      "emb": "unidade",
+      "preco": 2.99,
+      "estoque": 60,
+      "min": 15,
+      "marca": "Halls"
     }
   ]
 }
