@@ -7,49 +7,530 @@
     "taxa_entrega": 7.9,
     "pedido_minimo": 30,
     "raio_entrega_km": 5,
-    "endereco": { "logradouro": "Av. Afonso Pena", "numero": "1000", "bairro": "Centro", "cidade": "Belo Horizonte", "uf": "MG", "cep": "30130-000" }
+    "endereco": {
+      "logradouro": "Av. Afonso Pena",
+      "numero": "1000",
+      "bairro": "Centro",
+      "cidade": "Belo Horizonte",
+      "uf": "MG",
+      "cep": "30130-000"
+    }
   },
   "categorias": [
-    { "slug": "cervejas", "nome": "Cervejas", "icone": "🍺" },
-    { "slug": "destilados", "nome": "Destilados", "icone": "🥃" },
-    { "slug": "vinhos", "nome": "Vinhos e espumantes", "icone": "🍷" },
-    { "slug": "drinks-prontos", "nome": "Drinks prontos", "icone": "🍹" },
-    { "slug": "energeticos", "nome": "Energéticos", "icone": "⚡" },
-    { "slug": "sem-alcool", "nome": "Refris e água", "icone": "🥤" },
-    { "slug": "gelo-e-carvao", "nome": "Gelo, carvão e cia", "icone": "🧊" }
+    {
+      "slug": "cervejas",
+      "nome": "Cervejas",
+      "icone": "🍺"
+    },
+    {
+      "slug": "destilados",
+      "nome": "Destilados",
+      "icone": "🥃"
+    },
+    {
+      "slug": "vinhos",
+      "nome": "Vinhos e espumantes",
+      "icone": "🍷"
+    },
+    {
+      "slug": "drinks-prontos",
+      "nome": "Drinks prontos",
+      "icone": "🍹"
+    },
+    {
+      "slug": "energeticos",
+      "nome": "Energéticos",
+      "icone": "⚡"
+    },
+    {
+      "slug": "refrigerantes",
+      "nome": "Refrigerantes",
+      "icone": "🥤"
+    },
+    {
+      "slug": "gelo-carvao-agua",
+      "nome": "Gelo, carvão, água e outros",
+      "icone": "🧊"
+    },
+    {
+      "slug": "snacks-chocolates",
+      "nome": "Snacks e chocolates",
+      "icone": "🍫"
+    }
   ],
   "produtos": [
-    { "c": "cervejas", "nome": "Heineken Long Neck 330ml", "marca": "Heineken", "volume_ml": 330, "abv": 5.0, "emb": "long neck", "gelada": true, "preco": 7.49, "estoque": 240, "min": 48, "destaque": true },
-    { "c": "cervejas", "nome": "Heineken Lata 350ml — Pack 12", "marca": "Heineken", "volume_ml": 350, "abv": 5.0, "emb": "pack", "pack": 12, "gelada": true, "preco": 64.9, "promo": 59.9, "estoque": 30, "min": 6, "destaque": true },
-    { "c": "cervejas", "nome": "Brahma Duplo Malte Lata 350ml", "marca": "Brahma", "volume_ml": 350, "abv": 4.7, "emb": "lata", "gelada": true, "preco": 3.99, "estoque": 360, "min": 72 },
-    { "c": "cervejas", "nome": "Skol Lata 350ml", "marca": "Skol", "volume_ml": 350, "abv": 4.7, "emb": "lata", "gelada": true, "preco": 3.49, "estoque": 480, "min": 96 },
-    { "c": "cervejas", "nome": "Original 600ml (retornável)", "marca": "Antarctica", "volume_ml": 600, "abv": 4.9, "emb": "garrafa", "retornavel": true, "gelada": true, "preco": 9.9, "estoque": 120, "min": 24 },
-    { "c": "cervejas", "nome": "Stella Artois Long Neck 330ml", "marca": "Stella Artois", "volume_ml": 330, "abv": 5.0, "emb": "long neck", "gelada": true, "preco": 6.99, "estoque": 144, "min": 24 },
-    { "c": "cervejas", "nome": "Corona Extra Long Neck 330ml", "marca": "Corona", "volume_ml": 330, "abv": 4.5, "emb": "long neck", "gelada": true, "preco": 7.99, "estoque": 96, "min": 24 },
-    { "c": "cervejas", "nome": "Spaten Lata 350ml", "marca": "Spaten", "volume_ml": 350, "abv": 5.2, "emb": "lata", "gelada": true, "preco": 4.99, "estoque": 240, "min": 48 },
-    { "c": "cervejas", "nome": "Budweiser Lata 350ml", "marca": "Budweiser", "volume_ml": 350, "abv": 5.0, "emb": "lata", "gelada": true, "preco": 4.49, "estoque": 200, "min": 48 },
-    { "c": "destilados", "nome": "Vodka Smirnoff 998ml", "marca": "Smirnoff", "volume_ml": 998, "abv": 37.5, "emb": "garrafa", "preco": 44.9, "estoque": 36, "min": 6, "destaque": true },
-    { "c": "destilados", "nome": "Vodka Absolut 1L", "marca": "Absolut", "volume_ml": 1000, "abv": 40.0, "emb": "garrafa", "preco": 89.9, "estoque": 18, "min": 4 },
-    { "c": "destilados", "nome": "Whisky Johnnie Walker Red Label 1L", "marca": "Johnnie Walker", "volume_ml": 1000, "abv": 40.0, "emb": "garrafa", "preco": 109.9, "estoque": 15, "min": 3, "destaque": true },
-    { "c": "destilados", "nome": "Whiskey Jack Daniel's Old No. 7 1L", "marca": "Jack Daniel's", "volume_ml": 1000, "abv": 40.0, "emb": "garrafa", "preco": 169.9, "estoque": 10, "min": 2 },
-    { "c": "destilados", "nome": "Gin Tanqueray London Dry 750ml", "marca": "Tanqueray", "volume_ml": 750, "abv": 43.1, "emb": "garrafa", "preco": 119.9, "estoque": 12, "min": 3 },
-    { "c": "destilados", "nome": "Cachaça 51 965ml", "marca": "51", "volume_ml": 965, "abv": 39.0, "emb": "garrafa", "preco": 15.9, "estoque": 48, "min": 12 },
-    { "c": "destilados", "nome": "Cachaça Ypióca Prata 965ml", "marca": "Ypióca", "volume_ml": 965, "abv": 38.0, "emb": "garrafa", "preco": 19.9, "estoque": 30, "min": 6 },
-    { "c": "destilados", "nome": "Jägermeister 700ml", "marca": "Jägermeister", "volume_ml": 700, "abv": 35.0, "emb": "garrafa", "preco": 139.9, "estoque": 8, "min": 2 },
-    { "c": "vinhos", "nome": "Casillero del Diablo Cabernet Sauvignon 750ml", "marca": "Concha y Toro", "volume_ml": 750, "abv": 13.5, "emb": "garrafa", "preco": 69.9, "estoque": 24, "min": 6 },
-    { "c": "vinhos", "nome": "Pérgola Tinto Suave 1L", "marca": "Pérgola", "volume_ml": 1000, "abv": 10.5, "emb": "garrafa", "preco": 29.9, "estoque": 36, "min": 6 },
-    { "c": "vinhos", "nome": "Chandon Brut 750ml", "marca": "Chandon", "volume_ml": 750, "abv": 12.0, "emb": "garrafa", "gelada": true, "preco": 99.9, "estoque": 12, "min": 3 },
-    { "c": "drinks-prontos", "nome": "Smirnoff Ice Long Neck 275ml", "marca": "Smirnoff", "volume_ml": 275, "abv": 5.0, "emb": "long neck", "gelada": true, "preco": 8.99, "estoque": 96, "min": 24 },
-    { "c": "drinks-prontos", "nome": "Beats Senses Lata 269ml", "marca": "Skol Beats", "volume_ml": 269, "abv": 7.9, "emb": "lata", "gelada": true, "preco": 6.49, "estoque": 120, "min": 24 },
-    { "c": "energeticos", "nome": "Red Bull 250ml", "marca": "Red Bull", "volume_ml": 250, "emb": "lata", "gelada": true, "preco": 9.99, "estoque": 96, "min": 24, "destaque": true },
-    { "c": "energeticos", "nome": "Monster Energy 473ml", "marca": "Monster", "volume_ml": 473, "emb": "lata", "gelada": true, "preco": 10.99, "estoque": 72, "min": 24 },
-    { "c": "energeticos", "nome": "Baly 2L", "marca": "Baly", "volume_ml": 2000, "emb": "garrafa", "gelada": true, "preco": 14.9, "estoque": 48, "min": 12 },
-    { "c": "sem-alcool", "nome": "Coca-Cola 2L", "marca": "Coca-Cola", "volume_ml": 2000, "emb": "garrafa", "gelada": true, "preco": 12.99, "estoque": 60, "min": 12 },
-    { "c": "sem-alcool", "nome": "Guaraná Antarctica 2L", "marca": "Antarctica", "volume_ml": 2000, "emb": "garrafa", "gelada": true, "preco": 9.99, "estoque": 60, "min": 12 },
-    { "c": "sem-alcool", "nome": "Água Tônica Schweppes 350ml", "marca": "Schweppes", "volume_ml": 350, "emb": "lata", "gelada": true, "preco": 4.99, "estoque": 96, "min": 24 },
-    { "c": "sem-alcool", "nome": "Água Mineral Crystal 500ml", "marca": "Crystal", "volume_ml": 500, "emb": "garrafa", "gelada": true, "preco": 2.99, "estoque": 120, "min": 24 },
-    { "c": "gelo-e-carvao", "nome": "Gelo em Cubos 5kg", "volume_ml": null, "emb": "saco", "preco": 14.9, "estoque": 40, "min": 10, "destaque": true },
-    { "c": "gelo-e-carvao", "nome": "Carvão Vegetal 3kg", "volume_ml": null, "emb": "saco", "preco": 19.9, "estoque": 25, "min": 5 },
-    { "c": "gelo-e-carvao", "nome": "Copo Descartável 300ml — 50 un", "volume_ml": null, "emb": "pacote", "preco": 8.9, "estoque": 30, "min": 5 }
+    {
+      "c": "cervejas",
+      "nome": "Heineken Long Neck 330ml",
+      "marca": "Heineken",
+      "volume_ml": 330,
+      "abv": 5.0,
+      "emb": "long neck",
+      "gelada": true,
+      "preco": 7.49,
+      "estoque": 240,
+      "min": 48,
+      "destaque": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Heineken Lata 350ml — Pack 12",
+      "marca": "Heineken",
+      "volume_ml": 350,
+      "abv": 5.0,
+      "emb": "pack",
+      "pack": 12,
+      "gelada": true,
+      "preco": 64.9,
+      "promo": 59.9,
+      "estoque": 30,
+      "min": 6,
+      "destaque": true
+    },
+    {
+      "c": "cervejas",
+      "nome": "Brahma Duplo Malte Lata 350ml",
+      "marca": "Brahma",
+      "volume_ml": 350,
+      "abv": 4.7,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 3.99,
+      "estoque": 360,
+      "min": 72
+    },
+    {
+      "c": "cervejas",
+      "nome": "Skol Lata 350ml",
+      "marca": "Skol",
+      "volume_ml": 350,
+      "abv": 4.7,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 3.49,
+      "estoque": 480,
+      "min": 96
+    },
+    {
+      "c": "cervejas",
+      "nome": "Original 600ml (retornável)",
+      "marca": "Antarctica",
+      "volume_ml": 600,
+      "abv": 4.9,
+      "emb": "garrafa",
+      "retornavel": true,
+      "gelada": true,
+      "preco": 9.9,
+      "estoque": 120,
+      "min": 24
+    },
+    {
+      "c": "cervejas",
+      "nome": "Stella Artois Long Neck 330ml",
+      "marca": "Stella Artois",
+      "volume_ml": 330,
+      "abv": 5.0,
+      "emb": "long neck",
+      "gelada": true,
+      "preco": 6.99,
+      "estoque": 144,
+      "min": 24
+    },
+    {
+      "c": "cervejas",
+      "nome": "Corona Extra Long Neck 330ml",
+      "marca": "Corona",
+      "volume_ml": 330,
+      "abv": 4.5,
+      "emb": "long neck",
+      "gelada": true,
+      "preco": 7.99,
+      "estoque": 96,
+      "min": 24
+    },
+    {
+      "c": "cervejas",
+      "nome": "Spaten Lata 350ml",
+      "marca": "Spaten",
+      "volume_ml": 350,
+      "abv": 5.2,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 4.99,
+      "estoque": 240,
+      "min": 48
+    },
+    {
+      "c": "cervejas",
+      "nome": "Budweiser Lata 350ml",
+      "marca": "Budweiser",
+      "volume_ml": 350,
+      "abv": 5.0,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 4.49,
+      "estoque": 200,
+      "min": 48
+    },
+    {
+      "c": "destilados",
+      "nome": "Vodka Smirnoff 998ml",
+      "marca": "Smirnoff",
+      "volume_ml": 998,
+      "abv": 37.5,
+      "emb": "garrafa",
+      "preco": 44.9,
+      "estoque": 36,
+      "min": 6,
+      "destaque": true
+    },
+    {
+      "c": "destilados",
+      "nome": "Vodka Absolut 1L",
+      "marca": "Absolut",
+      "volume_ml": 1000,
+      "abv": 40.0,
+      "emb": "garrafa",
+      "preco": 89.9,
+      "estoque": 18,
+      "min": 4
+    },
+    {
+      "c": "destilados",
+      "nome": "Whisky Johnnie Walker Red Label 1L",
+      "marca": "Johnnie Walker",
+      "volume_ml": 1000,
+      "abv": 40.0,
+      "emb": "garrafa",
+      "preco": 109.9,
+      "estoque": 15,
+      "min": 3,
+      "destaque": true
+    },
+    {
+      "c": "destilados",
+      "nome": "Whiskey Jack Daniel's Old No. 7 1L",
+      "marca": "Jack Daniel's",
+      "volume_ml": 1000,
+      "abv": 40.0,
+      "emb": "garrafa",
+      "preco": 169.9,
+      "estoque": 10,
+      "min": 2
+    },
+    {
+      "c": "destilados",
+      "nome": "Gin Tanqueray London Dry 750ml",
+      "marca": "Tanqueray",
+      "volume_ml": 750,
+      "abv": 43.1,
+      "emb": "garrafa",
+      "preco": 119.9,
+      "estoque": 12,
+      "min": 3
+    },
+    {
+      "c": "destilados",
+      "nome": "Cachaça 51 965ml",
+      "marca": "51",
+      "volume_ml": 965,
+      "abv": 39.0,
+      "emb": "garrafa",
+      "preco": 15.9,
+      "estoque": 48,
+      "min": 12
+    },
+    {
+      "c": "destilados",
+      "nome": "Cachaça Ypióca Prata 965ml",
+      "marca": "Ypióca",
+      "volume_ml": 965,
+      "abv": 38.0,
+      "emb": "garrafa",
+      "preco": 19.9,
+      "estoque": 30,
+      "min": 6
+    },
+    {
+      "c": "destilados",
+      "nome": "Jägermeister 700ml",
+      "marca": "Jägermeister",
+      "volume_ml": 700,
+      "abv": 35.0,
+      "emb": "garrafa",
+      "preco": 139.9,
+      "estoque": 8,
+      "min": 2
+    },
+    {
+      "c": "vinhos",
+      "nome": "Casillero del Diablo Cabernet Sauvignon 750ml",
+      "marca": "Concha y Toro",
+      "volume_ml": 750,
+      "abv": 13.5,
+      "emb": "garrafa",
+      "preco": 69.9,
+      "estoque": 24,
+      "min": 6
+    },
+    {
+      "c": "vinhos",
+      "nome": "Pérgola Tinto Suave 1L",
+      "marca": "Pérgola",
+      "volume_ml": 1000,
+      "abv": 10.5,
+      "emb": "garrafa",
+      "preco": 29.9,
+      "estoque": 36,
+      "min": 6
+    },
+    {
+      "c": "vinhos",
+      "nome": "Chandon Brut 750ml",
+      "marca": "Chandon",
+      "volume_ml": 750,
+      "abv": 12.0,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 99.9,
+      "estoque": 12,
+      "min": 3
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Smirnoff Ice Long Neck 275ml",
+      "marca": "Smirnoff",
+      "volume_ml": 275,
+      "abv": 5.0,
+      "emb": "long neck",
+      "gelada": true,
+      "preco": 8.99,
+      "estoque": 96,
+      "min": 24
+    },
+    {
+      "c": "drinks-prontos",
+      "nome": "Beats Senses Lata 269ml",
+      "marca": "Skol Beats",
+      "volume_ml": 269,
+      "abv": 7.9,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 6.49,
+      "estoque": 120,
+      "min": 24
+    },
+    {
+      "c": "energeticos",
+      "nome": "Red Bull 250ml",
+      "marca": "Red Bull",
+      "volume_ml": 250,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 9.99,
+      "estoque": 96,
+      "min": 24,
+      "destaque": true
+    },
+    {
+      "c": "energeticos",
+      "nome": "Monster Energy 473ml",
+      "marca": "Monster",
+      "volume_ml": 473,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 10.99,
+      "estoque": 72,
+      "min": 24
+    },
+    {
+      "c": "energeticos",
+      "nome": "Baly 2L",
+      "marca": "Baly",
+      "volume_ml": 2000,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 14.9,
+      "estoque": 48,
+      "min": 12
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Coca-Cola 2L",
+      "marca": "Coca-Cola",
+      "volume_ml": 2000,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 12.99,
+      "estoque": 60,
+      "min": 12
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Guaraná Antarctica 2L",
+      "marca": "Antarctica",
+      "volume_ml": 2000,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 9.99,
+      "estoque": 60,
+      "min": 12
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Água Tônica Schweppes 350ml",
+      "marca": "Schweppes",
+      "volume_ml": 350,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 4.99,
+      "estoque": 96,
+      "min": 24
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Coca-Cola Lata 350ml",
+      "marca": "Coca-Cola",
+      "volume_ml": 350,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 5.49,
+      "estoque": 144,
+      "min": 36
+    },
+    {
+      "c": "refrigerantes",
+      "nome": "Sprite Lata 350ml",
+      "marca": "Sprite",
+      "volume_ml": 350,
+      "emb": "lata",
+      "gelada": true,
+      "preco": 4.99,
+      "estoque": 72,
+      "min": 24
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Água Mineral Crystal 500ml",
+      "marca": "Crystal",
+      "volume_ml": 500,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 2.99,
+      "estoque": 120,
+      "min": 24
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Gelo em Cubos 5kg",
+      "volume_ml": null,
+      "emb": "saco",
+      "preco": 14.9,
+      "estoque": 40,
+      "min": 10,
+      "destaque": true
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Carvão Vegetal 3kg",
+      "volume_ml": null,
+      "emb": "saco",
+      "preco": 19.9,
+      "estoque": 25,
+      "min": 5
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Copo Descartável 300ml — 50 un",
+      "volume_ml": null,
+      "emb": "pacote",
+      "preco": 8.9,
+      "estoque": 30,
+      "min": 5
+    },
+    {
+      "c": "gelo-carvao-agua",
+      "nome": "Água com Gás Crystal 500ml",
+      "marca": "Crystal",
+      "volume_ml": 500,
+      "emb": "garrafa",
+      "gelada": true,
+      "preco": 3.49,
+      "estoque": 72,
+      "min": 24
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Doritos Queijo Nacho 140g",
+      "marca": "Doritos",
+      "emb": "pacote",
+      "preco": 12.99,
+      "estoque": 30,
+      "min": 8,
+      "destaque": true
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Ruffles Original 115g",
+      "marca": "Ruffles",
+      "emb": "pacote",
+      "preco": 11.99,
+      "estoque": 30,
+      "min": 8
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Pringles Original 104g",
+      "marca": "Pringles",
+      "emb": "tubo",
+      "preco": 16.9,
+      "estoque": 20,
+      "min": 5
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Amendoim Japonês Dori 145g",
+      "marca": "Dori",
+      "emb": "pacote",
+      "preco": 7.99,
+      "estoque": 36,
+      "min": 10
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Chocolate Lacta Ao Leite 80g",
+      "marca": "Lacta",
+      "emb": "barra",
+      "preco": 7.49,
+      "estoque": 40,
+      "min": 10
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "KitKat 41,5g",
+      "marca": "Nestlé",
+      "emb": "unidade",
+      "preco": 4.99,
+      "estoque": 48,
+      "min": 12
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Bis Xtra Ao Leite 45g",
+      "marca": "Lacta",
+      "emb": "unidade",
+      "preco": 4.49,
+      "estoque": 48,
+      "min": 12
+    },
+    {
+      "c": "snacks-chocolates",
+      "nome": "Halls Extra Forte",
+      "marca": "Halls",
+      "emb": "unidade",
+      "preco": 2.99,
+      "estoque": 60,
+      "min": 15
+    }
   ]
 }
