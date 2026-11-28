@@ -292,7 +292,7 @@ export function avisoPromocao(p: PromocaoVigente | null | undefined): string | n
   return "Oferta enquanto durar o lote";
 }
 
-export type PapelEquipe = "admin_matriz" | "admin_filial" | "gerente" | "vendedor" | "estoquista" | "entregador" | "dono";
+export type PapelEquipe = "admin_matriz" | "admin_filial" | "gerente" | "vendedor" | "estoquista" | "dono";
 
 export const ROTULO_PAPEL: Record<PapelEquipe, string> = {
   dono: "Dono",
@@ -301,7 +301,6 @@ export const ROTULO_PAPEL: Record<PapelEquipe, string> = {
   gerente: "Gerente",
   vendedor: "Vendedor / caixa",
   estoquista: "Estoquista",
-  entregador: "Entregador",
 };
 
 /** O que cada papel faz (mostrado no cadastro da equipe) */
@@ -312,7 +311,6 @@ export const DESCRICAO_PAPEL: Record<PapelEquipe, string> = {
   gerente: "Pedidos, estoque, compras e promoções da filial",
   vendedor: "Caixa (PDV) e fila de pedidos",
   estoquista: "Estoque, compras locais e reposição",
-  entregador: "Aceita e conclui entregas",
 };
 
 export interface Membro {

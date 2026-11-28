@@ -124,7 +124,7 @@ function criarBanco(): Banco {
     pessoa("Lucas Prado", "lucas@suaadega24hrs.app", "vendedor", "savassi", 40),
     pessoa("Tiago Moura", "tiago@suaadega24hrs.app", "estoquista", "savassi", 25),
     pessoa("Paula Reis", "paula@suaadega24hrs.app", "admin_filial", "pampulha", 75),
-    pessoa("Igor Santos", "igor@suaadega24hrs.app", "entregador", "pampulha", 12),
+    pessoa("Igor Santos", "igor@suaadega24hrs.app", "estoquista", "pampulha", 12),
     pessoa("Marcos Lima", "marcos@suaadega24hrs.app", "admin_filial", "centro", 70),
     pessoa("Bia Costa", "bia@suaadega24hrs.app", "vendedor", "centro", 3, true)
   );

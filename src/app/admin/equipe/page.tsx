@@ -11,7 +11,7 @@ export default async function EquipeFilial() {
   const membros = await listarMembros({ lojaId: loja.id });
   return (
     <div className="space-y-6">
-      <Titulo sub="Gerentes, caixas, estoquistas e entregadores desta filial">Equipe</Titulo>
+      <Titulo sub="Gerentes, caixas e estoquistas desta filial">Equipe</Titulo>
       <PainelEquipe membros={membros} lojas={lojas} lojaFixa={loja} matriz={sessao.matriz} eu={sessao.userId ?? `u-${sessao.autor}`} />
     </div>
   );

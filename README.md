@@ -1,6 +1,6 @@
 # SuaAdega24hrs
 
-**Sistema de vendas e gestão para adegas e distribuidoras de bebidas que funcionam 24 horas.** Um só estoque para o site, o app, o caixa (PDV) e o totem de autoatendimento, com pedidos chegando em tempo real e entregadores próprios.
+**Sistema de vendas e gestão para adegas e distribuidoras de bebidas que funcionam 24 horas.** Um só estoque para o site, o app, o caixa (PDV) e o totem de autoatendimento, com pedidos chegando em tempo real. A entrega é feita e administrada por cada loja.
 
 > Responsável pelo produto e pelo desenvolvimento: **Mateus Garcia Afonso** ([@mecamateus](https://github.com/mecamateus))
 
@@ -16,11 +16,11 @@ Deploy próprio com Docker (`docker compose up -d --build`): [docs/04-deploy.md]
 
 | Área | Rota | Quem usa |
 |---|---|---|
-| Loja on-line (web + app instalável) | `/` | Cliente final |
-| Painel da adega | `/admin` | Dono, gerente, estoquista |
+| Loja on-line de cada filial (web + app do cliente) | `/`, `/f/<filial>` | Cliente final |
+| Painel da filial | `/admin` | Admin da filial, gerente, estoquista |
+| Painel da matriz | `/matriz` | Admin da matriz (todas as filiais) |
 | Caixa / PDV | `/pdv` | Vendedor no balcão |
 | Totem de autoatendimento | `/pdv?modo=totem` | Cliente na loja (tablet/totem) |
-| App do entregador | `/entregador` | Entregador próprio da adega |
 
 ## Stack
 
@@ -42,10 +42,10 @@ Sem variáveis de ambiente o app sobe em **modo demonstração**, com o catálog
 
 ```
 src/app/(loja)/        loja on-line: vitrine, produto, carrinho/checkout, confirmação
-src/app/admin/         painel: visão geral, pedidos ao vivo, estoque
+src/app/admin/         painel da filial: pedidos, estoque, compras, reposição, promoções, equipe
+src/app/matriz/        painel da matriz: rede, filiais, catálogo, estoque, promoções, equipe
 src/app/pdv/           caixa e totem (mesma tela, dois modos)
-src/app/entregador/    disponibilidade e entregas
-src/app/actions/       Server Actions (pedidos, gestão, entregas)
+src/app/actions/       Server Actions (pedidos, gestão, compras, catálogo, equipe, sessão)
 src/lib/               catálogo, carrinho, auth, clientes Supabase
 supabase/migrations/   schema, RLS e regras de negócio em SQL
 supabase/seed.sql      gerado de catalogo-demo.json (npm run seed:gerar)

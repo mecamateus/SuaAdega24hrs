@@ -33,14 +33,13 @@
 | gerente | ✔ | ✔ | ✔ | ✔ | ✔ |
 | estoquista | ✔ leitura | — | ✔ | — | — |
 | vendedor | ✔ pedidos | ✔ | — | ✔ | — |
-| entregador | — | — | — | — | ✔ só os seus |
 | cliente (anônimo) | — | totem | — | — | — |
 
 Descontos só são aceitos de membros da equipe e até `membros.desconto_max_pct`.
 
 ## Fluxos
 
-**Pedido pelo site:** carrinho (localStorage) → Server Action `criarPedido` → RPC `criar_pedido` (valida, baixa estoque, grava itens com preço do banco) → Realtime avisa o painel → a equipe avança: pendente → confirmado → em preparo → pronto → (entregador) em rota → entregue.
+**Pedido pelo site:** carrinho (localStorage) → Server Action `criarPedido` → RPC `criar_pedido` (valida, baixa estoque, grava itens com preço do banco) → Realtime avisa o painel → a equipe avança: pendente → confirmado → em preparo → pronto → saiu para entrega (a própria loja entrega) → entregue.
 
 **Venda no balcão (PDV):** igual, com `canal = 'pdv'`. Exige vendedor logado e nasce `entregue`.
 
@@ -48,7 +47,7 @@ Descontos só são aceitos de membros da equipe e até `membros.desconto_max_pct
 
 **Cancelamento:** `cancelar_pedido` devolve cada item ao estoque com movimentação `estorno`.
 
-**Entrega própria:** o entregador fica disponível → vê pedidos `pronto` do tipo entrega → `aceitar_entrega` (o primeiro que clicar leva) → `concluir_entrega`. Não há rastreamento de localização.
+**Entrega:** feita e administrada por cada loja. No painel da filial o pedido de entrega passa de *pronto* para *saiu para entrega* e depois *entregue*. Não há app de entregador.
 
 ## Fotos dos produtos
 
