@@ -2,22 +2,31 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { Home, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Home, MapPin, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { escolherFilial } from "@/app/actions/sessao";
 import { COR_CATEGORIA, IconeCategoria } from "../icone-categoria";
 import { GavetaCarrinho } from "./gaveta-carrinho";
 import { useCarrinho } from "@/lib/carrinho";
 import { reais } from "@/lib/formatar";
 import type { Adega, Categoria } from "@/lib/tipos";
 
+export interface FilialResumo {
+  slug: string;
+  nome: string;
+  bairro: string;
+}
+
 interface Props {
   adega: Adega;
+  filial: FilialResumo;
+  filiais: FilialResumo[];
   categorias: (Categoria & { total: number })[];
   demo: boolean;
   children: React.ReactNode;
 }
 
 /** Estrutura da loja: menu lateral de categorias, barra superior com busca e carrinho em gaveta. */
-export function CascaLoja({ adega, categorias, demo, children }: Props) {
+export function CascaLoja({ adega, filial, filiais, categorias, demo, children }: Props) {
   const [menu, setMenu] = useState(false);
   const [carrinho, setCarrinho] = useState(false);
   const rota = usePathname();
@@ -36,7 +45,7 @@ export function CascaLoja({ adega, categorias, demo, children }: Props) {
 
       {/* Menu lateral — fixo no desktop */}
       <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 p-4 lg:block">
-        <MenuLateral adega={adega} categorias={categorias} rota={rota} />
+        <MenuLateral adega={adega} filial={filial} filiais={filiais} categorias={categorias} rota={rota} />
       </aside>
 
       {/* Menu lateral — gaveta no celular */}
@@ -44,7 +53,7 @@ export function CascaLoja({ adega, categorias, demo, children }: Props) {
         <div className="fixed inset-0 z-50 lg:hidden">
           <button className="anim-surgir absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMenu(false)} aria-label="Fechar menu" />
           <div className="anim-esquerda absolute inset-y-0 left-0 w-[82%] max-w-xs p-3">
-            <MenuLateral adega={adega} categorias={categorias} rota={rota} onFechar={() => setMenu(false)} />
+            <MenuLateral adega={adega} filial={filial} filiais={filiais} categorias={categorias} rota={rota} onFechar={() => setMenu(false)} />
           </div>
         </div>
       )}
@@ -74,13 +83,45 @@ export function CascaLoja({ adega, categorias, demo, children }: Props) {
   );
 }
 
+function SeletorFilial({ filial, filiais }: { filial: FilialResumo; filiais: FilialResumo[] }) {
+  const [aberto, setAberto] = useState(false);
+  return (
+    <div className="mb-3">
+      <button onClick={() => setAberto((a) => !a)} className="vidro-leve flex w-full items-center gap-2 rounded-2xl px-3 py-2.5 text-left">
+        <MapPin className="h-4 w-4 shrink-0 text-marca" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-[11px] text-suave">Comprando em</span>
+          <span className="block truncate text-sm font-medium">{filial.nome}</span>
+        </span>
+        <ChevronDown className={`h-4 w-4 text-suave transition ${aberto ? "rotate-180" : ""}`} />
+      </button>
+      {aberto && (
+        <div className="mt-1 space-y-0.5 rounded-2xl bg-white/[0.03] p-1">
+          {filiais.map((f) => (
+            <form key={f.slug} action={escolherFilial.bind(null, f.slug)}>
+              <button className={`w-full rounded-xl px-3 py-2 text-left text-sm transition ${f.slug === filial.slug ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06]"}`}>
+                {f.nome}
+                <span className="block text-[11px] text-suave">{f.bairro}</span>
+              </button>
+            </form>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MenuLateral({
   adega,
+  filial,
+  filiais,
   categorias,
   rota,
   onFechar,
 }: {
   adega: Adega;
+  filial: FilialResumo;
+  filiais: FilialResumo[];
   categorias: Props["categorias"];
   rota: string;
   onFechar?: () => void;
@@ -110,6 +151,8 @@ function MenuLateral({
           </button>
         )}
       </div>
+
+      <SeletorFilial filial={filial} filiais={filiais} />
 
       <Link href="/" className={item(rota === "/")}>
         <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/5">
@@ -147,6 +190,9 @@ function MenuLateral({
             Falar no WhatsApp
           </a>
         )}
+        <Link href="/login" className="block py-1 text-center text-[11px] text-white/35 hover:text-white/70">
+          Área da empresa
+        </Link>
       </div>
     </nav>
   );

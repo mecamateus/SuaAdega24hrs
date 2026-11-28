@@ -20,3 +20,13 @@ export async function supabaseServidor() {
     },
   });
 }
+
+/**
+ * Cliente com a service role (ignora a RLS). SÓ no servidor, para o que o cliente anônimo não pode:
+ * mostrar o pedido recém-criado a quem fez a compra e registrar o retorno do gateway de pagamento.
+ */
+export function supabaseServico() {
+  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseConfigurado() || !chave) return null;
+  return createServerClient(SUPABASE_URL, chave, { cookies: { getAll: () => [], setAll: () => {} } });
+}

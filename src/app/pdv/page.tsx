@@ -1,24 +1,33 @@
-import { exigirEquipe } from "@/lib/auth";
+import { exigirPainelFilial } from "@/lib/auth";
 import { carregarVitrine } from "@/lib/catalogo";
 import { CarrinhoProvider } from "@/lib/carrinho";
+import { listarLojas, produtosDaLoja } from "@/lib/dados";
 import { TelaPdv } from "./tela";
 
 export const metadata = { title: "PDV" };
 export const dynamic = "force-dynamic";
 
 /**
- * /pdv          → caixa operado pela equipe (exige login de vendedor/gerente/dono)
- * /pdv?modo=totem → autoatendimento do cliente no tablet/totem da loja
+ * /pdv            → caixa da filial, operado pela equipe (login)
+ * /pdv?modo=totem → autoatendimento no tablet/totem da loja (filial escolhida no aparelho)
  */
 export default async function PdvPage(props: PageProps<"/pdv">) {
   const { modo } = await props.searchParams;
   const totem = modo === "totem";
-  const sessao = totem ? null : await exigirEquipe(["dono", "gerente", "vendedor"], "/pdv");
-  const { produtos, categorias, adega } = await carregarVitrine();
+  const vitrine = await carregarVitrine();
 
+  if (totem) {
+    return (
+      <CarrinhoProvider chave="sa24:totem">
+        <TelaPdv totem operador={null} adega={vitrine.loja.nome} lojaSlug={vitrine.loja.slug} produtos={vitrine.produtos} categorias={vitrine.categorias} />
+      </CarrinhoProvider>
+    );
+  }
+  const { sessao, loja } = await exigirPainelFilial(await listarLojas(), "/pdv");
+  const produtos = await produtosDaLoja(loja.id);
   return (
-    <CarrinhoProvider chave={totem ? "sa24:totem" : "sa24:pdv"}>
-      <TelaPdv totem={totem} operador={sessao?.nome ?? null} adega={adega.nome} produtos={produtos} categorias={categorias} />
+    <CarrinhoProvider chave={`sa24:pdv:${loja.slug}`}>
+      <TelaPdv totem={false} operador={sessao.nome} adega={loja.nome} lojaSlug={loja.slug} produtos={produtos} categorias={vitrine.categorias} />
     </CarrinhoProvider>
   );
 }

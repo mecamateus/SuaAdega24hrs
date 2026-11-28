@@ -1,6 +1,87 @@
 export type Canal = "balcao" | "pdv" | "totem" | "site" | "app" | "ifood" | "99food" | "uber";
 export type StatusPedido = "pendente" | "confirmado" | "em_preparo" | "pronto" | "em_rota" | "entregue" | "cancelado";
-export type FormaPagamento = "dinheiro" | "pix" | "credito" | "debito";
+export type FormaPagamento = "dinheiro" | "pix" | "credito" | "debito" | "nupay";
+export type StatusPagamento = "nao_se_aplica" | "aguardando" | "pago" | "recusado" | "expirado" | "estornado";
+export type StatusSolicitacao = "pendente" | "enviada" | "recebida" | "recusada" | "cancelada";
+export type TipoMovimentacao = "entrada" | "saida" | "perda" | "ajuste" | "venda" | "estorno" | "transferencia";
+
+export interface Endereco {
+  logradouro?: string;
+  numero?: string;
+  complemento?: string;
+  bairro?: string;
+  cidade?: string;
+  uf?: string;
+  cep?: string;
+  referencia?: string;
+}
+
+/** Matriz (centro de distribuição) ou filial (tem loja online própria) */
+export interface Loja {
+  id: string;
+  slug: string;
+  nome: string;
+  tipo: "matriz" | "filial";
+  whatsapp: string | null;
+  chave_pix: string | null;
+  taxa_entrega: number;
+  pedido_minimo: number;
+  endereco: Endereco;
+  ativo: boolean;
+}
+
+export interface ItemPedido {
+  produto_id: string;
+  nome: string;
+  preco_unitario: number;
+  quantidade: number;
+  gelada: boolean;
+}
+
+export interface Pedido {
+  id: string;
+  numero: number;
+  loja_id: string;
+  canal: Canal;
+  status: StatusPedido;
+  status_pagamento: StatusPagamento;
+  forma_pagamento: FormaPagamento;
+  tipo_entrega: "retirada" | "entrega";
+  cliente_nome: string | null;
+  cliente_telefone: string | null;
+  endereco_entrega: Endereco | null;
+  troco_para: number | null;
+  subtotal: number;
+  taxa_entrega: number;
+  total: number;
+  observacao: string | null;
+  pix_copia_cola: string | null;
+  created_at: string;
+  pago_em: string | null;
+  expira_em: string | null;
+  itens: ItemPedido[];
+}
+
+export interface ItemSolicitacao {
+  produto_id: string;
+  nome: string;
+  sku: string | null;
+  quantidade: number;
+  enviada: number | null;
+}
+
+export interface Solicitacao {
+  id: string;
+  numero: number;
+  loja_id: string;
+  status: StatusSolicitacao;
+  observacao: string | null;
+  resposta: string | null;
+  created_at: string;
+  enviada_em: string | null;
+  recebida_em: string | null;
+  itens: ItemSolicitacao[];
+}
 
 export interface Adega {
   id: string;
@@ -39,13 +120,15 @@ export interface Produto {
   imagem_credito: string | null;
   imagem_credito_url: string | null;
   destaque: boolean;
-  /** saldo na loja principal */
+  /** saldo na filial exibida */
   estoque: number;
   estoque_minimo: number;
 }
 
 export interface Vitrine {
   adega: Adega;
+  /** filial cuja loja online está sendo exibida (estoque e taxas são dela) */
+  loja: Loja;
   categorias: Categoria[];
   produtos: Produto[];
   /** true quando o Supabase não está configurado e os dados vêm do catálogo de demonstração */
@@ -82,4 +165,29 @@ export const ROTULO_STATUS: Record<StatusPedido, string> = {
   em_rota: "Saiu para entrega",
   entregue: "Entregue",
   cancelado: "Cancelado",
+};
+
+export const ROTULO_PAGAMENTO: Record<FormaPagamento, string> = {
+  pix: "Pix",
+  credito: "Cartão de crédito",
+  nupay: "NuPay",
+  debito: "Débito",
+  dinheiro: "Dinheiro",
+};
+
+export const ROTULO_STATUS_PAGAMENTO: Record<StatusPagamento, string> = {
+  nao_se_aplica: "No balcão",
+  aguardando: "Aguardando pagamento",
+  pago: "Pago",
+  recusado: "Recusado",
+  expirado: "Expirado",
+  estornado: "Estornado",
+};
+
+export const ROTULO_SOLICITACAO: Record<StatusSolicitacao, string> = {
+  pendente: "Aguardando a matriz",
+  enviada: "Em trânsito",
+  recebida: "Recebida",
+  recusada: "Recusada pela matriz",
+  cancelada: "Cancelada",
 };

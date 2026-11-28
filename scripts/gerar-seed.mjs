@@ -2,6 +2,7 @@
 // Uso: npm run seed:gerar
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { saldoDemo } from "./estoque-lojas.mjs";
 
 const dados = JSON.parse(readFileSync(new URL("../supabase/catalogo-demo.json", import.meta.url), "utf8"));
 
@@ -16,12 +17,18 @@ export const slugify = (s) =>
 
 const t = dados.tenant;
 const tid = uuid("tenant:" + t.slug);
-const lid = uuid("loja:" + t.slug);
 const out = [];
 
 out.push(`-- GERADO por scripts/gerar-seed.mjs — não editar à mão`);
 out.push(`insert into tenants (id, slug, nome, whatsapp, taxa_entrega, pedido_minimo, raio_entrega_km) values (${q(tid)}, ${q(t.slug)}, ${q(t.nome)}, ${q(t.whatsapp)}, ${t.taxa_entrega}, ${t.pedido_minimo}, ${t.raio_entrega_km}) on conflict (id) do nothing;`);
-out.push(`insert into lojas (id, tenant_id, nome, endereco, principal) values (${q(lid)}, ${q(tid)}, 'Loja principal', ${q(JSON.stringify(t.endereco))}::jsonb, true) on conflict (id) do nothing;`);
+const lojas = dados.lojas.map((l) => ({ ...l, id: uuid("loja:" + t.slug + ":" + l.slug) }));
+for (const l of lojas) {
+  out.push(
+    `insert into lojas (id, tenant_id, slug, nome, tipo, principal, endereco, whatsapp, chave_pix, taxa_entrega, pedido_minimo) values (` +
+      [l.id, tid, l.slug, l.nome, l.tipo, l.tipo === "matriz", JSON.stringify(l.endereco), l.whatsapp ?? null, l.chave_pix ?? null, l.taxa_entrega ?? null, l.pedido_minimo ?? null].map(q).join(", ") +
+      `) on conflict (id) do nothing;`
+  );
+}
 
 dados.categorias.forEach((c, i) => {
   out.push(`insert into categorias (id, tenant_id, nome, slug, icone, ordem) values (${q(uuid("cat:" + c.slug))}, ${q(tid)}, ${q(c.nome)}, ${q(c.slug)}, ${q(c.icone)}, ${i}) on conflict (id) do nothing;`);
@@ -35,8 +42,11 @@ for (const p of dados.produtos) {
       [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.sku ?? null, p.marca ?? null, p.ean ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, p.img ?? null, p.credito ?? null, p.credito_url ?? null, !!p.destaque].map(q).join(", ") +
       `) on conflict (id) do nothing;`
   );
-  out.push(`insert into estoque (tenant_id, loja_id, produto_id, quantidade, minimo) values (${q(tid)}, ${q(lid)}, ${q(pid)}, ${p.estoque}, ${p.min}) on conflict do nothing;`);
+  for (const l of lojas) {
+    const minimo = l.tipo === "matriz" ? p.min * 4 : p.min;
+    out.push(`insert into estoque (tenant_id, loja_id, produto_id, quantidade, minimo) values (${q(tid)}, ${q(l.id)}, ${q(pid)}, ${saldoDemo(l.slug, l.tipo, slug, p.estoque)}, ${minimo}) on conflict do nothing;`);
+  }
 }
 
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), out.join("\n") + "\n");
-console.log(`seed.sql: ${dados.categorias.length} categorias, ${dados.produtos.length} produtos`);
+console.log(`seed.sql: ${lojas.length} lojas, ${dados.categorias.length} categorias, ${dados.produtos.length} produtos`);
