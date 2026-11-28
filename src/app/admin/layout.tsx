@@ -1,4 +1,4 @@
-import { BadgePercent, Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Receipt, Settings, Truck } from "lucide-react";
+import { BadgePercent, Users, Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Receipt, Settings, Truck } from "lucide-react";
 import { escolherLojaPainel } from "@/app/actions/sessao";
 import { CascaPainel } from "@/components/painel/casca";
 import { SinoAlertas } from "@/components/painel/alertas";
@@ -28,6 +28,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     { href: "/admin/compras", rotulo: "Compras locais", icone: <Receipt /> },
     { href: "/admin/promocoes", rotulo: "Promoções", icone: <BadgePercent /> },
     { href: "/admin/reposicao", rotulo: "Reposição da matriz", icone: <Truck />, contador: solicitacoes.filter((s) => s.status === "enviada").length },
+    { href: "/admin/equipe", rotulo: "Equipe", icone: <Users /> },
     { href: "/admin/configuracoes", rotulo: "Configurações", icone: <Settings /> },
     { href: "/pdv", rotulo: "Caixa (PDV)", icone: <Monitor /> },
     { href: `/f/${loja.slug}`, rotulo: "Loja online", icone: <ExternalLink />, externo: true },

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { COOKIE_DEMO, COOKIE_PAINEL_LOJA, sessaoAtual } from "@/lib/auth";
 import { COOKIE_LOJA } from "@/lib/catalogo";
 import { listarLojas } from "@/lib/dados";
-import { garantirNotasExemplo, tokenDoPerfil } from "@/lib/apresentacao";
+import { garantirEquipeExemplo, garantirNotasExemplo, tokenDoPerfil } from "@/lib/apresentacao";
 import * as demo from "@/lib/demo/store";
 import { modoApresentacao, supabaseServico, supabaseServidor } from "@/lib/supabase/server";
 
@@ -25,7 +25,7 @@ export async function entrarDemo(perfil: string, volta: string) {
     const token = await tokenDoPerfil(perfil);
     const { error } = await sb.auth.verifyOtp({ type: "magiclink", token_hash: token });
     if (error) redirect("/login?erro=apresentacao");
-    await garantirNotasExemplo().catch(() => {});
+    await Promise.all([garantirNotasExemplo().catch(() => {}), garantirEquipeExemplo().catch(() => {})]);
   } else {
     (await cookies()).set(COOKIE_DEMO, perfil, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 12 });
   }
