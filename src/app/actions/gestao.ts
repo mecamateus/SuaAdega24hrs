@@ -37,7 +37,7 @@ export async function movimentarEstoque(form: FormData): Promise<Resultado> {
 
     const sb = await supabaseServidor();
     let saldo: number;
-    if (!sb) saldo = demo.movimentar(lojaId, produto, tipo, quantidade, obs);
+    if (!sb) saldo = demo.como(s.autor, () => demo.movimentar(lojaId, produto, tipo, quantidade, obs));
     else {
       const { data, error } = await sb.rpc("movimentar_estoque", { p_loja: lojaId, p_produto: produto, p_tipo: tipo, p_quantidade: quantidade, p_observacao: obs });
       if (error) return { ok: false, erro: error.message };
@@ -80,7 +80,7 @@ export async function solicitarReposicao(lojaId: string, itens: { produto_id: st
     if (!validos.length) return { ok: false, erro: "Adicione ao menos um produto com quantidade." };
     const obs = observacao.slice(0, 500) || null;
     const sb = await supabaseServidor();
-    if (!sb) demo.solicitar(lojaId, validos, obs);
+    if (!sb) demo.como(s.autor, () => demo.solicitar(lojaId, validos, obs));
     else {
       const { error } = await sb.rpc("solicitar_estoque", { p_loja: lojaId, p_itens: validos, p_observacao: obs });
       if (error) return { ok: false, erro: error.message };
@@ -100,7 +100,7 @@ export async function receberReposicao(id: string): Promise<Resultado> {
       const sol = demo.banco().solicitacoes.find((x) => x.id === id);
       if (!sol) return { ok: false, erro: "Solicitação não encontrada" };
       await lojaPermitida(s, sol.loja_id);
-      demo.receber(id);
+      demo.como(s.autor, () => demo.receber(id));
     } else {
       const { error } = await sb.rpc("receber_solicitacao", { p_id: id });
       if (error) return { ok: false, erro: error.message };
@@ -136,9 +136,9 @@ export async function recusarReposicao(id: string, resposta: string): Promise<Re
 /** Matriz envia a reposição (pode ajustar as quantidades). */
 export async function enviarReposicao(id: string, enviadas: Record<string, number>, resposta: string): Promise<Resultado> {
   try {
-    await exigirMatriz();
+    const s = await exigirMatriz();
     const sb = await supabaseServidor();
-    if (!sb) demo.enviar(id, enviadas, resposta.slice(0, 500) || null);
+    if (!sb) demo.como(s.autor, () => demo.enviar(id, enviadas, resposta.slice(0, 500) || null));
     else {
       const lista = Object.entries(enviadas).map(([produto_id, quantidade]) => ({ produto_id, quantidade: Math.max(0, Math.floor(quantidade)) }));
       const { error } = await sb.rpc("enviar_solicitacao", { p_id: id, p_enviadas: lista, p_resposta: resposta.slice(0, 500) || null });

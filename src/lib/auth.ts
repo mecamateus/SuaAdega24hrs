@@ -18,6 +18,8 @@ export interface Sessao {
   lojaId: string | null;
   /** admin da matriz: vê e opera todas as filiais */
   matriz: boolean;
+  /** identifica o autor das ações (id do usuário; na demonstração, o perfil escolhido) */
+  autor: string;
 }
 
 export const COOKIE_DEMO = "sa24_demo";
@@ -31,11 +33,11 @@ export async function sessaoAtual(): Promise<Sessao | null> {
   if (!sb) {
     const v = (await cookies()).get(COOKIE_DEMO)?.value;
     if (!v) return null;
-    if (v === "matriz") return { demo: true, userId: null, nome: "Diretoria (demo)", papel: "admin_matriz", tenantId: null, lojaId: null, matriz: true };
+    if (v === "matriz") return { demo: true, userId: null, nome: "Diretoria (demo)", papel: "admin_matriz", tenantId: null, lojaId: null, matriz: true, autor: "matriz" };
     const slug = v.replace(/^filial:/, "");
     const loja = banco().lojas.find((l) => l.slug === slug && l.tipo === "filial");
     if (!loja) return null;
-    return { demo: true, userId: null, nome: `Gerente ${loja.nome.replace("Filial ", "")} (demo)`, papel: "admin_filial", tenantId: null, lojaId: loja.id, matriz: false };
+    return { demo: true, userId: null, nome: `Gerente ${loja.nome.replace("Filial ", "")} (demo)`, papel: "admin_filial", tenantId: null, lojaId: loja.id, matriz: false, autor: `filial:${loja.slug}` };
   }
 
   const {
@@ -59,6 +61,7 @@ export async function sessaoAtual(): Promise<Sessao | null> {
     tenantId: m.tenant_id,
     lojaId: m.loja_id,
     matriz: PAPEIS_MATRIZ.includes(papel) && !m.loja_id,
+    autor: user.id,
   };
 }
 

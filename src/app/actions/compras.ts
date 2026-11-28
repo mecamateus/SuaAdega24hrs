@@ -73,7 +73,7 @@ export async function registrarCompra(form: FormData): Promise<Resultado> {
 
     const sb = await supabaseServidor();
     if (!sb) {
-      const c = demo.registrarCompra(lojaId, compra, itens, dados);
+      const c = demo.como(s.autor, () => demo.registrarCompra(lojaId, compra, itens, dados));
       revalidatePath("/admin", "layout");
       revalidatePath("/matriz", "layout");
       return { ok: true, mensagem: `Compra #${c.numero} registrada: ${itens.length} itens no estoque${novos ? `, ${novos} produto(s) novo(s) cadastrado(s)` : ""}.` };

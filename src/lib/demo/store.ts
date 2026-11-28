@@ -22,6 +22,7 @@ export interface Movimentacao {
   observacao: string | null;
   created_at: string;
   compra_id?: string | null;
+  autor?: string | null;
 }
 
 interface Banco {
@@ -211,6 +212,18 @@ function criarBanco(): Banco {
 }
 
 const g = globalThis as unknown as { __sa24demo?: Banco };
+
+// Autor da ação em curso (as funções da demonstração são síncronas: não há intercalação entre requisições)
+let autorAtual: string | null = null;
+/** Executa uma ação da demonstração registrando quem a fez (para o sino não avisar a pessoa do que ela mesma fez) */
+export function como<T>(autor: string, acao: () => T): T {
+  autorAtual = autor;
+  try {
+    return acao();
+  } finally {
+    autorAtual = null;
+  }
+}
 export const banco = () => (g.__sa24demo ??= criarBanco());
 
 // ---------------------------------------------------------------------
@@ -234,7 +247,7 @@ function registrar(lojaId: string, produtoId: string, tipo: TipoMovimentacao, de
   if (s.q + delta < 0) throw new Error(`Saldo insuficiente de ${db.produtos.find((p) => p.id === produtoId)?.nome ?? "produto"}`);
   s.q += delta;
   m.set(produtoId, s);
-  db.movs.unshift({ id: db.seq.mov++, loja_id: lojaId, produto_id: produtoId, tipo, quantidade: delta, saldo_apos: s.q, observacao: obs, created_at: quando, compra_id: compraId });
+  db.movs.unshift({ id: db.seq.mov++, loja_id: lojaId, produto_id: produtoId, tipo, quantidade: delta, saldo_apos: s.q, observacao: obs, created_at: quando, compra_id: compraId, autor: autorAtual });
   return s.q;
 }
 
@@ -267,6 +280,7 @@ export function solicitar(lojaId: string, itens: { produto_id: string; quantidad
     created_at: new Date().toISOString(),
     enviada_em: null,
     recebida_em: null,
+    autores: { pedido: autorAtual },
     itens: [...agrupado].map(([id, q]) => {
       const p = db.produtos.find((x) => x.id === id);
       if (!p) throw new Error("Produto inválido");
@@ -298,6 +312,7 @@ export function enviar(id: string, enviadas: Record<string, number> | null, resp
   }
   s.status = "enviada";
   s.enviada_em = new Date().toISOString();
+  s.autores = { ...s.autores, envio: autorAtual };
   s.resposta = resposta;
 }
 
@@ -314,6 +329,7 @@ export function receber(id: string) {
   for (const i of s.itens) if (i.enviada) registrar(s.loja_id, i.produto_id, "transferencia", i.enviada, `Recebido da matriz — solicitação #${s.numero}`);
   s.status = "recebida";
   s.recebida_em = new Date().toISOString();
+  s.autores = { ...s.autores, recebimento: autorAtual };
 }
 
 export function novoPedido(p: Omit<Pedido, "id" | "numero" | "created_at" | "pago_em">) {
@@ -380,7 +396,7 @@ function registrarCompraInterno(db: Banco, lojaId: string, d: DadosCompra, itens
   const loja = db.lojas.find((l) => l.id === lojaId);
   if (!loja) throw new Error("Filial não encontrada");
   if (!itens.length) throw new Error("Compra sem itens");
-  const compra: Compra = { ...d, id: `c${db.seq.compra}`, numero: db.seq.compra++, loja_id: lojaId, valor_total: 0, created_at: quando, itens: [] };
+  const compra: Compra = { ...d, id: `c${db.seq.compra}`, numero: db.seq.compra++, loja_id: lojaId, valor_total: 0, created_at: quando, autor: autorAtual, itens: [] };
   for (const i of itens) {
     let pid = i.produto_id;
     let novo = false;

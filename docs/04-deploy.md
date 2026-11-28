@@ -27,3 +27,30 @@
 - **Android/Chrome:** abra o site → menu ⋮ → "Instalar app".
 - **iPhone/Safari:** Compartilhar → "Adicionar à Tela de Início".
 - **Totem/tablet do caixa:** instale e abra `/pdv?modo=totem` (ou `/pdv`). No Android, use o modo quiosque ("Fixar app") para o cliente não sair da tela.
+
+## Docker (empresa que hospeda por conta própria)
+
+O repositório tem `Dockerfile` (Next.js em modo *standalone*, usuário sem privilégio, healthcheck) e `docker-compose.yml`
+com os dois serviços:
+
+| Serviço | Porta | O que é |
+|---|---|---|
+| `web` | 3000 | site da empresa: loja online + painel da filial + painel da matriz + caixa |
+| `app` | 3001 | aplicativo do cliente: **só a loja online** (áreas da empresa redirecionam para a loja) |
+
+```bash
+cp .env.example .env        # dados do Supabase (nuvem ou auto-hospedado) e do gateway
+docker compose up -d --build
+```
+
+- `NEXT_PUBLIC_*` entram no JavaScript do navegador no build → são `build-args` (o compose já repassa do `.env`).
+- `SUPABASE_SERVICE_ROLE_KEY`, `PAGAMENTO_GATEWAY` e `PAGAMENTO_WEBHOOK_SECRET` ficam só em tempo de execução.
+- Banco: rodar as migrations de `supabase/migrations` no Supabase (`supabase db push`) e, se quiser os dados de exemplo, `supabase/seed.sql`.
+- HTTPS: colocar um proxy (Caddy, Traefik ou Nginx) na frente, um domínio para cada serviço.
+- O Vercel continua funcionando igual: a opção *standalone* só liga com `BUILD_STANDALONE=1`, que o Dockerfile define.
+
+## Variantes
+
+`NEXT_PUBLIC_VARIANTE=web` (padrão) tem tudo. `NEXT_PUBLIC_VARIANTE=app` é o aplicativo do cliente: só loja, carrinho,
+pagamento e acompanhamento do pedido. O futuro aplicativo dos administradores vai consumir as mesmas funções do banco
+(`registrar_compra`, `solicitar_estoque`, `movimentar_estoque`…), que já validam permissão por filial.
