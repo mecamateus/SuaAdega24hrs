@@ -1,7 +1,7 @@
 import "server-only";
 import demo from "../../../supabase/catalogo-demo.json";
 import { saldoDemo } from "./saldo";
-import { promocaoAtiva, type Compra, type Endereco, type FormaPagamento, type Loja, type Pedido, type Produto, type ProdutoNovo, type Promocao, type PromocaoVigente, type Solicitacao, type StatusPedido, type TipoMovimentacao, type TipoNota } from "../tipos";
+import { promocaoAtiva, type Membro, type PapelEquipe, type Compra, type Endereco, type FormaPagamento, type Loja, type Pedido, type Produto, type ProdutoNovo, type Promocao, type PromocaoVigente, type Solicitacao, type StatusPedido, type TipoMovimentacao, type TipoNota } from "../tipos";
 
 /**
  * Banco em memória usado quando o Supabase não está configurado (demonstração no Vercel).
@@ -35,6 +35,8 @@ interface Banco {
   movs: Movimentacao[];
   compras: Compra[];
   promocoes: Promocao[];
+  membros: Membro[];
+  fotos: Map<string, { tipo: string; dados: Buffer }>;
   notas: Map<string, { tipo: TipoNota; dados: Buffer | null; url?: string }>;
   seq: { pedido: number; solicitacao: number; mov: number; compra: number };
 }
@@ -103,7 +105,29 @@ function criarBanco(): Banco {
     }
     estoque.set(l.id, m);
   }
-  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], promocoes: [], notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
+  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], promocoes: [], membros: [], fotos: new Map(), notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
+
+  // Equipe de exemplo
+  const pessoa = (nome: string, email: string, papel: PapelEquipe, loja: string | null, dias: number, pendente = false): Membro => ({
+    user_id: `u-${email.split("@")[0]}`,
+    nome,
+    email,
+    papel,
+    loja_id: loja,
+    ativo: true,
+    created_at: new Date(Date.now() - dias * 86400000).toISOString(),
+    pendente,
+  });
+  db.membros.push(
+    pessoa("Diretoria", "matriz@demo.suaadega24hrs.app", "admin_matriz", null, 90),
+    pessoa("Renata Alves", "renata@suaadega24hrs.app", "admin_filial", "savassi", 80),
+    pessoa("Lucas Prado", "lucas@suaadega24hrs.app", "vendedor", "savassi", 40),
+    pessoa("Tiago Moura", "tiago@suaadega24hrs.app", "estoquista", "savassi", 25),
+    pessoa("Paula Reis", "paula@suaadega24hrs.app", "admin_filial", "pampulha", 75),
+    pessoa("Igor Santos", "igor@suaadega24hrs.app", "entregador", "pampulha", 12),
+    pessoa("Marcos Lima", "marcos@suaadega24hrs.app", "admin_filial", "centro", 70),
+    pessoa("Bia Costa", "bia@suaadega24hrs.app", "vendedor", "centro", 3, true)
+  );
 
   // Promoções de exemplo: lote de unidades com parte já vendida e prazo relativo a hoje
   const ontem = new Date(Date.now() - 86400000).toISOString();
@@ -261,7 +285,7 @@ export function produtosDaLoja(lojaId: string, todos = false): Produto[] {
   const db = banco();
   const saldo = db.estoque.get(lojaId);
   const filial = db.lojas.find((l) => l.id === lojaId)?.tipo === "filial";
-  return db.produtos.filter((p) => todos || !p.loja_exclusiva_id || p.loja_exclusiva_id === lojaId).map((p) => {
+  return db.produtos.filter((p) => p.ativo !== false && (todos || !p.loja_exclusiva_id || p.loja_exclusiva_id === lojaId)).map((p) => {
     const s = saldo?.get(p.id);
     const promo = filial ? vigente(lojaId, p.id) : null;
     const promocao: PromocaoVigente | null = promo
@@ -585,4 +609,66 @@ export function incluirNaRede(produtoId: string) {
   const p = banco().produtos.find((x) => x.id === produtoId);
   if (!p) throw new Error("Produto não encontrado");
   p.loja_exclusiva_id = null;
+}
+
+// ---------------------------------------------------------------------
+// Catálogo da rede (matriz)
+// ---------------------------------------------------------------------
+export type DadosProduto = {
+  nome: string;
+  categoria_id: string;
+  marca: string | null;
+  sku: string | null;
+  ean: string | null;
+  volume_ml: number | null;
+  teor_alcoolico: number | null;
+  embalagem: string | null;
+  vende_gelada: boolean;
+  destaque: boolean;
+  preco: number;
+};
+
+export function salvarProduto(id: string | null, d: DadosProduto, foto: { tipo: string; dados: Buffer } | null) {
+  const db = banco();
+  if (d.sku && db.produtos.some((p) => p.sku === d.sku && p.id !== id)) throw new Error(`O SKU ${d.sku} já está em uso`);
+  if (d.ean && db.produtos.some((p) => p.ean === d.ean && p.id !== id)) throw new Error(`O código de barras ${d.ean} já está em uso`);
+  let prod = id ? db.produtos.find((p) => p.id === id) : undefined;
+  if (id && !prod) throw new Error("Produto não encontrado");
+  if (!prod) {
+    const slug = slugify(d.nome);
+    if (db.produtos.some((p) => p.id === slug)) throw new Error("Já existe um produto com esse nome");
+    prod = { id: slug, slug, preco_promocional: null, retornavel: false, imagem_url: null, imagem_credito: null, imagem_credito_url: null, loja_exclusiva_id: null, ativo: true, ...d };
+    db.produtos.push(prod);
+    for (const m of db.estoque.values()) m.set(slug, { q: 0, min: 0 });
+  } else Object.assign(prod, d);
+  if (foto) {
+    db.fotos.set(prod.id, foto);
+    prod.imagem_url = `/api/fotos/${prod.id}?v=${Date.now()}`;
+    prod.imagem_credito = null;
+    prod.imagem_credito_url = null;
+  }
+  return prod;
+}
+
+export function alternarProduto(id: string, ativo: boolean) {
+  const p = banco().produtos.find((x) => x.id === id);
+  if (!p) throw new Error("Produto não encontrado");
+  p.ativo = ativo;
+}
+
+// ---------------------------------------------------------------------
+// Equipe
+// ---------------------------------------------------------------------
+export function convidar(m: Omit<Membro, "user_id" | "ativo" | "created_at" | "pendente">) {
+  const db = banco();
+  if (m.email && db.membros.some((x) => x.email?.toLowerCase() === m.email!.toLowerCase())) throw new Error("Já existe alguém com esse e-mail na equipe");
+  const novo: Membro = { ...m, user_id: `u-${Date.now()}`, ativo: true, created_at: new Date().toISOString(), pendente: true };
+  db.membros.push(novo);
+  return novo;
+}
+
+export function atualizarMembro(userId: string, d: Partial<Pick<Membro, "papel" | "loja_id" | "ativo" | "nome">>) {
+  const m = banco().membros.find((x) => x.user_id === userId);
+  if (!m) throw new Error("Funcionário não encontrado");
+  Object.assign(m, d);
 }

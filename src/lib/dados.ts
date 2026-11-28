@@ -3,7 +3,7 @@ import { cache } from "react";
 import { supabaseServico, supabaseServidor } from "./supabase/server";
 import { TENANT_SLUG } from "./supabase/config";
 import * as demo from "./demo/store";
-import type { Compra, Endereco, Loja, Pedido, Produto, Promocao, PromocaoVigente, Solicitacao, StatusPedido, TipoNota } from "./tipos";
+import type { Compra, Endereco, Loja, Membro, Pedido, Produto, Promocao, PromocaoVigente, Solicitacao, StatusPedido, TipoNota } from "./tipos";
 
 /**
  * Acesso a dados das áreas administrativas e da loja.
@@ -287,3 +287,42 @@ export async function listarPromocoes(f: { lojaId?: string } = {}): Promise<Prom
 }
 
 export const agoraIso = () => new Date().toISOString();
+
+/** Catálogo completo para a matriz: inclui fora de linha e os locais das filiais (sem saldo) */
+export async function listarCatalogo(): Promise<(Produto & { ativo: boolean })[]> {
+  const sb = await supabaseServidor();
+  if (!sb) return demo.banco().produtos.map((p) => ({ ...p, ativo: p.ativo !== false, estoque: 0, estoque_minimo: 0 }));
+  const t = (await tenantAtual())!;
+  const { data } = await sb
+    .from("produtos")
+    .select("id, slug, nome, sku, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, loja_exclusiva_id, ativo")
+    .eq("tenant_id", t.id)
+    .order("nome");
+  return (data ?? []).map((p) => ({
+    ...p,
+    preco: n(p.preco),
+    preco_promocional: null,
+    teor_alcoolico: p.teor_alcoolico == null ? null : n(p.teor_alcoolico),
+    estoque: 0,
+    estoque_minimo: 0,
+  }));
+}
+
+/** Equipe (da empresa toda ou de uma filial) */
+export async function listarMembros(f: { lojaId?: string } = {}): Promise<Membro[]> {
+  const sb = await supabaseServidor();
+  if (!sb) return demo.banco().membros.filter((m) => !f.lojaId || m.loja_id === f.lojaId).map((m) => ({ ...m }));
+  const t = (await tenantAtual())!;
+  let q = sb.from("membros").select("user_id, nome, email, papel, loja_id, ativo, created_at").eq("tenant_id", t.id).order("created_at");
+  if (f.lojaId) q = q.eq("loja_id", f.lojaId);
+  const { data } = await q;
+  const membros = (data ?? []) as Membro[];
+  // convite aceito? (quem nunca entrou ainda não definiu a senha)
+  const svc = supabaseServico();
+  if (svc && membros.length) {
+    const { data: u } = await svc.auth.admin.listUsers({ perPage: 1000 });
+    const entrou = new Map((u?.users ?? []).map((x) => [x.id, !!x.last_sign_in_at]));
+    for (const m of membros) m.pendente = entrou.has(m.user_id) ? !entrou.get(m.user_id) : false;
+  }
+  return membros;
+}

@@ -53,8 +53,40 @@ export async function tokenDoPerfil(perfil: string): Promise<string> {
   const userId = link.data.user.id;
 
   await svc.from("membros").upsert(
-    { user_id: userId, tenant_id: t.id, papel: perfil === "matriz" ? "admin_matriz" : "admin_filial", nome, loja_id: lojaId, ativo: true },
+    { user_id: userId, tenant_id: t.id, papel: perfil === "matriz" ? "admin_matriz" : "admin_filial", nome, email, loja_id: lojaId, ativo: true },
     { onConflict: "user_id,tenant_id" }
   );
   return link.data.properties.hashed_token;
+}
+
+/** Equipe de exemplo (contas sem senha, só para aparecer no painel; não recebem e-mail) */
+const EXEMPLO: { nome: string; usuario: string; papel: string; loja: string }[] = [
+  { nome: "Renata Alves", usuario: "renata", papel: "admin_filial", loja: "savassi" },
+  { nome: "Lucas Prado", usuario: "lucas", papel: "vendedor", loja: "savassi" },
+  { nome: "Tiago Moura", usuario: "tiago", papel: "estoquista", loja: "savassi" },
+  { nome: "Paula Reis", usuario: "paula", papel: "admin_filial", loja: "pampulha" },
+  { nome: "Igor Santos", usuario: "igor", papel: "entregador", loja: "pampulha" },
+  { nome: "Marcos Lima", usuario: "marcos", papel: "admin_filial", loja: "centro" },
+  { nome: "Bia Costa", usuario: "bia", papel: "vendedor", loja: "centro" },
+];
+
+export async function garantirEquipeExemplo() {
+  const svc = supabaseServico();
+  if (!svc) return;
+  const { data: t } = await svc.from("tenants").select("id").eq("slug", TENANT_SLUG).single();
+  if (!t) return;
+  const { count } = await svc.from("membros").select("user_id", { count: "exact", head: true }).eq("tenant_id", t.id);
+  if ((count ?? 0) >= EXEMPLO.length) return;
+  const { data: lojas } = await svc.from("lojas").select("id, slug").eq("tenant_id", t.id);
+  for (const e of EXEMPLO) {
+    const email = `${e.usuario}@demo.suaadega24hrs.app`;
+    const r = await svc.auth.admin.createUser({ email, email_confirm: true, user_metadata: { nome: e.nome } });
+    let id = r.data.user?.id;
+    if (!id) {
+      const l = await svc.auth.admin.generateLink({ type: "magiclink", email });
+      id = l.data.user?.id;
+    }
+    const loja = lojas?.find((x) => x.slug === e.loja)?.id;
+    if (id && loja) await svc.from("membros").upsert({ user_id: id, tenant_id: t.id, nome: e.nome, email, papel: e.papel, loja_id: loja, ativo: true }, { onConflict: "user_id,tenant_id" });
+  }
 }

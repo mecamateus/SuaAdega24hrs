@@ -51,6 +51,12 @@ export default async function LoginPage(props: PageProps<"/login">) {
                 </button>
               </form>
             ))}
+            {supabaseConfigurado() && (
+              <details className="pt-3">
+                <summary className="cursor-pointer text-center text-xs text-suave hover:text-white">Entrar com e-mail e senha (funcionário convidado)</summary>
+                <FormLogin volta={volta || "/admin"} />
+              </details>
+            )}
           </div>
         )}
       </div>

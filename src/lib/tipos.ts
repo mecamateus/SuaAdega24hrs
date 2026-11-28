@@ -124,6 +124,8 @@ export interface Produto {
   imagem_credito: string | null;
   imagem_credito_url: string | null;
   destaque: boolean;
+  /** fora de linha: some da loja (o histórico continua) */
+  ativo?: boolean;
   /** produto cadastrado por uma filial (compra local): só aparece na loja dela */
   loja_exclusiva_id?: string | null;
   /** promoção vigente nesta filial (preco_promocional = promocao.preco) */
@@ -288,4 +290,40 @@ export function avisoPromocao(p: PromocaoVigente | null | undefined): string | n
   if (p.restantes <= Math.max(10, p.quantidade * 0.25)) return `Só mais ${p.restantes} nesse preço`;
   if (p.fim) return `Oferta até ${new Date(p.fim).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" })}`;
   return "Oferta enquanto durar o lote";
+}
+
+export type PapelEquipe = "admin_matriz" | "admin_filial" | "gerente" | "vendedor" | "estoquista" | "entregador" | "dono";
+
+export const ROTULO_PAPEL: Record<PapelEquipe, string> = {
+  dono: "Dono",
+  admin_matriz: "Admin da matriz",
+  admin_filial: "Admin da filial",
+  gerente: "Gerente",
+  vendedor: "Vendedor / caixa",
+  estoquista: "Estoquista",
+  entregador: "Entregador",
+};
+
+/** O que cada papel faz (mostrado no cadastro da equipe) */
+export const DESCRICAO_PAPEL: Record<PapelEquipe, string> = {
+  dono: "Acesso total à empresa",
+  admin_matriz: "Vê e opera todas as filiais, catálogo, equipe e promoções da rede",
+  admin_filial: "Gerencia tudo da filial: pedidos, estoque, compras, promoções e equipe",
+  gerente: "Pedidos, estoque, compras e promoções da filial",
+  vendedor: "Caixa (PDV) e fila de pedidos",
+  estoquista: "Estoque, compras locais e reposição",
+  entregador: "Aceita e conclui entregas",
+};
+
+export interface Membro {
+  user_id: string;
+  nome: string;
+  email: string | null;
+  papel: PapelEquipe;
+  /** null = matriz (empresa toda) */
+  loja_id: string | null;
+  ativo: boolean;
+  created_at: string;
+  /** convite enviado e senha ainda não definida */
+  pendente?: boolean;
 }
