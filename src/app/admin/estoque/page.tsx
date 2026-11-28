@@ -38,7 +38,7 @@ export default async function EstoqueFilial(props: PageProps<"/admin/estoque">) 
           <MontarSolicitacao lojaId={loja.id} produtos={simples} sugeridos={sugeridos} />
         </Painel>
         <div className="space-y-6">
-          <Painel titulo="Lançar manualmente">
+          <Painel titulo="Perdas e ajustes" acao={<Link href="/admin/compras" className="text-xs text-marca hover:underline">comprou mercadoria? lance a compra com nota</Link>}>
             <FormMovimentacao lojaId={loja.id} produtos={simples} />
           </Painel>
           <Painel titulo="Últimas movimentações">

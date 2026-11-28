@@ -1,4 +1,4 @@
-import { Boxes, ClipboardList, LayoutDashboard, Store, Truck, Warehouse } from "lucide-react";
+import { Activity, Boxes, ClipboardList, LayoutDashboard, Store, Truck, Warehouse } from "lucide-react";
 import { CascaPainel } from "@/components/painel/casca";
 import { exigirMatriz } from "@/lib/auth";
 import { listarSolicitacoes } from "@/lib/dados";
@@ -11,6 +11,7 @@ export default async function MatrizLayout({ children }: LayoutProps<"/matriz">)
   const menu = [
     { href: "/matriz", rotulo: "Visão geral", icone: <LayoutDashboard /> },
     { href: "/matriz/filiais", rotulo: "Filiais", icone: <Store /> },
+    { href: "/matriz/atividade", rotulo: "Atividade das filiais", icone: <Activity /> },
     { href: "/matriz/reposicao", rotulo: "Reposição", icone: <Truck />, contador: pendentes },
     { href: "/matriz/estoque", rotulo: "Estoque", icone: <Warehouse /> },
     { href: "/matriz/pedidos", rotulo: "Pedidos", icone: <ClipboardList /> },

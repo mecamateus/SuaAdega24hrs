@@ -120,6 +120,8 @@ export interface Produto {
   imagem_credito: string | null;
   imagem_credito_url: string | null;
   destaque: boolean;
+  /** produto cadastrado por uma filial (compra local): só aparece na loja dela */
+  loja_exclusiva_id?: string | null;
   /** saldo na filial exibida */
   estoque: number;
   estoque_minimo: number;
@@ -191,3 +193,42 @@ export const ROTULO_SOLICITACAO: Record<StatusSolicitacao, string> = {
   recusada: "Recusada pela matriz",
   cancelada: "Cancelada",
 };
+
+export type TipoNota = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";
+
+export interface ItemCompra {
+  produto_id: string;
+  nome: string;
+  quantidade: number;
+  custo_unitario: number;
+  produto_novo: boolean;
+}
+
+/** Compra local de uma filial, sempre com a nota fiscal anexada */
+export interface Compra {
+  id: string;
+  numero: number;
+  loja_id: string;
+  fornecedor: string;
+  fornecedor_cnpj: string | null;
+  numero_nota: string | null;
+  data_compra: string;
+  valor_total: number;
+  nota_tipo: TipoNota;
+  observacao: string | null;
+  created_at: string;
+  itens: ItemCompra[];
+}
+
+/** Campos do produto novo cadastrado numa compra local */
+export interface ProdutoNovo {
+  nome: string;
+  categoria_id: string;
+  marca?: string;
+  volume_ml?: number | null;
+  teor_alcoolico?: number | null;
+  embalagem?: string;
+  vende_gelada?: boolean;
+  preco: number;
+  ean?: string;
+}
