@@ -19,12 +19,14 @@ export function TelaPdv({
   totem,
   operador,
   adega,
+  lojaSlug,
   produtos,
   categorias,
 }: {
   totem: boolean;
   operador: string | null;
   adega: string;
+  lojaSlug: string;
   produtos: Produto[];
   categorias: Categoria[];
 }) {
@@ -48,6 +50,7 @@ export function TelaPdv({
     iniciar(async () => {
       const r = await criarPedido({
         canal: totem ? "totem" : "pdv",
+        loja_slug: lojaSlug,
         itens: itens.map((i) => ({ produto_id: i.produto_id, quantidade: i.quantidade, gelada: i.gelada })),
         forma_pagamento: pagamento,
         tipo_entrega: "retirada",

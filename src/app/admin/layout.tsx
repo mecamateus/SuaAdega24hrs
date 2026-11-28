@@ -1,41 +1,50 @@
-import Link from "next/link";
-import { exigirEquipe } from "@/lib/auth";
+import { Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Settings, Truck } from "lucide-react";
+import { escolherLojaPainel } from "@/app/actions/sessao";
+import { CascaPainel } from "@/components/painel/casca";
+import { exigirPainelFilial } from "@/lib/auth";
+import { listarLojas, listarPedidos, listarSolicitacoes } from "@/lib/dados";
 
 export const dynamic = "force-dynamic";
 
-const MENU = [
-  { href: "/admin", rotulo: "Visão geral", icone: "📊" },
-  { href: "/admin/pedidos", rotulo: "Pedidos", icone: "🧾" },
-  { href: "/admin/estoque", rotulo: "Estoque", icone: "📦" },
-  { href: "/pdv", rotulo: "Abrir PDV", icone: "🖥️" },
-  { href: "/", rotulo: "Ver loja", icone: "🛍️" },
-];
-
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-  const s = await exigirEquipe(["dono", "gerente", "estoquista", "vendedor"]);
-  return (
-    <div className="flex min-h-screen flex-col sm:flex-row">
-      <aside className="border-b border-borda bg-superficie sm:w-56 sm:border-b-0 sm:border-r">
-        <div className="flex items-center gap-2 p-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo.svg" alt="" className="h-8 w-8 rounded-lg" />
-          <div className="leading-tight">
-            <div className="text-sm font-bold">Painel da adega</div>
-            <div className="text-xs text-suave">
-              {s.nome} · {s.papel}
-            </div>
-          </div>
-        </div>
-        <nav className="scroll-x flex gap-1 overflow-x-auto px-2 pb-2 sm:flex-col sm:overflow-visible">
-          {MENU.map((m) => (
-            <Link key={m.href} href={m.href} className="whitespace-nowrap rounded-lg px-3 py-2 text-sm hover:bg-borda">
-              {m.icone} {m.rotulo}
-            </Link>
-          ))}
-        </nav>
-        {s.demo && <p className="m-3 rounded-lg bg-marca/10 p-2 text-xs text-marca">Modo demonstração — conecte o Supabase para dados reais.</p>}
-      </aside>
-      <main className="flex-1 p-4 sm:p-8">{children}</main>
+  const lojas = await listarLojas();
+  const { sessao, loja } = await exigirPainelFilial(lojas);
+  const [pedidos, solicitacoes] = await Promise.all([listarPedidos({ lojaId: loja.id, abertos: true }), listarSolicitacoes({ lojaId: loja.id })]);
+  const filiais = lojas.filter((l) => l.tipo === "filial");
+
+  const menu = [
+    { href: "/admin", rotulo: "Visão geral", icone: <LayoutDashboard /> },
+    { href: "/admin/pedidos", rotulo: "Pedidos", icone: <ClipboardList />, contador: pedidos.filter((p) => p.status_pagamento !== "aguardando").length },
+    { href: "/admin/estoque", rotulo: "Estoque", icone: <Boxes /> },
+    { href: "/admin/reposicao", rotulo: "Reposição da matriz", icone: <Truck />, contador: solicitacoes.filter((s) => s.status === "enviada").length },
+    { href: "/admin/configuracoes", rotulo: "Configurações", icone: <Settings /> },
+    { href: "/pdv", rotulo: "Caixa (PDV)", icone: <Monitor /> },
+    { href: `/f/${loja.slug}`, rotulo: "Loja online", icone: <ExternalLink />, externo: true },
+    ...(sessao.matriz ? [{ href: "/matriz", rotulo: "Painel da matriz", icone: <Building2 /> }] : []),
+  ];
+
+  const seletor = sessao.matriz ? (
+    <div className="flex gap-1 overflow-x-auto rounded-xl bg-white/[0.04] p-1 lg:flex-col">
+      {filiais.map((f) => (
+        <form key={f.id} action={escolherLojaPainel.bind(null, f.slug, "/admin")} className="contents">
+          <button className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-left text-xs transition ${f.id === loja.id ? "bg-white/10 font-semibold text-white" : "text-suave hover:text-white"}`}>
+            {f.nome.replace("Filial ", "")}
+          </button>
+        </form>
+      ))}
     </div>
+  ) : null;
+
+  return (
+    <CascaPainel
+      titulo={loja.nome}
+      subtitulo={sessao.matriz ? "Gerenciando como matriz" : "Painel da filial"}
+      usuario={sessao.nome}
+      menu={menu}
+      topo={seletor}
+      aviso={sessao.demo ? <p className="rounded-xl bg-marca/10 p-2.5 text-xs text-marca">Demonstração: os dados reiniciam quando o servidor reinicia.</p> : null}
+    >
+      {children}
+    </CascaPainel>
   );
 }

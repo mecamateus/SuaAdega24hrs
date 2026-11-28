@@ -8,16 +8,15 @@ import { useCarrinho } from "@/lib/carrinho";
 import { reais } from "@/lib/formatar";
 import type { FormaPagamento } from "@/lib/tipos";
 
-const PAGAMENTOS: { v: FormaPagamento; rotulo: string }[] = [
-  { v: "pix", rotulo: "PIX" },
-  { v: "credito", rotulo: "Crédito" },
-  { v: "debito", rotulo: "Débito" },
-  { v: "dinheiro", rotulo: "Dinheiro" },
+const PAGAMENTOS: { v: FormaPagamento; rotulo: string; detalhe: string }[] = [
+  { v: "pix", rotulo: "Pix", detalhe: "aprovação na hora" },
+  { v: "credito", rotulo: "Cartão de crédito", detalhe: "Visa, Master, Elo" },
+  { v: "nupay", rotulo: "NuPay", detalhe: "pague pelo app Nubank" },
 ];
 
 const campo = "campo";
 
-export function Checkout({ taxaEntrega, pedidoMinimo }: { taxaEntrega: number; pedidoMinimo: number }) {
+export function Checkout({ taxaEntrega, pedidoMinimo, loja }: { taxaEntrega: number; pedidoMinimo: number; loja: string }) {
   const { itens, alterar, subtotal, limpar } = useCarrinho();
   const router = useRouter();
   const [pendente, iniciar] = useTransition();
@@ -55,12 +54,11 @@ export function Checkout({ taxaEntrega, pedidoMinimo }: { taxaEntrega: number; p
           tipo === "entrega"
             ? { logradouro: f("logradouro"), numero: f("numero"), complemento: f("complemento"), bairro: f("bairro"), referencia: f("referencia") }
             : undefined,
-        troco_para: pagamento === "dinheiro" && f("troco") ? Number(f("troco").replace(",", ".")) : null,
         observacao: f("observacao"),
       });
       if (!r.ok) return setErro(r.erro);
       limpar();
-      router.push(`/pedido/${r.id}?n=${r.numero}&t=${r.total}${r.demo ? "&demo=1" : ""}`);
+      router.push(`/pedido/${r.id}`);
     });
   }
 
@@ -68,7 +66,8 @@ export function Checkout({ taxaEntrega, pedidoMinimo }: { taxaEntrega: number; p
     <form action={enviar} className="mx-auto grid max-w-5xl gap-6 pt-4 lg:grid-cols-[1fr_360px]">
       <div className="space-y-6">
         <section>
-          <h1 className="mb-4 font-display text-3xl font-semibold tracking-tight">Finalizar pedido</h1>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Finalizar pedido</h1>
+          <p className="mb-4 mt-1 text-sm text-suave">Comprando na {loja}</p>
           <ul className="vidro divide-y divide-white/[0.06] rounded-3xl px-1">
             {itens.map((i) => (
               <li key={i.produto_id + i.gelada} className="flex items-center gap-3 p-3">
@@ -123,20 +122,21 @@ export function Checkout({ taxaEntrega, pedidoMinimo }: { taxaEntrega: number; p
         </section>
 
         <section className="space-y-3">
-          <h2 className="font-display text-lg font-semibold">Pagamento {tipo === "entrega" ? "na entrega" : "na retirada"}</h2>
-          <div className="grid grid-cols-4 gap-2">
+          <h2 className="font-display text-lg font-semibold">Pagamento online</h2>
+          <div className="grid gap-2 sm:grid-cols-3">
             {PAGAMENTOS.map((p) => (
               <button
                 type="button"
                 key={p.v}
                 onClick={() => setPagamento(p.v)}
-                className={`rounded-2xl border py-3 text-sm font-medium transition ${pagamento === p.v ? "border-marca/60 bg-marca/10 text-marca" : "border-white/10 bg-white/[0.03] text-white/70 hover:text-white"}`}
+                className={`rounded-2xl border px-3 py-3 text-left transition ${pagamento === p.v ? "border-marca/60 bg-marca/10" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"}`}
               >
-                {p.rotulo}
+                <span className={`block text-sm font-semibold ${pagamento === p.v ? "text-marca" : ""}`}>{p.rotulo}</span>
+                <span className="block text-xs text-suave">{p.detalhe}</span>
               </button>
             ))}
           </div>
-          {pagamento === "dinheiro" && <input name="troco" inputMode="decimal" placeholder="Troco para quanto? (opcional)" className={campo} />}
+          <p className="text-xs text-suave">Assim que o pagamento for aprovado, o pedido vai para a {loja} e abre uma conversa no WhatsApp com o resumo.</p>
           <textarea name="observacao" rows={2} maxLength={500} placeholder="Observações (opcional)" className={campo} />
         </section>
       </div>
@@ -160,7 +160,7 @@ export function Checkout({ taxaEntrega, pedidoMinimo }: { taxaEntrega: number; p
           disabled={pendente || faltaMinimo > 0}
           className="mt-2 w-full rounded-2xl bg-marca py-4 font-semibold text-black transition hover:bg-marca-forte disabled:opacity-50"
         >
-          {pendente ? "Enviando…" : "Fazer pedido"}
+          {pendente ? "Gerando pagamento…" : "Ir para o pagamento"}
         </button>
         <p className="text-center text-[11px] text-suave">Ao pedir, você confirma ter 18 anos ou mais.</p>
       </aside>
