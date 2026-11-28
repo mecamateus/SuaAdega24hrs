@@ -36,6 +36,8 @@ interface Banco {
   compras: Compra[];
   promocoes: Promocao[];
   membros: Membro[];
+  /** "autor|escopo" -> até quando viu os alertas */
+  vistos: Map<string, string>;
   fotos: Map<string, { tipo: string; dados: Buffer }>;
   notas: Map<string, { tipo: TipoNota; dados: Buffer | null; url?: string }>;
   seq: { pedido: number; solicitacao: number; mov: number; compra: number };
@@ -105,7 +107,7 @@ function criarBanco(): Banco {
     }
     estoque.set(l.id, m);
   }
-  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], promocoes: [], membros: [], fotos: new Map(), notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
+  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], promocoes: [], membros: [], vistos: new Map(), fotos: new Map(), notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
 
   // Equipe de exemplo
   const pessoa = (nome: string, email: string, papel: PapelEquipe, loja: string | null, dias: number, pendente = false): Membro => ({
