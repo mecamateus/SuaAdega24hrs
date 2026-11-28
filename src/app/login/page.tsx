@@ -2,6 +2,7 @@ import { Building2, Store } from "lucide-react";
 import { entrarDemo } from "@/app/actions/sessao";
 import { listarLojas } from "@/lib/dados";
 import { supabaseConfigurado } from "@/lib/supabase/config";
+import { modoApresentacao } from "@/lib/supabase/server";
 import { FormLogin } from "./form";
 
 export const metadata = { title: "Entrar" };
@@ -10,7 +11,8 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage(props: PageProps<"/login">) {
   const sp = await props.searchParams;
   const volta = typeof sp.volta === "string" && sp.volta.startsWith("/") && !sp.volta.startsWith("//") ? sp.volta : "";
-  const filiais = supabaseConfigurado() ? [] : (await listarLojas()).filter((l) => l.tipo === "filial" && l.ativo);
+  const porPerfil = !supabaseConfigurado() || modoApresentacao();
+  const filiais = porPerfil ? (await listarLojas()).filter((l) => l.tipo === "filial" && l.ativo) : [];
 
   return (
     <main className="grid min-h-dvh place-items-center p-6">
@@ -19,14 +21,15 @@ export default async function LoginPage(props: PageProps<"/login">) {
         <img src="/icons/logo.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl" />
         <h1 className="mt-4 text-center font-display text-2xl font-semibold">Acesso da empresa</h1>
         <p className="mt-1 text-center text-sm text-suave">Painel da filial, painel da matriz e caixa</p>
+        {sp.erro === "apresentacao" && <p className="mt-4 rounded-lg bg-red-500/10 p-2 text-center text-sm text-red-400">Não foi possível abrir a sessão de apresentação.</p>}
         {sp.erro === "sem-permissao" && (
           <p className="mt-4 rounded-lg bg-red-500/10 p-2 text-center text-sm text-red-400">Seu usuário não tem acesso a esta área.</p>
         )}
-        {supabaseConfigurado() ? (
+        {!porPerfil ? (
           <FormLogin volta={volta || "/admin"} />
         ) : (
           <div className="mt-6 space-y-3">
-            <p className="text-center text-xs text-marca">Demonstração: escolha o perfil para entrar.</p>
+            <p className="text-center text-xs text-marca">Apresentação: escolha o perfil para entrar.</p>
             <form action={entrarDemo.bind(null, "matriz", volta)}>
               <button className="flex w-full items-center gap-3 rounded-2xl border border-marca/40 bg-marca/10 p-4 text-left transition hover:bg-marca/20">
                 <Building2 className="h-6 w-6 text-marca" />

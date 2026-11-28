@@ -4,6 +4,8 @@ import { SinoAlertas } from "@/components/painel/alertas";
 import { listarAlertas, vistoEm } from "@/lib/alertas";
 import { exigirMatriz } from "@/lib/auth";
 import { listarSolicitacoes } from "@/lib/dados";
+import { recriarDadosExemplo } from "@/app/actions/sessao";
+import { modoApresentacao } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +29,16 @@ export default async function MatrizLayout({ children }: LayoutProps<"/matriz">)
       usuario={sessao.nome}
       menu={menu}
       alertas={<SinoAlertas alertas={alertas} visto={visto} escopo="matriz" mostrarLoja />}
-      aviso={sessao.demo ? <p className="rounded-xl bg-marca/10 p-2.5 text-xs text-marca">Demonstração: os dados reiniciam quando o servidor reinicia.</p> : null}
+      aviso={
+        sessao.demo || modoApresentacao() ? (
+          <div className="space-y-2 rounded-xl bg-marca/10 p-2.5 text-xs text-marca">
+            <p>{sessao.demo ? "Demonstração: os dados ficam na memória do servidor." : "Ambiente de apresentação."}</p>
+            <form action={recriarDadosExemplo}>
+              <button className="w-full rounded-lg border border-marca/40 py-1.5 font-medium hover:bg-marca/10">Recriar dados de exemplo</button>
+            </form>
+          </div>
+        ) : null
+      }
     >
       {children}
     </CascaPainel>
