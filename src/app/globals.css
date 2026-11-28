@@ -44,3 +44,11 @@ body {
 .scroll-x::-webkit-scrollbar {
   display: none;
 }
+
+/* variante "app" no computador: só a moldura de celular aparece */
+html.moldura .conteudo-app {
+  display: none;
+}
+html.moldura body {
+  overflow: hidden;
+}
