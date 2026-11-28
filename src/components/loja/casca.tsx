@@ -54,6 +54,17 @@ export function CascaLoja({ adega, categorias, demo, children }: Props) {
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-2 lg:px-6">{children}</main>
         <footer className="px-6 pb-8 pt-4 text-center text-xs text-suave/70">
           Venda proibida para menores de 18 anos · Se beber, não dirija
+          <span className="mt-1 block text-white/30">
+            Fotos de produtos:{" "}
+            <a href="https://world.openfoodfacts.org" className="underline hover:text-white/60" target="_blank" rel="noreferrer">
+              Open Food Facts
+            </a>{" "}
+            (
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt_BR" className="underline hover:text-white/60" target="_blank" rel="noreferrer">
+              CC BY-SA
+            </a>
+            )
+          </span>
         </footer>
       </div>
 

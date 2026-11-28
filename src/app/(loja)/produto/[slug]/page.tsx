@@ -37,8 +37,18 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
         <ChevronLeft className="h-4 w-4" /> {c?.nome ?? "Voltar"}
       </Link>
       <div className="mt-4 grid gap-6 md:grid-cols-2">
-        <div className="vidro rounded-[2rem] p-3">
+        <div className="vidro h-fit rounded-[2rem] p-3">
           <ImagemProduto produto={p} categoriaSlug={c?.slug} grande className="rounded-3xl" />
+          {p.imagem_url?.includes("openfoodfacts") && p.ean && (
+            <a
+              href={`https://br.openfoodfacts.org/produto/${p.ean}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 block text-center text-[11px] text-white/30 hover:text-white/60"
+            >
+              Foto: Open Food Facts · CC BY-SA
+            </a>
+          )}
         </div>
         <div className="vidro flex flex-col rounded-[2rem] p-6">
           {p.marca && <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">{p.marca}</p>}

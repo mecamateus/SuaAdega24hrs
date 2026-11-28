@@ -4,8 +4,8 @@ import type { Produto } from "@/lib/tipos";
 import { volume } from "@/lib/formatar";
 
 /**
- * Foto do produto. Enquanto a adega não sobe a foto real (Supabase Storage),
- * mostra um placeholder de vidro com o ícone da categoria — nunca uma imagem de marca baixada da internet.
+ * Foto do produto. Quando a adega ainda não tem foto, mostra um placeholder de vidro
+ * com o ícone da categoria. As fotos do catálogo demo vêm do Open Food Facts (CC BY-SA).
  */
 export function ImagemProduto({
   produto,
@@ -18,14 +18,26 @@ export function ImagemProduto({
   className?: string;
   grande?: boolean;
 }) {
+  const cor = COR_CATEGORIA[categoriaSlug ?? ""] ?? "#a8a29e";
+
   if (produto.imagem_url) {
     return (
-      <div className={`relative aspect-square overflow-hidden rounded-2xl bg-white/95 ${className}`}>
-        <Image src={produto.imagem_url} alt={produto.nome} fill sizes="(max-width: 640px) 50vw, 280px" className="object-contain p-3" />
+      <div
+        className={`relative aspect-square overflow-hidden rounded-2xl ${className}`}
+        style={{ background: `radial-gradient(110% 80% at 50% 10%, rgb(255 255 255 / 0.96), rgb(245 240 235 / 0.9) 70%)` }}
+      >
+        <Image
+          src={produto.imagem_url}
+          alt={produto.nome}
+          fill
+          sizes={grande ? "(max-width: 768px) 100vw, 480px" : "(max-width: 640px) 50vw, 260px"}
+          className={`object-contain mix-blend-multiply ${grande ? "p-10" : "p-4"}`}
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ background: `linear-gradient(to top, ${cor}22, transparent)` }} />
       </div>
     );
   }
-  const cor = COR_CATEGORIA[categoriaSlug ?? ""] ?? "#a8a29e";
+
   return (
     <div
       role="img"
