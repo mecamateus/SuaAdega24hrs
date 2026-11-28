@@ -268,3 +268,21 @@ export async function alternarFilialAtiva(lojaId: string, ativo: boolean): Promi
     return erro(e);
   }
 }
+
+/** Matriz leva um produto cadastrado por uma filial para o catálogo de todas as filiais. */
+export async function incluirProdutoNaRede(produtoId: string): Promise<Resultado> {
+  try {
+    await exigirMatriz();
+    const sb = await supabaseServidor();
+    if (!sb) demo.incluirNaRede(produtoId);
+    else {
+      const { error } = await sb.rpc("incluir_produto_na_rede", { p_produto: produtoId });
+      if (error) return { ok: false, erro: error.message };
+    }
+    revalidarPaineis();
+    revalidatePath("/", "layout");
+    return { ok: true, mensagem: "Produto incluído no catálogo de todas as filiais." };
+  } catch (e) {
+    return erro(e);
+  }
+}

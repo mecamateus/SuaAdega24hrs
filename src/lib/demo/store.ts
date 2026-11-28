@@ -430,3 +430,9 @@ export function registrarCompra(lojaId: string, d: DadosCompra, itens: ItemEntra
   db.notas.set(c.id, { tipo: d.nota_tipo, dados: arquivo });
   return c;
 }
+
+export function incluirNaRede(produtoId: string) {
+  const p = banco().produtos.find((x) => x.id === produtoId);
+  if (!p) throw new Error("Produto não encontrado");
+  p.loja_exclusiva_id = null;
+}

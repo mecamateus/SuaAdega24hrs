@@ -1,6 +1,8 @@
 import { Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Receipt, Settings, Truck } from "lucide-react";
 import { escolherLojaPainel } from "@/app/actions/sessao";
 import { CascaPainel } from "@/components/painel/casca";
+import { SinoAlertas } from "@/components/painel/alertas";
+import { listarAlertas, vistoEm } from "@/lib/alertas";
 import { exigirPainelFilial } from "@/lib/auth";
 import { listarLojas, listarPedidos, listarSolicitacoes } from "@/lib/dados";
 
@@ -9,7 +11,13 @@ export const dynamic = "force-dynamic";
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const lojas = await listarLojas();
   const { sessao, loja } = await exigirPainelFilial(lojas);
-  const [pedidos, solicitacoes] = await Promise.all([listarPedidos({ lojaId: loja.id, abertos: true }), listarSolicitacoes({ lojaId: loja.id })]);
+  const escopo = `loja-${loja.slug}`;
+  const [pedidos, solicitacoes, alertas, visto] = await Promise.all([
+    listarPedidos({ lojaId: loja.id, abertos: true }),
+    listarSolicitacoes({ lojaId: loja.id }),
+    listarAlertas(loja.id),
+    vistoEm(escopo),
+  ]);
   const filiais = lojas.filter((l) => l.tipo === "filial");
 
   const menu = [
@@ -43,6 +51,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       usuario={sessao.nome}
       menu={menu}
       topo={seletor}
+      alertas={<SinoAlertas key={escopo} alertas={alertas} visto={visto} escopo={escopo} mostrarLoja={false} />}
       aviso={sessao.demo ? <p className="rounded-xl bg-marca/10 p-2.5 text-xs text-marca">Demonstração: os dados reiniciam quando o servidor reinicia.</p> : null}
     >
       {children}
