@@ -31,8 +31,8 @@ for (const p of dados.produtos) {
   const slug = slugify(p.nome);
   const pid = uuid("prod:" + slug);
   out.push(
-    `insert into produtos (id, tenant_id, categoria_id, nome, slug, marca, ean, volume_ml, teor_alcoolico, embalagem, unidades_por_pack, retornavel, vende_gelada, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque) values (` +
-      [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.marca ?? null, p.ean ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, p.img ?? null, p.credito ?? null, p.credito_url ?? null, !!p.destaque].map(q).join(", ") +
+    `insert into produtos (id, tenant_id, categoria_id, nome, slug, sku, marca, ean, volume_ml, teor_alcoolico, embalagem, unidades_por_pack, retornavel, vende_gelada, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque) values (` +
+      [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.sku ?? null, p.marca ?? null, p.ean ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, p.img ?? null, p.credito ?? null, p.credito_url ?? null, !!p.destaque].map(q).join(", ") +
       `) on conflict (id) do nothing;`
   );
   out.push(`insert into estoque (tenant_id, loja_id, produto_id, quantidade, minimo) values (${q(tid)}, ${q(lid)}, ${q(pid)}, ${p.estoque}, ${p.min}) on conflict do nothing;`);

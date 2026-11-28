@@ -38,7 +38,7 @@ export function TelaPdv({
 
   const lista = useMemo(() => {
     const q = normalizar(busca.trim());
-    return produtos.filter((p) => (!cat || p.categoria_id === cat) && (!q || normalizar(`${p.nome} ${p.marca ?? ""}`).includes(q)));
+    return produtos.filter((p) => (!cat || p.categoria_id === cat) && (!q || normalizar(`${p.nome} ${p.marca ?? ""} ${p.sku ?? ""} ${p.ean ?? ""}`).includes(q)));
   }, [produtos, cat, busca]);
 
   const qtdNoCarrinho = (id: string) => itens.filter((i) => i.produto_id === id).reduce((s, i) => s + i.quantidade, 0);
@@ -79,7 +79,7 @@ export function TelaPdv({
           <input
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar produto…"
+            placeholder="Buscar nome, SKU ou código de barras…"
             className="ml-auto w-full max-w-xs rounded-full border border-borda bg-superficie px-4 py-2.5 outline-none focus:border-marca"
           />
         </header>

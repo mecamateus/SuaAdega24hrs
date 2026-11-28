@@ -15,7 +15,7 @@ export default async function BuscaPage(props: PageProps<"/busca">) {
   const palavras = normalizar(termo).split(/\s+/).filter(Boolean);
   const achados = palavras.length
     ? produtos.filter((p) => {
-        const alvo = normalizar(`${p.nome} ${p.marca ?? ""} ${p.categoria_id ? nomesCat.get(p.categoria_id) : ""}`);
+        const alvo = normalizar(`${p.nome} ${p.marca ?? ""} ${p.sku ?? ""} ${p.ean ?? ""} ${p.categoria_id ? nomesCat.get(p.categoria_id) : ""}`);
         return palavras.every((w) => alvo.includes(w));
       })
     : [];

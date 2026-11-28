@@ -29,6 +29,8 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
     ["Teor alcoólico", p.teor_alcoolico == null ? null : temAlcool(p) ? `${p.teor_alcoolico.toLocaleString("pt-BR")}%` : "Sem álcool"],
     ["Embalagem", p.embalagem],
     ["Retornável", p.retornavel ? "Sim — traga o casco" : null],
+    ["SKU", p.sku],
+    ["EAN", p.ean],
   ].filter(([, v]) => v);
 
   return (

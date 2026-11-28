@@ -22,7 +22,7 @@ export function ProdutoCard({ produto, categoriaSlug }: { produto: Produto; cate
         <div className="absolute inset-x-2 top-2 flex justify-between">
           {desconto > 0 ? <span className="rounded-full bg-marca px-2 py-0.5 text-[10px] font-bold text-black">-{desconto}%</span> : <span />}
           {gelada && (
-            <span className="flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-medium text-gelado backdrop-blur">
+            <span className="flex items-center gap-1 rounded-full bg-stone-900/75 px-2 py-0.5 text-[10px] font-medium text-sky-200 backdrop-blur">
               <Snowflake className="h-3 w-3" /> gelada
             </span>
           )}

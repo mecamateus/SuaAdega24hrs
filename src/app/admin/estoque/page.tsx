@@ -16,6 +16,7 @@ export default async function EstoquePage() {
         <table className="w-full min-w-[640px] text-sm">
           <thead className="bg-superficie text-left text-xs text-suave">
             <tr>
+              <th className="px-4 py-3">SKU</th>
               <th className="px-4 py-3">Produto</th>
               <th className="px-4 py-3">Categoria</th>
               <th className="px-4 py-3 text-right">Preço</th>
@@ -26,6 +27,7 @@ export default async function EstoquePage() {
           <tbody className="divide-y divide-borda">
             {produtos.map((p) => (
               <tr key={p.id}>
+                <td className="px-4 py-2.5 font-mono text-xs text-suave">{p.sku}</td>
                 <td className="px-4 py-2.5">
                   {p.nome} <span className="text-xs text-suave">{volume(p.volume_ml)}</span>
                 </td>

@@ -94,6 +94,7 @@ create table produtos (
   fornecedor_id     uuid references fornecedores(id) on delete set null,
   nome              text not null,
   slug              text not null,
+  sku               text,                      -- código interno da adega
   marca             text,
   descricao         text,
   ean               text,
@@ -117,6 +118,7 @@ create table produtos (
 );
 create index produtos_tenant_categoria on produtos(tenant_id, categoria_id) where ativo;
 create unique index produtos_tenant_ean on produtos(tenant_id, ean) where ean is not null;
+create unique index produtos_tenant_sku on produtos(tenant_id, sku) where sku is not null;
 
 -- ---------------------------------------------------------------------
 -- Estoque (saldo único por loja, compartilhado por todos os canais)
