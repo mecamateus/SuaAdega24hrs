@@ -437,7 +437,9 @@
       "volume_ml": 330,
       "abv": 5.0,
       "gelada": true,
-      "sku": "CER-025"
+      "sku": "CER-025",
+      "img": "/produtos/becks-long-neck-330ml.webp",
+      "ean": "7891991014717"
     },
     {
       "c": "cervejas",
@@ -450,7 +452,8 @@
       "volume_ml": 350,
       "abv": 4.5,
       "gelada": true,
-      "sku": "CER-026"
+      "sku": "CER-026",
+      "img": "/produtos/imperio-puro-malte-lata-350ml.webp"
     },
     {
       "c": "cervejas",
@@ -463,7 +466,9 @@
       "volume_ml": 1000,
       "abv": 4.7,
       "gelada": true,
-      "sku": "CER-027"
+      "sku": "CER-027",
+      "img": "/produtos/skol-litrao-1l-retornavel.webp",
+      "ean": "7891149102853"
     },
     {
       "c": "destilados",
@@ -476,10 +481,8 @@
       "estoque": 36,
       "min": 6,
       "destaque": true,
-      "ean": "5410316963244",
-      "img": "https://images.openfoodfacts.org/images/products/541/031/696/3244/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5410316963244",
+      "ean": "7893218000473",
+      "img": "/produtos/vodka-smirnoff-998ml.webp",
       "sku": "DES-001"
     },
     {
@@ -493,9 +496,7 @@
       "estoque": 18,
       "min": 4,
       "ean": "7312040017034",
-      "img": "https://images.openfoodfacts.org/images/products/731/204/001/7034/front_en.42.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7312040017034",
+      "img": "/produtos/vodka-absolut-1l.webp",
       "sku": "DES-002"
     },
     {
@@ -509,10 +510,8 @@
       "estoque": 15,
       "min": 3,
       "destaque": true,
-      "ean": "5000267014609",
-      "img": "https://images.openfoodfacts.org/images/products/500/026/701/4609/front_es.10.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5000267014609",
+      "ean": "5000267013602",
+      "img": "/produtos/whisky-johnnie-walker-red-label-1l.webp",
       "sku": "DES-003"
     },
     {
@@ -526,9 +525,7 @@
       "estoque": 10,
       "min": 2,
       "ean": "50196364",
-      "img": "https://images.openfoodfacts.org/images/products/000/005/019/6364/front_pt.10.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/50196364",
+      "img": "/produtos/whisky-buchanans-deluxe-12-anos-1l.webp",
       "sku": "DES-004"
     },
     {
@@ -541,10 +538,7 @@
       "preco": 119.9,
       "estoque": 12,
       "min": 3,
-      "ean": "5000281015248",
-      "img": "https://images.openfoodfacts.org/images/products/500/028/101/5248/front_en.25.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5000281015248",
+      "img": "/produtos/gin-tanqueray-london-dry-750ml.webp",
       "sku": "DES-005"
     },
     {
@@ -557,10 +551,7 @@
       "preco": 15.9,
       "estoque": 48,
       "min": 12,
-      "ean": "7896002100441",
-      "img": "https://images.openfoodfacts.org/images/products/789/600/210/0441/front_fr.10.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896002100441",
+      "img": "/produtos/cachaca-51-965ml.webp",
       "sku": "DES-006"
     },
     {
@@ -574,9 +565,7 @@
       "estoque": 30,
       "min": 6,
       "ean": "7898924668016",
-      "img": "https://images.openfoodfacts.org/images/products/789/892/466/8016/front_en.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7898924668016",
+      "img": "/produtos/cachaca-leblon-750ml.webp",
       "sku": "DES-007"
     },
     {
@@ -589,10 +578,8 @@
       "preco": 139.9,
       "estoque": 8,
       "min": 2,
-      "ean": "5998227598774",
-      "img": "https://images.openfoodfacts.org/images/products/599/822/759/8774/front_hu.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5998227598774",
+      "ean": "4067700011015",
+      "img": "/produtos/jagermeister-700ml.webp",
       "sku": "DES-008"
     },
     {
@@ -606,9 +593,7 @@
       "volume_ml": 1000,
       "abv": 40.0,
       "ean": "0080480280017",
-      "img": "https://images.openfoodfacts.org/images/products/008/048/028/0017/front_en.18.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0080480280017",
+      "img": "/produtos/vodka-grey-goose-1l.webp",
       "sku": "DES-009"
     },
     {
@@ -621,10 +606,8 @@
       "marca": "Gordon's",
       "volume_ml": 750,
       "abv": 37.5,
-      "ean": "5000289020602",
-      "img": "https://images.openfoodfacts.org/images/products/500/028/902/0602/front_fr.12.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5000289020602",
+      "ean": "5000289937825",
+      "img": "/produtos/gin-gordons-london-dry-750ml.webp",
       "sku": "DES-010"
     },
     {
@@ -637,10 +620,8 @@
       "marca": "Ballantine's",
       "volume_ml": 1000,
       "abv": 40.0,
-      "ean": "5000299606070",
-      "img": "https://images.openfoodfacts.org/images/products/500/029/960/6070/front_en.12.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5000299606070",
+      "ean": "5010106111956",
+      "img": "/produtos/whisky-ballantines-finest-1l.webp",
       "sku": "DES-011"
     },
     {
@@ -654,9 +635,7 @@
       "volume_ml": 1000,
       "abv": 40.0,
       "ean": "0080432400432",
-      "img": "https://images.openfoodfacts.org/images/products/008/043/240/0432/front_en.38.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0080432400432",
+      "img": "/produtos/whisky-chivas-regal-12-anos-1l.webp",
       "sku": "DES-012"
     },
     {
@@ -669,10 +648,7 @@
       "marca": "José Cuervo",
       "volume_ml": 750,
       "abv": 38.0,
-      "ean": "0811538010955",
-      "img": "https://images.openfoodfacts.org/images/products/081/153/801/0955/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0811538010955",
+      "img": "/produtos/tequila-jose-cuervo-especial-750ml.webp",
       "sku": "DES-013"
     },
     {

@@ -6,7 +6,7 @@ import { TENANT_SLUG } from "./supabase/config";
 import type { Categoria, Produto, Vitrine } from "./tipos";
 
 const slugify = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function vitrineDemo(): Vitrine {
   const categorias: Categoria[] = demo.categorias.map((c) => ({ id: c.slug, slug: c.slug, nome: c.nome, icone: c.icone }));
