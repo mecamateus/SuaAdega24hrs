@@ -1,57 +1,99 @@
 import Link from "next/link";
+import {
+  ArrowRight, Boxes, Building2, Cloud, Code2, Container, Database, GitBranch, Layers, Lock, Network,
+  QrCode, Radio, Receipt, Rocket, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Store, Tag, Timer, Workflow, Zap,
+} from "lucide-react";
 
 export const metadata = { title: "Apresentação do projeto" };
 
+const NUMEROS = [
+  ["27", "telas"],
+  ["32", "funções SQL"],
+  ["43", "políticas RLS"],
+  ["150", "produtos no catálogo"],
+  ["4", "lojas na rede demo"],
+  ["~10k", "linhas de código"],
+];
+
 const STACK = [
-  ["Next.js 16 + React 19", "App Router, Server Components e Server Actions: telas renderizadas no servidor, sem API intermediária."],
-  ["TypeScript", "Tipagem de ponta a ponta, do banco às telas."],
-  ["Tailwind CSS 4", "Interface glass, responsiva, do celular ao desktop."],
-  ["Supabase (Postgres)", "Banco relacional, autenticação, Storage de fotos e notas fiscais, Realtime."],
-  ["Row Level Security", "Cada filial só enxerga e altera os próprios dados, garantido dentro do banco."],
-  ["Vercel", "Deploy automático a cada push, CDN global, preview por branch."],
-  ["Docker", "Imagem standalone + docker-compose para hospedar na infraestrutura da empresa."],
-  ["PWA", "App do cliente instalável no celular, a partir da mesma base de código."],
+  { i: Layers, n: "Next.js 16", d: "App Router, React Server Components e Server Actions. Sem API intermediária: a tela fala direto com o servidor." },
+  { i: Code2, n: "React 19 + TypeScript", d: "Tipagem de ponta a ponta, com rotas e parâmetros tipados pelo próprio framework." },
+  { i: Sparkles, n: "Tailwind CSS 4", d: "Design system próprio em vidro fosco, responsivo do celular ao monitor do caixa." },
+  { i: Database, n: "Supabase · Postgres", d: "Banco relacional, autenticação, Storage de fotos e notas fiscais e Realtime." },
+  { i: Lock, n: "Row Level Security", d: "O isolamento entre filiais é garantido pelo banco, não só pela interface." },
+  { i: Timer, n: "pg_cron", d: "Rotinas no próprio banco: expira Pix não pago e encerra promoções vencidas." },
+  { i: Cloud, n: "Vercel", d: "Deploy automático a cada push, CDN global e link de preview por branch." },
+  { i: Container, n: "Docker", d: "Imagem standalone e docker-compose para rodar na infraestrutura da empresa." },
+  { i: Smartphone, n: "PWA", d: "App do cliente instalável, gerado da mesma base de código do site." },
 ];
 
-const FUNCOES = [
-  "Loja online por filial com carrinho separado",
-  "Pix, cartão e NuPay (simulados) + pedido no WhatsApp",
-  "Painel da filial: pedidos, estoque, caixa, equipe",
-  "Painel da matriz: visão da rede, catálogo, filiais",
-  "Reposição filial → matriz com rastreio",
-  "Compras locais com nota fiscal obrigatória",
-  "Promoções por lote de unidades e prazo",
-  "Alertas de estoque em tempo real",
+const KNOWHOW = [
+  {
+    i: ShieldCheck,
+    t: "Regra de negócio dentro do banco",
+    d: "Venda, reposição, compra local e promoção são funções SQL transacionais. Se uma etapa falha, nada é gravado pela metade.",
+  },
+  {
+    i: Lock,
+    t: "Concorrência sem venda fantasma",
+    d: "Baixa de estoque atômica e lote de promoção travado na linha. Duas vendas simultâneas do último item: só uma passa.",
+  },
+  {
+    i: Receipt,
+    t: "Preço nunca vem do navegador",
+    d: "O carrinho manda só produto e quantidade. Preço, promoção e taxa são recalculados no servidor.",
+  },
+  {
+    i: Network,
+    t: "Multiempresa e multifilial",
+    d: "Tenant + loja em todas as tabelas. Uma nova filial é um cadastro e já nasce com loja online em /f/<filial>.",
+  },
+  {
+    i: GitBranch,
+    t: "Banco versionado",
+    d: "8 migrações SQL em sequência, seed gerado por script e dados de apresentação recriáveis com um clique.",
+  },
+  {
+    i: Workflow,
+    t: "Uma base, dois produtos",
+    d: "Uma variável de ambiente transforma o mesmo código no site da empresa ou no app só de loja do cliente.",
+  },
 ];
 
-const PILARES = [
+const PERSONAS = [
   {
-    t: "Escalabilidade",
-    i: [
-      "Multiempresa e multifilial no mesmo banco (tenant + loja).",
-      "Servidor sem estado: escala horizontal no Vercel ou em containers.",
-      "Nova filial = um cadastro; loja online nasce em /f/<filial>.",
-      "Postgres gerenciado com índices por filial e data.",
-    ],
+    i: ShoppingBag,
+    t: "Cliente",
+    c: "text-amber-300",
+    f: ["Loja online de cada filial", "Carrinho separado por filial", "Pix com QR Code, cartão e NuPay (simulados)", "Pedido enviado ao WhatsApp da loja"],
   },
   {
-    t: "Confiabilidade",
-    i: [
-      "Regras críticas em funções SQL transacionais: venda, estoque, reposição, promoção.",
-      "Estoque travado na linha: duas vendas simultâneas não passam do saldo.",
-      "Preço sempre vem do banco, nunca do navegador.",
-      "Histórico de toda movimentação; pagamento não pago devolve estoque sozinho.",
-    ],
+    i: Store,
+    t: "Filial",
+    c: "text-sky-300",
+    f: ["Pedidos e caixa (PDV) com totem", "Estoque próprio com histórico", "Compra local com nota fiscal obrigatória", "Pede reposição à matriz e recebe alertas"],
   },
   {
-    t: "Construção",
-    i: [
-      "Partiu da especificação acadêmica Sua Adega (PUC Minas) e foi reescrito como produto.",
-      "8 migrações SQL versionadas, seed de 150 produtos e dados de apresentação recriáveis.",
-      "Duas variantes do mesmo código: site da empresa e app do cliente.",
-      "Testes de fluxo ponta a ponta com navegador automatizado a cada entrega.",
-    ],
+    i: Building2,
+    t: "Matriz",
+    c: "text-emerald-300",
+    f: ["Visão de toda a rede ao vivo", "Catálogo único e “incluir em todas as filiais”", "Promoções por lote de unidades e prazo", "Atividade e notas de cada filial"],
   },
+];
+
+const VITRINE = [
+  "corona-extra-long-neck-330ml",
+  "gin-tanqueray-london-dry-750ml",
+  "whisky-johnnie-walker-black-label-1l",
+  "chandon-brut-750ml",
+  "heineken-long-neck-330ml",
+];
+
+const ARQ = [
+  { i: Smartphone, a: "Cliente", b: "Site, app PWA e totem" },
+  { i: Zap, a: "Next.js", b: "RSC + Server Actions · Vercel ou Docker" },
+  { i: Database, a: "Postgres", b: "RLS + funções transacionais" },
+  { i: Radio, a: "Serviços", b: "Storage · Realtime · pg_cron" },
 ];
 
 export default function Apresentacao() {
@@ -60,81 +102,232 @@ export default function Apresentacao() {
       <div className="ambiente" aria-hidden>
         <span />
       </div>
-      <div className="mx-auto max-w-6xl px-6 py-16">
-        <header className="text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo-24h.svg" alt="" className="mx-auto h-20 w-20 rounded-3xl" />
-          <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-marca">Apresentação do projeto</p>
-          <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl">SuaAdega24hrs</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-suave">
-            Plataforma de vendas e gestão para redes de adegas 24 horas: matriz, filiais, loja online, caixa e estoque num só sistema.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/" className="rounded-full bg-marca px-6 py-3 font-semibold text-black">Loja online</Link>
-            <Link href="/login" className="vidro rounded-full px-6 py-3 font-medium">Área da empresa</Link>
-            <a href="https://suaadega24hrs-app.vercel.app" className="vidro rounded-full px-6 py-3 font-medium">App do cliente</a>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage: "linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)",
+          backgroundSize: "56px 56px",
+          maskImage: "radial-gradient(ellipse at top, black 20%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6">
+        {/* topo */}
+        <nav className="flex items-center justify-between py-6">
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-xl" />
+            <span className="font-display text-lg font-semibold">SuaAdega24hrs</span>
+          </div>
+          <a href="https://github.com/mecamateus/SuaAdega24hrs" className="vidro-leve rounded-full px-4 py-2 text-sm text-white/80 hover:text-white">
+            GitHub
+          </a>
+        </nav>
+
+        {/* hero */}
+        <header className="grid items-center gap-12 pb-16 pt-10 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-marca/30 bg-marca/10 px-3 py-1 text-xs font-medium text-marca">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-marca" /> Demonstração ao vivo · dados reais no Postgres
+            </span>
+            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
+              Uma rede de adegas
+              <span className="block bg-gradient-to-r from-amber-200 via-marca to-orange-500 bg-clip-text text-transparent">
+                num só sistema.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-suave">
+              Matriz, filiais, loja online, caixa e estoque conectados em tempo real. Construído com Next.js 16, React 19 e
+              Postgres, com as regras críticas protegidas dentro do banco.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/" className="group inline-flex items-center gap-2 rounded-full bg-marca px-6 py-3 font-semibold text-black shadow-lg shadow-marca/30">
+                Abrir a loja <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+              </Link>
+              <Link href="/login" className="vidro rounded-full px-6 py-3 font-medium">Área da empresa</Link>
+              <a href="https://suaadega24hrs-app.vercel.app" className="vidro rounded-full px-6 py-3 font-medium">App do cliente</a>
+            </div>
+          </div>
+
+          <div className="relative mx-auto h-[360px] w-full max-w-md">
+            <div className="absolute inset-6 rounded-[2.5rem] bg-gradient-to-br from-marca/30 via-orange-500/10 to-transparent blur-3xl" />
+            <div className="vidro absolute inset-0 rounded-[2.5rem]" />
+            <div className="absolute inset-x-6 bottom-6 top-14 z-20 flex items-end justify-center">
+              {VITRINE.map((s, k) => (
+                <div key={s} className={`-mx-1 w-1/5 ${["h-[74%]", "h-[90%]", "h-full", "h-[90%]", "h-[74%]"][k]} ${k === 2 ? "z-10" : ""}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/produtos/${s}.webp`}
+                    alt=""
+                    className="h-full w-full object-cover drop-shadow-[0_24px_30px_rgba(0,0,0,.65)]"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="absolute -left-5 bottom-8 z-50 rounded-2xl border border-white/10 bg-stone-900/90 px-4 py-3 text-sm shadow-xl backdrop-blur-md">
+              <div className="text-xs text-suave">Pedido #231 · Pix</div>
+              <div className="font-semibold text-emerald-300">Pago · em preparação</div>
+            </div>
+            <div className="absolute -right-5 top-6 z-50 rounded-2xl border border-white/10 bg-stone-900/90 px-4 py-3 text-sm shadow-xl backdrop-blur-md">
+              <div className="text-xs text-suave">Promoção</div>
+              <div className="font-semibold text-marca">-15% · 24 un.</div>
+            </div>
           </div>
         </header>
 
-        <section className="mt-20 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <div className="vidro rounded-[2rem] p-7">
-            <h2 className="font-display text-2xl font-semibold">Tecnologias</h2>
-            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-              {STACK.map(([n, d]) => (
-                <div key={n}>
-                  <dt className="font-medium text-marca">{n}</dt>
-                  <dd className="mt-1 text-sm text-suave">{d}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="vidro rounded-[2rem] p-7">
-            <h2 className="font-display text-2xl font-semibold">O que o sistema faz</h2>
-            <ul className="mt-5 space-y-2.5 text-sm">
-              {FUNCOES.map((f) => (
-                <li key={f} className="flex gap-2">
-                  <span className="text-marca">●</span> {f}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="mt-6 grid gap-6 md:grid-cols-3">
-          {PILARES.map((p) => (
-            <div key={p.t} className="vidro rounded-[2rem] p-7">
-              <h2 className="font-display text-xl font-semibold">{p.t}</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
-                {p.i.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
+        {/* números */}
+        <section className="vidro grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] sm:grid-cols-3 lg:grid-cols-6">
+          {NUMEROS.map(([n, t]) => (
+            <div key={t} className="px-5 py-6 text-center">
+              <div className="font-display text-3xl font-semibold text-marca">{n}</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-suave">{t}</div>
             </div>
           ))}
         </section>
 
-        <section className="vidro mt-6 rounded-[2rem] p-7">
-          <h2 className="font-display text-2xl font-semibold">Arquitetura</h2>
-          <div className="mt-5 grid gap-3 text-center text-sm sm:grid-cols-4">
-            {[
-              ["Cliente", "Site e app (PWA)"],
-              ["Next.js", "Server Actions + RSC no Vercel ou Docker"],
-              ["Supabase", "Postgres + RLS + funções SQL"],
-              ["Serviços", "Storage, Realtime, pg_cron"],
-            ].map(([a, b], i) => (
-              <div key={a} className="relative rounded-2xl bg-white/[0.04] p-4">
-                <div className="font-medium">{a}</div>
-                <div className="mt-1 text-xs text-suave">{b}</div>
-                {i < 3 && <span className="absolute -right-3 top-1/2 hidden -translate-y-1/2 text-marca sm:block">→</span>}
+        {/* personas */}
+        <section className="mt-28">
+          <Titulo k="O produto" t="Três acessos, uma operação" d="Cada perfil vê exatamente o que precisa. Tudo conversa com o mesmo estoque." />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {PERSONAS.map((p) => (
+              <div key={p.t} className="vidro group rounded-[2rem] p-7 transition hover:-translate-y-1">
+                <p.i className={`h-8 w-8 ${p.c}`} />
+                <h3 className="mt-5 font-display text-2xl font-semibold">{p.t}</h3>
+                <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+                  {p.f.map((x) => (
+                    <li key={x} className="flex gap-2.5">
+                      <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-current ${p.c}`} /> {x}
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </section>
 
-        <footer className="mt-16 text-center text-xs text-suave">
-          Projeto de Mateus Garcia · <a href="https://github.com/mecamateus/SuaAdega24hrs" className="underline">github.com/mecamateus/SuaAdega24hrs</a>
+        {/* stack */}
+        <section className="mt-28">
+          <Titulo k="Tecnologias" t="Stack moderna, escolhida a dedo" d="Ferramentas atuais do mercado, cada uma resolvendo um problema concreto do negócio." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {STACK.map((s) => (
+              <div key={s.n} className="vidro-leve flex gap-4 rounded-3xl p-5 transition hover:bg-white/[0.06]">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-marca/15 text-marca">
+                  <s.i className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="font-semibold">{s.n}</h3>
+                  <p className="mt-1 text-sm text-suave">{s.d}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* know-how */}
+        <section className="mt-28">
+          <Titulo k="Know-how" t="Engenharia por trás da vitrine" d="As decisões que deixam o sistema confiável quando a operação é real." />
+          <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {KNOWHOW.map((k) => (
+                <div key={k.t} className="vidro rounded-3xl p-5">
+                  <k.i className="h-5 w-5 text-marca" />
+                  <h3 className="mt-3 font-semibold">{k.t}</h3>
+                  <p className="mt-1.5 text-sm text-suave">{k.d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d0b0a] shadow-2xl shadow-black/50">
+              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+                <span className="h-3 w-3 rounded-full bg-red-500/70" />
+                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+                <span className="h-3 w-3 rounded-full bg-green-500/70" />
+                <span className="ml-3 font-mono text-xs text-suave">migrations/20261128000006_promocoes.sql</span>
+              </div>
+              <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-white/80">
+{`-- criar_pedido(): tudo ou nada, numa transação
+`}<span className="text-sky-300">update</span>{` estoque `}<span className="text-sky-300">set</span>{` quantidade = quantidade - v_qtd
+ `}<span className="text-sky-300">where</span>{` loja_id = v_loja.id `}<span className="text-sky-300">and</span>{` produto_id = v_prod.id
+   `}<span className="text-sky-300">and</span>{` `}<span className="text-marca">quantidade &gt;= v_qtd</span>{`
+`}<span className="text-sky-300">returning</span>{` quantidade `}<span className="text-sky-300">into</span>{` v_saldo;
+`}<span className="text-sky-300">if not found then</span>{`
+  `}<span className="text-rose-300">raise exception</span>{` 'Estoque insuficiente';
+`}<span className="text-sky-300">end if</span>{`;
+
+`}<span className="text-white/40">-- promoção vigente: trava o lote de unidades</span>{`
+`}<span className="text-sky-300">select</span>{` p.* `}<span className="text-sky-300">into</span>{` v_promo `}<span className="text-sky-300">from</span>{` promocoes p
+ `}<span className="text-sky-300">where</span>{` p.vendidas < p.quantidade `}<span className="text-sky-300">and</span>{` …
+   `}<span className="text-marca">for update</span>{`;`}
+              </pre>
+            </div>
+          </div>
+        </section>
+
+        {/* arquitetura */}
+        <section className="mt-28">
+          <Titulo k="Arquitetura" t="Do clique ao banco em quatro camadas" d="Servidor sem estado: escala horizontal no Vercel ou em quantos containers a empresa quiser." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-4">
+            {ARQ.map((x, i) => (
+              <div key={x.a} className="vidro relative rounded-3xl p-6 text-center">
+                <x.i className="mx-auto h-7 w-7 text-marca" />
+                <div className="mt-3 font-semibold">{x.a}</div>
+                <div className="mt-1 text-xs text-suave">{x.b}</div>
+                {i < 3 && (
+                  <ArrowRight className="absolute -right-4 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-marca sm:block" />
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {[
+              [Rocket, "Push na main", "→ build e deploy em ~1 min"],
+              [QrCode, "Pix BR Code", "→ QR Code com CRC16 gerado no servidor"],
+              [Tag, "Promoção por lote", "→ encerra sozinha ao esgotar ou vencer"],
+            ].map(([I, a, b]) => {
+              const Icone = I as typeof Rocket;
+              return (
+                <div key={a as string} className="vidro-leve flex items-center gap-3 rounded-2xl px-5 py-4 text-sm">
+                  <Icone className="h-4 w-4 shrink-0 text-marca" />
+                  <span className="font-medium">{a as string}</span>
+                  <span className="text-suave">{b as string}</span>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="relative mt-28 overflow-hidden rounded-[2.5rem] border border-marca/20 bg-gradient-to-br from-marca/20 via-orange-600/10 to-transparent p-10 text-center sm:p-14">
+          <Boxes className="mx-auto h-10 w-10 text-marca" />
+          <h2 className="mx-auto mt-5 max-w-2xl font-display text-4xl font-semibold tracking-tight">
+            Experimente cada perfil, sem senha.
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-suave">
+            Entre como cliente, gerente de filial ou admin da matriz e veja o estoque mudar ao vivo entre as telas.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-marca px-7 py-3.5 font-semibold text-black">
+              Escolher um perfil <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/pdv" className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</Link>
+          </div>
+        </section>
+
+        <footer className="flex flex-col items-center justify-between gap-3 py-12 text-xs text-suave sm:flex-row">
+          <span>SuaAdega24hrs · projeto de Mateus Garcia Afonso</span>
+          <a href="https://github.com/mecamateus/SuaAdega24hrs" className="hover:text-white">github.com/mecamateus/SuaAdega24hrs</a>
         </footer>
       </div>
     </main>
+  );
+}
+
+function Titulo({ k, t, d }: { k: string; t: string; d: string }) {
+  return (
+    <div className="max-w-2xl">
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-marca">{k}</p>
+      <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{t}</h2>
+      <p className="mt-3 text-lg text-suave">{d}</p>
+    </div>
   );
 }
