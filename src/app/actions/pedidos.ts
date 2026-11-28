@@ -1,6 +1,6 @@
 "use server";
 import { filialAtual } from "@/lib/catalogo";
-import { listarLojas, pedidoPorId, produtosDaLoja } from "@/lib/dados";
+import { listarLojas, pedidoPorId } from "@/lib/dados";
 import { podeNaLoja, sessaoAtual } from "@/lib/auth";
 import * as demo from "@/lib/demo/store";
 import { iniciarPagamento, pagamentoSimulado } from "@/lib/pagamentos";
@@ -53,43 +53,30 @@ export async function criarPedido(p: NovoPedido): Promise<ResultadoPedido> {
   const sb = await supabaseServidor();
 
   if (!sb) {
-    // Demonstração: mesmas regras do criar_pedido (preço do catálogo, estoque da filial)
-    const produtos = await produtosDaLoja(loja.id);
-    let subtotal = 0;
-    const itens = [];
-    for (const i of p.itens) {
-      const prod = produtos.find((x) => x.id === i.produto_id);
-      if (!prod) return { ok: false, erro: "Produto indisponível." };
-      if (prod.estoque < i.quantidade) return { ok: false, erro: `Estoque insuficiente para ${prod.nome} nesta filial` };
-      const preco = prod.preco_promocional ?? prod.preco;
-      subtotal += preco * i.quantidade;
-      itens.push({ produto_id: prod.id, nome: prod.nome, preco_unitario: preco, quantidade: i.quantidade, gelada: i.gelada && prod.vende_gelada });
-    }
-    const taxa = p.tipo_entrega === "entrega" ? loja.taxa_entrega : 0;
-    if (online && subtotal < loja.pedido_minimo) return { ok: false, erro: `Pedido mínimo de R$ ${loja.pedido_minimo.toFixed(2).replace(".", ",")}` };
-    const total = Math.round((subtotal + taxa) * 100) / 100;
+    // Demonstração: mesmas regras do criar_pedido (preço e promoção do catálogo, estoque da filial)
     try {
-      const novo = demo.novoPedido({
-        loja_id: loja.id,
-        canal: p.canal,
-        status: p.canal === "pdv" || p.canal === "balcao" ? "entregue" : "pendente",
-        status_pagamento: online ? "aguardando" : "nao_se_aplica",
-        forma_pagamento: p.forma_pagamento,
-        tipo_entrega: p.tipo_entrega,
-        cliente_nome: p.cliente?.nome ?? null,
-        cliente_telefone: p.cliente?.telefone ?? null,
-        endereco_entrega: p.endereco ?? null,
-        troco_para: p.troco_para ?? null,
-        subtotal: Math.round(subtotal * 100) / 100,
-        taxa_entrega: taxa,
-        total,
-        observacao: p.observacao?.slice(0, 500) || null,
-        pix_copia_cola: null,
-        expira_em: online ? new Date(Date.now() + 30 * 60000).toISOString() : null,
-        itens,
-      });
+      const novo = demo.novoPedido(
+        {
+          loja_id: loja.id,
+          canal: p.canal,
+          status: p.canal === "pdv" || p.canal === "balcao" ? "entregue" : "pendente",
+          status_pagamento: online ? "aguardando" : "nao_se_aplica",
+          forma_pagamento: p.forma_pagamento,
+          tipo_entrega: p.tipo_entrega,
+          cliente_nome: p.cliente?.nome ?? null,
+          cliente_telefone: p.cliente?.telefone ?? null,
+          endereco_entrega: p.endereco ?? null,
+          troco_para: p.troco_para ?? null,
+          taxa_entrega: p.tipo_entrega === "entrega" ? loja.taxa_entrega : 0,
+          observacao: p.observacao?.slice(0, 500) || null,
+          pix_copia_cola: null,
+          expira_em: online ? new Date(Date.now() + 30 * 60000).toISOString() : null,
+        },
+        p.itens,
+        online ? loja.pedido_minimo : null
+      );
       if (online) novo.pix_copia_cola = (await iniciarPagamento(novo, loja)).pix_copia_cola;
-      return { ok: true, id: novo.id, numero: novo.numero, total, demo: true };
+      return { ok: true, id: novo.id, numero: novo.numero, total: novo.total, demo: true };
     } catch (e) {
       return { ok: false, erro: (e as Error).message };
     }

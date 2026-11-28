@@ -286,3 +286,59 @@ export async function incluirProdutoNaRede(produtoId: string): Promise<Resultado
     return erro(e);
   }
 }
+
+// ---------------------------------------------------------------------
+// Promoções
+// ---------------------------------------------------------------------
+/** Matriz: para todas as filiais ou uma filial. Admin da filial: só a própria filial. */
+export async function criarPromocao(form: FormData): Promise<Resultado> {
+  try {
+    const s = await exigirEquipe(["admin_filial", "gerente"]);
+    const escopo = String(form.get("loja_id") ?? "");
+    const lojaId = escopo === "rede" ? null : escopo;
+    if (lojaId === null && !s.matriz) return { ok: false, erro: "Só a matriz cria promoção para todas as filiais" };
+    if (lojaId) await lojaPermitida(s, lojaId);
+    const produto = String(form.get("produto_id") ?? "");
+    const preco = Number(String(form.get("preco") ?? "").replace(",", "."));
+    const quantidade = Number(form.get("quantidade"));
+    const fimData = String(form.get("fim") ?? "");
+    // fim do dia escolhido, no horário de Brasília
+    const fim = /^\d{4}-\d{2}-\d{2}$/.test(fimData) ? new Date(`${fimData}T23:59:59-03:00`).toISOString() : null;
+    if (!produto) return { ok: false, erro: "Escolha o produto." };
+    if (!(preco > 0)) return { ok: false, erro: "Informe o preço promocional." };
+    if (!Number.isInteger(quantidade) || quantidade <= 0) return { ok: false, erro: "Informe quantas unidades entram na promoção." };
+
+    const sb = await supabaseServidor();
+    if (!sb) demo.criarPromocao({ produto_id: produto, loja_id: lojaId, preco, quantidade, fim });
+    else {
+      const { error } = await sb.rpc("criar_promocao", { p_produto: produto, p_loja: lojaId, p_preco: preco, p_quantidade: quantidade, p_fim: fim });
+      if (error) return { ok: false, erro: error.message };
+    }
+    revalidarPaineis();
+    revalidatePath("/", "layout");
+    return { ok: true, mensagem: `Promoção criada: ${quantidade} unidades a R$ ${preco.toFixed(2).replace(".", ",")}${fim ? ` até ${fimData.split("-").reverse().join("/")}` : ""}.` };
+  } catch (e) {
+    return erro(e);
+  }
+}
+
+export async function encerrarPromocao(id: string): Promise<Resultado> {
+  try {
+    const s = await exigirEquipe(["admin_filial", "gerente"]);
+    const sb = await supabaseServidor();
+    if (!sb) {
+      const p = demo.banco().promocoes.find((x) => x.id === id);
+      if (!p) return { ok: false, erro: "Promoção não encontrada" };
+      if (!p.loja_id ? !s.matriz : !podeNaLoja(s, p.loja_id)) return { ok: false, erro: "Sem permissão" };
+      demo.encerrarPromocao(id);
+    } else {
+      const { error } = await sb.rpc("encerrar_promocao", { p_id: id });
+      if (error) return { ok: false, erro: error.message };
+    }
+    revalidarPaineis();
+    revalidatePath("/", "layout");
+    return { ok: true };
+  } catch (e) {
+    return erro(e);
+  }
+}

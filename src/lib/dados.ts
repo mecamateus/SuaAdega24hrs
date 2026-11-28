@@ -3,7 +3,7 @@ import { cache } from "react";
 import { supabaseServico, supabaseServidor } from "./supabase/server";
 import { TENANT_SLUG } from "./supabase/config";
 import * as demo from "./demo/store";
-import type { Compra, Endereco, Loja, Pedido, Produto, Solicitacao, StatusPedido, TipoNota } from "./tipos";
+import type { Compra, Endereco, Loja, Pedido, Produto, Promocao, PromocaoVigente, Solicitacao, StatusPedido, TipoNota } from "./tipos";
 
 /**
  * Acesso a dados das áreas administrativas e da loja.
@@ -52,7 +52,7 @@ export const produtosDaLoja = cache(async (lojaId: string, todos = false): Promi
   const sb = await supabaseServidor();
   if (!sb) return demo.produtosDaLoja(lojaId, todos);
   const t = (await tenantAtual())!;
-  const [{ data: produtos }, { data: saldos }] = await Promise.all([
+  const [{ data: produtos }, { data: saldos }, { data: promos }] = await Promise.all([
     sb
       .from("produtos")
       .select("id, slug, nome, sku, marca, ean, categoria_id, volume_ml, teor_alcoolico, embalagem, vende_gelada, retornavel, preco, preco_promocional, imagem_url, imagem_credito, imagem_credito_url, destaque, loja_exclusiva_id")
@@ -61,12 +61,20 @@ export const produtosDaLoja = cache(async (lojaId: string, todos = false): Promi
       .or(todos ? "id.not.is.null" : `loja_exclusiva_id.is.null,loja_exclusiva_id.eq.${lojaId}`)
       .order("nome"),
     sb.from("estoque").select("produto_id, quantidade, minimo").eq("loja_id", lojaId),
+    sb.from("promocoes_vigentes").select("id, produto_id, escopo_loja_id, preco, quantidade, restantes, fim").eq("loja_id", lojaId),
   ]);
   const saldo = new Map((saldos ?? []).map((s) => [s.produto_id as string, s]));
+  const promo = new Map(
+    (promos ?? []).map((p) => [
+      p.produto_id as string,
+      { id: p.id, preco: n(p.preco), quantidade: p.quantidade, restantes: p.restantes, fim: p.fim, loja_id: p.escopo_loja_id } as PromocaoVigente,
+    ])
+  );
   return (produtos ?? []).map((p) => ({
     ...p,
     preco: n(p.preco),
-    preco_promocional: p.preco_promocional == null ? null : n(p.preco_promocional),
+    promocao: promo.get(p.id) ?? null,
+    preco_promocional: promo.get(p.id)?.preco ?? null,
     teor_alcoolico: p.teor_alcoolico == null ? null : n(p.teor_alcoolico),
     estoque: saldo.get(p.id)?.quantidade ?? 0,
     estoque_minimo: saldo.get(p.id)?.minimo ?? 0,
@@ -95,7 +103,7 @@ export async function saldosPorLoja(): Promise<Map<string, Map<string, { q: numb
 }
 
 const COLUNAS_PEDIDO =
-  "id, numero, loja_id, canal, status, status_pagamento, forma_pagamento, tipo_entrega, cliente_nome, cliente_telefone, endereco_entrega, troco_para, subtotal, taxa_entrega, total, observacao, pix_copia_cola, created_at, pago_em, expira_em, itens_pedido(produto_id, nome, preco_unitario, quantidade, gelada)";
+  "id, numero, loja_id, canal, status, status_pagamento, forma_pagamento, tipo_entrega, cliente_nome, cliente_telefone, endereco_entrega, troco_para, subtotal, taxa_entrega, total, observacao, pix_copia_cola, created_at, pago_em, expira_em, itens_pedido(produto_id, nome, preco_unitario, quantidade, gelada, promocao_id)";
 
 function pedidoDoBanco(p: Record<string, unknown>): Pedido {
   const itens = (p.itens_pedido as Record<string, unknown>[]) ?? [];
@@ -253,3 +261,29 @@ export function resumir(pedidos: Pedido[]) {
 
 /** Instante de N dias atrás (ISO) */
 export const diasAtras = (dias: number) => new Date(Date.now() - dias * 86400000).toISOString();
+
+/** Promoções cadastradas (de uma filial — inclui as da rede que valem nela — ou todas) */
+export async function listarPromocoes(f: { lojaId?: string } = {}): Promise<Promocao[]> {
+  const sb = await supabaseServidor();
+  if (!sb)
+    return demo
+      .banco()
+      .promocoes.filter((p) => !f.lojaId || !p.loja_id || p.loja_id === f.lojaId)
+      .map((p) => ({ ...p }))
+      .reverse();
+  const t = (await tenantAtual())!;
+  let q = sb
+    .from("promocoes")
+    .select("id, produto_id, loja_id, preco, quantidade, vendidas, inicio, fim, encerrada_em, motivo_encerramento, created_at, produtos(nome, sku, preco)")
+    .eq("tenant_id", t.id)
+    .order("created_at", { ascending: false })
+    .limit(300);
+  if (f.lojaId) q = q.or(`loja_id.is.null,loja_id.eq.${f.lojaId}`);
+  const { data } = await q;
+  return (data ?? []).map((p) => {
+    const prod = (Array.isArray(p.produtos) ? p.produtos[0] : p.produtos) as { nome: string; sku: string | null; preco: number } | null;
+    return { ...p, preco: n(p.preco), produto: prod?.nome ?? "?", sku: prod?.sku ?? null, preco_normal: n(prod?.preco) } as Promocao;
+  });
+}
+
+export const agoraIso = () => new Date().toISOString();

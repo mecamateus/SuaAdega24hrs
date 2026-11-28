@@ -9,6 +9,11 @@
 
 create table if not exists demo_estoque_inicial as select loja_id, produto_id, quantidade, minimo from estoque;
 alter table demo_estoque_inicial enable row level security;   -- sem políticas: só a service role enxerga
+create table if not exists demo_promocoes_modelo as
+  select produto_id, loja_id, preco, quantidade, vendidas,
+         case when fim is null then null else greatest(1, ceil(extract(epoch from fim - now()) / 86400))::int end as dias
+    from promocoes where encerrada_em is null;
+alter table demo_promocoes_modelo enable row level security;
 
 create or replace function demo_reiniciar() returns text language plpgsql security definer set search_path = public as $$
 declare
@@ -41,6 +46,11 @@ begin
   delete from pedidos where tenant_id = v_tenant;
   delete from solicitacoes_estoque where tenant_id = v_tenant;
   delete from compras where tenant_id = v_tenant;
+  delete from promocoes where tenant_id = v_tenant;
+  insert into promocoes (tenant_id, produto_id, loja_id, preco, quantidade, vendidas, inicio, fim)
+  select v_tenant, produto_id, loja_id, preco, quantidade, vendidas, now() - interval '1 day',
+         case when dias is null then null else now() + dias * interval '1 day' end
+    from demo_promocoes_modelo;
   delete from estoque where produto_id in (select id from produtos where tenant_id = v_tenant and (loja_exclusiva_id is not null or sku like 'LOC-%'));
   delete from produtos where tenant_id = v_tenant and (loja_exclusiva_id is not null or sku like 'LOC-%');
   update estoque e set quantidade = i.quantidade, minimo = i.minimo from demo_estoque_inicial i where i.loja_id = e.loja_id and i.produto_id = e.produto_id;

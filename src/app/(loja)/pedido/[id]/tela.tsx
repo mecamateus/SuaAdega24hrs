@@ -71,6 +71,7 @@ export function TelaPedido({ pedido, lojaNome, qr, whatsapp, simulado }: Props) 
           <li key={k} className="flex justify-between gap-3">
             <span className="truncate">
               {i.quantidade}× {i.nome} {i.gelada && <span className="text-gelado">❄</span>}
+              {i.promocao_id && <span className="ml-1 rounded-full bg-marca/15 px-1.5 text-[10px] text-marca">promoção</span>}
             </span>
             <span className="shrink-0 text-suave">{reais(i.preco_unitario * i.quantidade)}</span>
           </li>

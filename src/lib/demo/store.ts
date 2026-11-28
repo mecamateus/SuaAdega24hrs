@@ -1,7 +1,7 @@
 import "server-only";
 import demo from "../../../supabase/catalogo-demo.json";
 import { saldoDemo } from "./saldo";
-import type { Compra, Endereco, FormaPagamento, Loja, Pedido, Produto, ProdutoNovo, Solicitacao, StatusPedido, TipoMovimentacao, TipoNota } from "../tipos";
+import { promocaoAtiva, type Compra, type Endereco, type FormaPagamento, type Loja, type Pedido, type Produto, type ProdutoNovo, type Promocao, type PromocaoVigente, type Solicitacao, type StatusPedido, type TipoMovimentacao, type TipoNota } from "../tipos";
 
 /**
  * Banco em memória usado quando o Supabase não está configurado (demonstração no Vercel).
@@ -34,6 +34,7 @@ interface Banco {
   solicitacoes: Solicitacao[];
   movs: Movimentacao[];
   compras: Compra[];
+  promocoes: Promocao[];
   notas: Map<string, { tipo: TipoNota; dados: Buffer | null; url?: string }>;
   seq: { pedido: number; solicitacao: number; mov: number; compra: number };
 }
@@ -57,7 +58,7 @@ function produtosDemo() {
       vende_gelada: "gelada" in p ? !!p.gelada : false,
       retornavel: "retornavel" in p ? !!p.retornavel : false,
       preco: p.preco,
-      preco_promocional: "promo" in p ? (p.promo ?? null) : null,
+      preco_promocional: null as number | null,
       imagem_url: "img" in p ? (p.img ?? null) : null,
       imagem_credito: "credito" in p ? (p.credito ?? null) : null,
       imagem_credito_url: "credito_url" in p ? (p.credito_url ?? null) : null,
@@ -102,7 +103,30 @@ function criarBanco(): Banco {
     }
     estoque.set(l.id, m);
   }
-  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
+  const db: Banco = { produtos, base, lojas, estoque, pedidos: [], solicitacoes: [], movs: [], compras: [], promocoes: [], notas: new Map(), seq: { pedido: 1000, solicitacao: 100, mov: 1, compra: 500 } };
+
+  // Promoções de exemplo: lote de unidades com parte já vendida e prazo relativo a hoje
+  const ontem = new Date(Date.now() - 86400000).toISOString();
+  for (const [k, pr] of (demo.promocoes ?? []).entries()) {
+    const prod = produtos.find((p) => p.nome === pr.produto);
+    if (!prod) continue;
+    db.promocoes.push({
+      id: `pr${k + 1}`,
+      produto_id: prod.id,
+      produto: prod.nome,
+      sku: prod.sku,
+      preco_normal: prod.preco,
+      preco: pr.preco,
+      loja_id: pr.filial ?? null,
+      quantidade: pr.quantidade,
+      vendidas: pr.vendidas ?? 0,
+      inicio: ontem,
+      fim: pr.dias ? new Date(Date.now() + pr.dias * 86400000).toISOString() : null,
+      encerrada_em: null,
+      motivo_encerramento: null,
+      created_at: ontem,
+    });
+  }
 
   // Histórico de exemplo: pedidos dos últimos 7 dias em cada filial
   const r = rng(42);
@@ -236,9 +260,14 @@ export const reiniciar = () => {
 export function produtosDaLoja(lojaId: string, todos = false): Produto[] {
   const db = banco();
   const saldo = db.estoque.get(lojaId);
+  const filial = db.lojas.find((l) => l.id === lojaId)?.tipo === "filial";
   return db.produtos.filter((p) => todos || !p.loja_exclusiva_id || p.loja_exclusiva_id === lojaId).map((p) => {
     const s = saldo?.get(p.id);
-    return { ...p, estoque: s?.q ?? 0, estoque_minimo: s?.min ?? 0 };
+    const promo = filial ? vigente(lojaId, p.id) : null;
+    const promocao: PromocaoVigente | null = promo
+      ? { id: promo.id, preco: promo.preco, quantidade: promo.quantidade, restantes: promo.quantidade - promo.vendidas, fim: promo.fim, loja_id: promo.loja_id }
+      : null;
+    return { ...p, preco_promocional: promocao?.preco ?? null, promocao, estoque: s?.q ?? 0, estoque_minimo: s?.min ?? 0 };
   });
 }
 
@@ -336,16 +365,115 @@ export function receber(id: string) {
   s.autores = { ...s.autores, recebimento: autorAtual };
 }
 
-export function novoPedido(p: Omit<Pedido, "id" | "numero" | "created_at" | "pago_em">) {
+/** Promoção valendo agora para o produto nesta filial (a de menor preço entre a da filial e a da rede) */
+export function vigente(lojaId: string, produtoId: string): Promocao | null {
+  const agora = new Date().toISOString();
+  return (
+    banco()
+      .promocoes.filter((p) => p.produto_id === produtoId && (!p.loja_id || p.loja_id === lojaId) && promocaoAtiva(p, agora))
+      .sort((x, y) => x.preco - y.preco || (x.loja_id ? -1 : 1))[0] ?? null
+  );
+}
+
+type ItemBruto = { produto_id: string; quantidade: number; gelada: boolean };
+
+/** Cria o pedido aplicando a promoção só nas unidades que restam no lote (espelho do criar_pedido) */
+export function novoPedido(
+  p: Omit<Pedido, "id" | "numero" | "created_at" | "pago_em" | "itens" | "subtotal" | "total">,
+  brutos: ItemBruto[],
+  pedidoMinimo: number | null
+) {
   const db = banco();
-  for (const i of p.itens) {
-    const s = db.estoque.get(p.loja_id)?.get(i.produto_id);
-    if (!s || s.q < i.quantidade) throw new Error(`Estoque insuficiente para ${i.nome} nesta filial`);
+  const itens: Pedido["itens"] = [];
+  const reservas: { promo: Promocao; q: number }[] = [];
+  for (const i of brutos) {
+    const prod = db.produtos.find((x) => x.id === i.produto_id && (!x.loja_exclusiva_id || x.loja_exclusiva_id === p.loja_id));
+    if (!prod) throw new Error("Produto indisponível.");
+    const s = db.estoque.get(p.loja_id)?.get(prod.id);
+    if (!s || s.q < i.quantidade) throw new Error(`Estoque insuficiente para ${prod.nome} nesta filial`);
+    const gelada = i.gelada && prod.vende_gelada;
+    const promo = vigente(p.loja_id, prod.id);
+    const qPromo = promo ? Math.min(i.quantidade, promo.quantidade - promo.vendidas) : 0;
+    if (promo && qPromo > 0) {
+      itens.push({ produto_id: prod.id, nome: prod.nome, preco_unitario: promo.preco, quantidade: qPromo, gelada, promocao_id: promo.id });
+      reservas.push({ promo, q: qPromo });
+    }
+    if (i.quantidade > qPromo) itens.push({ produto_id: prod.id, nome: prod.nome, preco_unitario: prod.preco, quantidade: i.quantidade - qPromo, gelada });
   }
-  const pedido: Pedido = { ...p, id: `d${db.seq.pedido}`, numero: db.seq.pedido++, created_at: new Date().toISOString(), pago_em: null };
-  for (const i of p.itens) registrar(p.loja_id, i.produto_id, "venda", -i.quantidade, `Pedido #${pedido.numero}`);
+  const subtotal = Math.round(itens.reduce((t, i) => t + i.preco_unitario * i.quantidade, 0) * 100) / 100;
+  if (pedidoMinimo != null && subtotal < pedidoMinimo) throw new Error(`Pedido mínimo de R$ ${pedidoMinimo.toFixed(2).replace(".", ",")}`);
+
+  const pedido: Pedido = { ...p, itens, subtotal, total: Math.round((subtotal + p.taxa_entrega) * 100) / 100, id: `d${db.seq.pedido}`, numero: db.seq.pedido++, created_at: new Date().toISOString(), pago_em: null };
+  for (const i of brutos) registrar(p.loja_id, i.produto_id, "venda", -i.quantidade, `Pedido #${pedido.numero}`);
+  for (const { promo, q } of reservas) {
+    promo.vendidas += q;
+    if (promo.vendidas >= promo.quantidade) {
+      promo.encerrada_em = new Date().toISOString();
+      promo.motivo_encerramento = "esgotada";
+    }
+  }
   db.pedidos.push(pedido);
   return pedido;
+}
+
+/** Devolve ao lote as unidades promocionais de um pedido cancelado (reabre a promoção se tinha esgotado) */
+function devolverPromocoes(p: Pedido) {
+  const agora = new Date().toISOString();
+  for (const i of p.itens) {
+    const promo = i.promocao_id && banco().promocoes.find((x) => x.id === i.promocao_id);
+    if (!promo) continue;
+    promo.vendidas = Math.max(0, promo.vendidas - i.quantidade);
+    if (promo.motivo_encerramento === "esgotada" && (!promo.fim || promo.fim > agora)) {
+      const outraAberta = banco().promocoes.some((x) => x !== promo && x.produto_id === promo.produto_id && x.loja_id === promo.loja_id && !x.encerrada_em);
+      if (!outraAberta) {
+        promo.encerrada_em = null;
+        promo.motivo_encerramento = null;
+      }
+    }
+  }
+}
+
+export function criarPromocao(d: { produto_id: string; loja_id: string | null; preco: number; quantidade: number; fim: string | null }) {
+  const db = banco();
+  const prod = db.produtos.find((x) => x.id === d.produto_id);
+  if (!prod) throw new Error("Produto não encontrado");
+  if (!(d.preco > 0) || d.preco >= prod.preco) throw new Error(`O preço promocional precisa ser menor que o preço normal (R$ ${prod.preco.toFixed(2).replace(".", ",")})`);
+  if (!Number.isInteger(d.quantidade) || d.quantidade <= 0) throw new Error("Informe quantas unidades entram na promoção");
+  const agora = new Date().toISOString();
+  if (d.fim && d.fim <= agora) throw new Error("A data de fim precisa ser no futuro");
+  for (const x of db.promocoes)
+    if (x.produto_id === d.produto_id && x.loja_id === d.loja_id && !x.encerrada_em) {
+      x.encerrada_em = agora;
+      x.motivo_encerramento = "substituida";
+    }
+  const nova: Promocao = {
+    id: `pr${Date.now()}`,
+    produto_id: prod.id,
+    produto: prod.nome,
+    sku: prod.sku,
+    preco_normal: prod.preco,
+    preco: Math.round(d.preco * 100) / 100,
+    loja_id: d.loja_id,
+    quantidade: d.quantidade,
+    vendidas: 0,
+    inicio: agora,
+    fim: d.fim,
+    encerrada_em: null,
+    motivo_encerramento: null,
+    created_at: agora,
+  };
+  db.promocoes.push(nova);
+  return nova;
+}
+
+export function encerrarPromocao(id: string) {
+  const promo = banco().promocoes.find((x) => x.id === id);
+  if (!promo) throw new Error("Promoção não encontrada");
+  if (!promo.encerrada_em) {
+    promo.encerrada_em = new Date().toISOString();
+    promo.motivo_encerramento = "manual";
+  }
+  return promo;
 }
 
 export function pagar(id: string, aprovado: boolean) {
@@ -358,6 +486,7 @@ export function pagar(id: string, aprovado: boolean) {
     p.pago_em = new Date().toISOString();
   } else {
     for (const i of p.itens) registrar(p.loja_id, i.produto_id, "estorno", i.quantidade, "Pagamento não aprovado");
+    devolverPromocoes(p);
     p.status_pagamento = "recusado";
     p.status = "cancelado";
   }
@@ -370,6 +499,7 @@ export function mudarStatus(id: string, de: StatusPedido, para: StatusPedido) {
   if (para === "cancelado") {
     if (["entregue", "cancelado"].includes(p.status)) throw new Error("Pedido já finalizado");
     for (const i of p.itens) registrar(p.loja_id, i.produto_id, "estorno", i.quantidade, `Cancelamento #${p.numero}`);
+    devolverPromocoes(p);
     if (p.status_pagamento === "pago") p.status_pagamento = "estornado";
   }
   p.status = para;

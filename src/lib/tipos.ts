@@ -36,6 +36,8 @@ export interface ItemPedido {
   preco_unitario: number;
   quantidade: number;
   gelada: boolean;
+  /** unidades vendidas a preço de promoção apontam para o lote */
+  promocao_id?: string | null;
 }
 
 export interface Pedido {
@@ -124,6 +126,8 @@ export interface Produto {
   destaque: boolean;
   /** produto cadastrado por uma filial (compra local): só aparece na loja dela */
   loja_exclusiva_id?: string | null;
+  /** promoção vigente nesta filial (preco_promocional = promocao.preco) */
+  promocao?: PromocaoVigente | null;
   /** saldo na filial exibida */
   estoque: number;
   estoque_minimo: number;
@@ -235,4 +239,53 @@ export interface ProdutoNovo {
   vende_gelada?: boolean;
   preco: number;
   ean?: string;
+}
+
+export interface PromocaoVigente {
+  id: string;
+  preco: number;
+  quantidade: number;
+  restantes: number;
+  fim: string | null;
+  /** null = vale para todas as filiais */
+  loja_id: string | null;
+}
+
+export type MotivoEncerramento = "esgotada" | "prazo" | "manual" | "substituida";
+
+/** Promoção cadastrada (painéis): lote de unidades a preço promocional, com prazo opcional */
+export interface Promocao {
+  id: string;
+  produto_id: string;
+  produto: string;
+  sku: string | null;
+  preco_normal: number;
+  preco: number;
+  loja_id: string | null;
+  quantidade: number;
+  vendidas: number;
+  inicio: string;
+  fim: string | null;
+  encerrada_em: string | null;
+  motivo_encerramento: MotivoEncerramento | null;
+  created_at: string;
+}
+
+export const ROTULO_MOTIVO: Record<MotivoEncerramento, string> = {
+  esgotada: "Lote esgotado",
+  prazo: "Prazo encerrado",
+  manual: "Encerrada manualmente",
+  substituida: "Substituída por outra",
+};
+
+/** A promoção está valendo agora? (fechada, esgotada ou fora do prazo = não) */
+export const promocaoAtiva = (p: Pick<Promocao, "encerrada_em" | "vendidas" | "quantidade" | "inicio" | "fim">, agora = new Date().toISOString()) =>
+  !p.encerrada_em && p.vendidas < p.quantidade && p.inicio <= agora && (!p.fim || p.fim > agora);
+
+/** Linha curta para a vitrine: urgência do lote ou prazo da promoção */
+export function avisoPromocao(p: PromocaoVigente | null | undefined): string | null {
+  if (!p) return null;
+  if (p.restantes <= Math.max(10, p.quantidade * 0.25)) return `Só mais ${p.restantes} nesse preço`;
+  if (p.fim) return `Oferta até ${new Date(p.fim).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" })}`;
+  return "Oferta enquanto durar o lote";
 }
