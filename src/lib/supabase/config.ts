@@ -5,3 +5,10 @@ export const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? ""
 export const TENANT_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG ?? "loja-modelo";
 
 export const supabaseConfigurado = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+/**
+ * Variante do deploy:
+ *  - "web": site responsivo (loja + painel), link para apresentar no computador
+ *  - "app": experiência de aplicativo; no computador abre dentro de uma moldura de celular
+ */
+export const VARIANTE: "web" | "app" = process.env.NEXT_PUBLIC_VARIANTE === "app" ? "app" : "web";
