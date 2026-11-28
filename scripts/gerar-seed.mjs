@@ -31,8 +31,8 @@ for (const p of dados.produtos) {
   const slug = slugify(p.nome);
   const pid = uuid("prod:" + slug);
   out.push(
-    `insert into produtos (id, tenant_id, categoria_id, nome, slug, marca, volume_ml, teor_alcoolico, embalagem, unidades_por_pack, retornavel, vende_gelada, preco, preco_promocional, destaque) values (` +
-      [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.marca ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, !!p.destaque].map(q).join(", ") +
+    `insert into produtos (id, tenant_id, categoria_id, nome, slug, marca, ean, volume_ml, teor_alcoolico, embalagem, unidades_por_pack, retornavel, vende_gelada, preco, preco_promocional, imagem_url, destaque) values (` +
+      [pid, tid, uuid("cat:" + p.c), p.nome, slug, p.marca ?? null, p.ean ?? null, p.volume_ml ?? null, p.abv ?? null, p.emb, p.pack ?? 1, !!p.retornavel, !!p.gelada, p.preco, p.promo ?? null, p.img ?? null, !!p.destaque].map(q).join(", ") +
       `) on conflict (id) do nothing;`
   );
   out.push(`insert into estoque (tenant_id, loja_id, produto_id, quantidade, minimo) values (${q(tid)}, ${q(lid)}, ${q(pid)}, ${p.estoque}, ${p.min}) on conflict do nothing;`);

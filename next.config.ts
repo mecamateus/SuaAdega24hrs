@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   // Cache Components fica desligado até termos páginas que se beneficiem de "use cache".
   cacheComponents: false,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+      // fotos de referência do catálogo demo (Open Food Facts, CC BY-SA)
+      { protocol: "https", hostname: "images.openfoodfacts.org", pathname: "/images/products/**" },
+    ],
   },
   turbopack: {
     rules: {
