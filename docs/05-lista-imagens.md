@@ -1,6 +1,8 @@
 # Lista de imagens dos produtos
 
-Gere cada imagem quadrada (1:1, 800–1000 px), fundo transparente ou neutro, produto centralizado (~80% da altura), mesmo ângulo e luz em todas. Salve com o nome de arquivo indicado (.png ou .webp).
+Padrão escolhido: **PNG sem fundo (transparente) e sem sombra**. O site desenha a sombra e o brilho. Use imagem quadrada 1000×1000, produto de frente e centralizado, com o mesmo ângulo e a mesma luz em todas. Salve com o nome de arquivo indicado.
+
+Para publicar um lote: `npm run imagens -- <pasta-com-os-png>`. O script recorta, centraliza, converte para WebP e salva em `public/produtos/`. Depois, aponte `img` no `supabase/catalogo-demo.json` e rode `npm run seed:gerar`.
 
 ## Cervejas (27)
 
