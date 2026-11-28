@@ -20,6 +20,26 @@ export function ImagemProduto({
 }) {
   const cor = COR_CATEGORIA[categoriaSlug ?? ""] ?? "#a8a29e";
 
+  // Foto própria sem fundo (PNG/WebP com transparência): o produto "flutua" sobre o vidro
+  if (produto.imagem_url?.startsWith("/produtos/")) {
+    return (
+      <div
+        className={`relative aspect-square overflow-hidden rounded-2xl ${className}`}
+        style={{ background: `radial-gradient(70% 60% at 50% 45%, ${cor}2e, transparent 70%), rgb(255 255 255 / 0.03)` }}
+      >
+        {/* sombra no "chão" */}
+        <div className="absolute bottom-[7%] left-1/2 h-[6%] w-[46%] -translate-x-1/2 rounded-[50%] bg-black/60 blur-md" />
+        <Image
+          src={produto.imagem_url}
+          alt={produto.nome}
+          fill
+          sizes={grande ? "(max-width: 768px) 100vw, 480px" : "(max-width: 640px) 50vw, 260px"}
+          className={`object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] transition duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03] ${grande ? "p-10" : "p-3"}`}
+        />
+      </div>
+    );
+  }
+
   if (produto.imagem_url) {
     return (
       <div
