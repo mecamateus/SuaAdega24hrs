@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
     listarPedidos({ lojaId: loja.id, abertos: true }),
     listarSolicitacoes({ lojaId: loja.id }),
     listarAlertas(loja.id, sessao.autor),
-    vistoEm(escopo),
+    vistoEm(escopo, sessao.autor),
   ]);
   const filiais = lojas.filter((l) => l.tipo === "filial");
 

@@ -1,5 +1,6 @@
 import "server-only";
-import { cookies } from "next/headers";
+import * as demo from "./demo/store";
+import { supabaseServidor } from "./supabase/server";
 import { diasAtras, listarCompras, listarLojas, listarSolicitacoes, movimentacoes, produtosDaLoja } from "./dados";
 import { reais } from "./formatar";
 
@@ -15,8 +16,6 @@ export interface Alerta {
   href: string;
   grave: boolean;
 }
-
-export const cookieVisto = (escopo: string) => `sa24_visto_${escopo.replace(/[^a-z0-9-]/gi, "")}`;
 
 /**
  * Mudanças de estoque que não são venda: compras locais, perdas, ajustes, saídas e reposição.
@@ -84,6 +83,10 @@ export async function listarAlertas(lojaId: string | null, eu: string | null, di
   return out.sort((a, b) => b.quando.localeCompare(a.quando));
 }
 
-export async function vistoEm(escopo: string) {
-  return (await cookies()).get(cookieVisto(escopo))?.value ?? diasAtras(1);
+/** Até quando este usuário já viu os alertas deste painel (salvo no usuário, não no navegador) */
+export async function vistoEm(escopo: string, autor: string): Promise<string> {
+  const sb = await supabaseServidor();
+  if (!sb) return demo.banco().vistos.get(`${autor}|${escopo}`) ?? diasAtras(1);
+  const { data } = await sb.from("alertas_vistos").select("visto_em").eq("escopo", escopo).maybeSingle();
+  return data?.visto_em ?? diasAtras(1);
 }
