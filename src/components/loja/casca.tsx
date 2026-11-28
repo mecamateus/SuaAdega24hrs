@@ -137,7 +137,7 @@ function MenuLateral({
       <div className="flex items-center justify-between px-2 pb-4 pt-2">
         <Link href="/" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={adega.logo_url ?? "/icons/logo.svg"} alt="" className="h-10 w-10 rounded-xl" />
+          <img src={adega.logo_url ?? "/icons/logo-24h.svg"} alt="" className="h-10 w-10 rounded-xl" />
           <div className="leading-tight">
             <div className="font-display text-[15px] font-semibold tracking-tight">{adega.nome}</div>
             <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-emerald-300/90">

@@ -8,7 +8,7 @@ export default function DefinirSenhaPage() {
     <main className="grid min-h-dvh place-items-center p-6">
       <div className="vidro w-full max-w-sm rounded-[2rem] p-7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/logo.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl" />
+        <img src="/icons/logo-24h.svg" alt="" className="mx-auto h-14 w-14 rounded-2xl" />
         <h1 className="mt-4 text-center font-display text-2xl font-semibold">Bem-vindo à equipe</h1>
         <p className="mt-1 text-center text-sm text-suave">Crie a sua senha para entrar no painel</p>
         <DefinirSenha />

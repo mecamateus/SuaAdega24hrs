@@ -63,7 +63,7 @@ export default function Apresentacao() {
       <div className="mx-auto max-w-6xl px-6 py-16">
         <header className="text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo.svg" alt="" className="mx-auto h-20 w-20 rounded-3xl" />
+          <img src="/icons/logo-24h.svg" alt="" className="mx-auto h-20 w-20 rounded-3xl" />
           <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-marca">Apresentação do projeto</p>
           <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight sm:text-6xl">SuaAdega24hrs</h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-suave">

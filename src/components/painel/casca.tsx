@@ -44,7 +44,7 @@ export function CascaPainel({
         <div className="vidro flex h-full flex-col gap-2 rounded-none p-3 lg:rounded-3xl">
           <div className="flex items-center gap-3 px-2 py-1.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icons/logo.svg" alt="" className="h-9 w-9 rounded-xl" />
+            <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-xl" />
             <div className="min-w-0 flex-1 leading-tight">
               <div className="truncate font-display font-semibold">{titulo}</div>
               <div className="truncate text-xs text-suave">{subtitulo}</div>

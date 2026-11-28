@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Bebida gelada a qualquer hora: cervejas, destilados, vinhos, gelo e carvão com entrega rápida.",
   applicationName: "SuaAdega24hrs",
   appleWebApp: { capable: true, title: "SuaAdega24hrs", statusBarStyle: "black-translucent" },
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
+  icons: { icon: "/icons/icon-192-v2.png", apple: "/icons/apple-touch-icon-v2.png" },
 };
 
 export const viewport: Viewport = {
