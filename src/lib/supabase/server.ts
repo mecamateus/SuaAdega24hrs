@@ -27,7 +27,7 @@ export async function supabaseServidor() {
  * mostrar o pedido recém-criado a quem fez a compra e registrar o retorno do gateway de pagamento.
  */
 export function supabaseServico() {
-  const chave = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  const chave = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "").replace(/\s+/g, "");
   if (!supabaseConfigurado() || !chave) return null;
   return createClient(SUPABASE_URL, chave, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 }

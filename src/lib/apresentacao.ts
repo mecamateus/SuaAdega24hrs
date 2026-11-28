@@ -32,7 +32,8 @@ export async function tokenDoPerfil(perfil: string): Promise<string> {
   const svc = supabaseServico();
   if (!svc) throw new Error("Service role não configurada");
   const { data: t, error: e } = await svc.from("tenants").select("id").eq("slug", TENANT_SLUG).single();
-  if (!t) throw new Error(`Empresa não encontrada (${e?.message ?? "sem dados"}) — confira SUPABASE_SECRET_KEY`);
+  // não repassa e.message: pode conter a chave
+  if (!t) throw new Error(`Empresa não encontrada (${e?.code ?? "sem dados"}) — confira SUPABASE_SECRET_KEY`);
 
   let lojaId: string | null = null;
   let nome = "Diretoria (apresentação)";
