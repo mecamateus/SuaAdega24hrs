@@ -53,41 +53,41 @@ Para publicar um lote: se as imagens vierem com fundo, rode antes `python script
 | 11 | Whisky Ballantine's Finest 1L | `whisky-ballantines-finest-1l.png` | ✅ |
 | 12 | Whisky Chivas Regal 12 anos 1L | `whisky-chivas-regal-12-anos-1l.png` | ✅ |
 | 13 | Tequila José Cuervo Especial 750ml | `tequila-jose-cuervo-especial-750ml.png` | ✅ |
-| 14 | Rum Bacardí Carta Blanca 980ml | `rum-bacardi-carta-blanca-980ml.png` | — |
-| 15 | Cachaça Velho Barreiro 700ml | `cachaca-velho-barreiro-700ml.png` | — |
-| 16 | Campari 998ml | `campari-998ml.png` | — |
-| 17 | Vodka Ketel One 1L | `vodka-ketel-one-1l.png` | — |
-| 18 | Vodka Absolut Citron 1L | `vodka-absolut-citron-1l.png` | — |
-| 19 | Whisky Johnnie Walker Black Label 1L | `whisky-johnnie-walker-black-label-1l.png` | — |
-| 20 | Whiskey Jack Daniel's Tennessee Honey 1L | `whiskey-jack-daniels-tennessee-honey-1l.png` | — |
-| 21 | Whisky White Horse 1L | `whisky-white-horse-1l.png` | — |
-| 22 | Whisky Old Parr 12 anos 1L | `whisky-old-parr-12-anos-1l.png` | — |
-| 23 | Gin Beefeater London Dry 750ml | `gin-beefeater-london-dry-750ml.png` | — |
-| 24 | Gin Bombay Sapphire 750ml | `gin-bombay-sapphire-750ml.png` | — |
-| 25 | Licor 43 700ml | `licor-43-700ml.png` | — |
-| 26 | Licor Baileys 750ml | `licor-baileys-750ml.png` | — |
+| 14 | Rum Bacardí Carta Blanca 980ml | `rum-bacardi-carta-blanca-980ml.png` | ✅ |
+| 15 | Cachaça Velho Barreiro 700ml | `cachaca-velho-barreiro-700ml.png` | ✅ |
+| 16 | Campari 998ml | `campari-998ml.png` | ✅ |
+| 17 | Vodka Ketel One 1L | `vodka-ketel-one-1l.png` | ✅ |
+| 18 | Vodka Absolut Citron 1L | `vodka-absolut-citron-1l.png` | ✅ |
+| 19 | Whisky Johnnie Walker Black Label 1L | `whisky-johnnie-walker-black-label-1l.png` | ✅ |
+| 20 | Whiskey Jack Daniel's Tennessee Honey 1L | `whiskey-jack-daniels-tennessee-honey-1l.png` | ✅ |
+| 21 | Whisky White Horse 1L | `whisky-white-horse-1l.png` | ✅ |
+| 22 | Whisky Old Parr 12 anos 1L | `whisky-old-parr-12-anos-1l.png` | ✅ |
+| 23 | Gin Beefeater London Dry 750ml | `gin-beefeater-london-dry-750ml.png` | ✅ |
+| 24 | Gin Bombay Sapphire 750ml | `gin-bombay-sapphire-750ml.png` | ✅ |
+| 25 | Licor 43 700ml | `licor-43-700ml.png` | ✅ |
+| 26 | Licor Baileys 750ml | `licor-baileys-750ml.png` | ✅ |
 
 ## Vinhos e espumantes (18)
 
 | # | Produto | Arquivo | Imagem |
 |---|---|---|---|
-| 1 | Casillero del Diablo Reserva Merlot 750ml | `casillero-del-diablo-reserva-merlot-750ml.png` | — |
-| 2 | Pérgola Tinto Suave 1L | `pergola-tinto-suave-1l.png` | — |
-| 3 | Chandon Brut 750ml | `chandon-brut-750ml.png` | — |
-| 4 | Santa Emiliana Reserva Cabernet Sauvignon 750ml | `santa-emiliana-reserva-cabernet-sauvignon-750ml.png` | — |
-| 5 | Viña Dalbosco Reserva Merlot 750ml | `vina-dalbosco-reserva-merlot-750ml.png` | — |
-| 6 | Los Vascos Cromas Gran Reserva Cabernet Sauvignon 750ml | `los-vascos-cromas-gran-reserva-cabernet-sauvignon-750ml.png` | — |
-| 7 | Toro de Piedra Gran Reserva Syrah Cabernet 750ml | `toro-de-piedra-gran-reserva-syrah-cabernet-750ml.png` | — |
-| 8 | Espumante Francisco de Aguirre VFA Brut 750ml | `espumante-francisco-de-aguirre-vfa-brut-750ml.png` | — |
-| 9 | Santa Helena Reservado Cabernet Sauvignon 750ml | `santa-helena-reservado-cabernet-sauvignon-750ml.png` | — |
-| 10 | Concha y Toro Reservado Cabernet Sauvignon 750ml | `concha-y-toro-reservado-cabernet-sauvignon-750ml.png` | — |
-| 11 | Miolo Seleção Cabernet Sauvignon & Merlot 750ml | `miolo-selecao-cabernet-sauvignon-merlot-750ml.png` | — |
-| 12 | Periquita Tinto 750ml | `periquita-tinto-750ml.png` | — |
-| 13 | Espumante Salton Brut 750ml | `espumante-salton-brut-750ml.png` | — |
-| 14 | Chandon Brut Rosé 750ml | `chandon-brut-rose-750ml.png` | — |
-| 15 | Casal Garcia Vinho Verde 750ml | `casal-garcia-vinho-verde-750ml.png` | — |
-| 16 | Trapiche Malbec 750ml | `trapiche-malbec-750ml.png` | — |
-| 17 | Alamos Malbec 750ml | `alamos-malbec-750ml.png` | — |
+| 1 | Casillero del Diablo Reserva Merlot 750ml | `casillero-del-diablo-reserva-merlot-750ml.png` | ✅ |
+| 2 | Pérgola Tinto Suave 1L | `pergola-tinto-suave-1l.png` | ✅ |
+| 3 | Chandon Brut 750ml | `chandon-brut-750ml.png` | ✅ |
+| 4 | Santa Emiliana Reserva Cabernet Sauvignon 750ml | `santa-emiliana-reserva-cabernet-sauvignon-750ml.png` | ✅ |
+| 5 | Viña Dalbosco Reserva Merlot 750ml | `vina-dalbosco-reserva-merlot-750ml.png` | ✅ |
+| 6 | Los Vascos Cromas Gran Reserva Cabernet Sauvignon 750ml | `los-vascos-cromas-gran-reserva-cabernet-sauvignon-750ml.png` | ✅ |
+| 7 | Toro de Piedra Gran Reserva Syrah Cabernet 750ml | `toro-de-piedra-gran-reserva-syrah-cabernet-750ml.png` | ✅ |
+| 8 | Espumante Francisco de Aguirre VFA Brut 750ml | `espumante-francisco-de-aguirre-vfa-brut-750ml.png` | ✅ |
+| 9 | Santa Helena Reservado Cabernet Sauvignon 750ml | `santa-helena-reservado-cabernet-sauvignon-750ml.png` | ✅ |
+| 10 | Concha y Toro Reservado Cabernet Sauvignon 750ml | `concha-y-toro-reservado-cabernet-sauvignon-750ml.png` | ✅ |
+| 11 | Miolo Seleção Cabernet Sauvignon & Merlot 750ml | `miolo-selecao-cabernet-sauvignon-merlot-750ml.png` | ✅ |
+| 12 | Periquita Tinto 750ml | `periquita-tinto-750ml.png` | ✅ |
+| 13 | Espumante Salton Brut 750ml | `espumante-salton-brut-750ml.png` | ✅ |
+| 14 | Chandon Brut Rosé 750ml | `chandon-brut-rose-750ml.png` | ✅ |
+| 15 | Casal Garcia Vinho Verde 750ml | `casal-garcia-vinho-verde-750ml.png` | ✅ |
+| 16 | Trapiche Malbec 750ml | `trapiche-malbec-750ml.png` | ✅ |
+| 17 | Alamos Malbec 750ml | `alamos-malbec-750ml.png` | ✅ |
 | 18 | Quinta do Morgado Tinto Suave 750ml | `quinta-do-morgado-tinto-suave-750ml.png` | — |
 
 ## Drinks prontos (12)

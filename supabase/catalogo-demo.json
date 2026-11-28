@@ -662,9 +662,7 @@
       "volume_ml": 980,
       "abv": 39.0,
       "ean": "5010677012850",
-      "img": "https://images.openfoodfacts.org/images/products/501/067/701/2850/front_it.9.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/5010677012850",
+      "img": "/produtos/rum-bacardi-carta-blanca-980ml.webp",
       "sku": "DES-014"
     },
     {
@@ -678,9 +676,7 @@
       "volume_ml": 700,
       "abv": 39.0,
       "ean": "7896050200377",
-      "img": "https://images.openfoodfacts.org/images/products/789/605/020/0377/front_en.5.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896050200377",
+      "img": "/produtos/cachaca-velho-barreiro-700ml.webp",
       "sku": "DES-015"
     },
     {
@@ -694,9 +690,7 @@
       "volume_ml": 998,
       "abv": 24.0,
       "ean": "3057770000805",
-      "img": "https://images.openfoodfacts.org/images/products/305/777/000/0805/front_en.5.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/3057770000805",
+      "img": "/produtos/campari-998ml.webp",
       "sku": "DES-016"
     },
     {
@@ -709,7 +703,8 @@
       "marca": "Ketel One",
       "volume_ml": 1000,
       "abv": 40.0,
-      "sku": "DES-017"
+      "sku": "DES-017",
+      "img": "/produtos/vodka-ketel-one-1l.webp"
     },
     {
       "c": "destilados",
@@ -721,7 +716,8 @@
       "marca": "Absolut",
       "volume_ml": 1000,
       "abv": 40.0,
-      "sku": "DES-018"
+      "sku": "DES-018",
+      "img": "/produtos/vodka-absolut-citron-1l.webp"
     },
     {
       "c": "destilados",
@@ -733,7 +729,8 @@
       "marca": "Johnnie Walker",
       "volume_ml": 1000,
       "abv": 40.0,
-      "sku": "DES-019"
+      "sku": "DES-019",
+      "img": "/produtos/whisky-johnnie-walker-black-label-1l.webp"
     },
     {
       "c": "destilados",
@@ -745,7 +742,8 @@
       "marca": "Jack Daniel's",
       "volume_ml": 1000,
       "abv": 35.0,
-      "sku": "DES-020"
+      "sku": "DES-020",
+      "img": "/produtos/whiskey-jack-daniels-tennessee-honey-1l.webp"
     },
     {
       "c": "destilados",
@@ -757,7 +755,8 @@
       "marca": "White Horse",
       "volume_ml": 1000,
       "abv": 40.0,
-      "sku": "DES-021"
+      "sku": "DES-021",
+      "img": "/produtos/whisky-white-horse-1l.webp"
     },
     {
       "c": "destilados",
@@ -769,7 +768,8 @@
       "marca": "Old Parr",
       "volume_ml": 1000,
       "abv": 40.0,
-      "sku": "DES-022"
+      "sku": "DES-022",
+      "img": "/produtos/whisky-old-parr-12-anos-1l.webp"
     },
     {
       "c": "destilados",
@@ -781,7 +781,8 @@
       "marca": "Beefeater",
       "volume_ml": 750,
       "abv": 40.0,
-      "sku": "DES-023"
+      "sku": "DES-023",
+      "img": "/produtos/gin-beefeater-london-dry-750ml.webp"
     },
     {
       "c": "destilados",
@@ -793,7 +794,8 @@
       "marca": "Bombay Sapphire",
       "volume_ml": 750,
       "abv": 40.0,
-      "sku": "DES-024"
+      "sku": "DES-024",
+      "img": "/produtos/gin-bombay-sapphire-750ml.webp"
     },
     {
       "c": "destilados",
@@ -805,7 +807,8 @@
       "marca": "Licor 43",
       "volume_ml": 700,
       "abv": 31.0,
-      "sku": "DES-025"
+      "sku": "DES-025",
+      "img": "/produtos/licor-43-700ml.webp"
     },
     {
       "c": "destilados",
@@ -817,7 +820,8 @@
       "marca": "Baileys",
       "volume_ml": 750,
       "abv": 17.0,
-      "sku": "DES-026"
+      "sku": "DES-026",
+      "img": "/produtos/licor-baileys-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -830,9 +834,7 @@
       "estoque": 24,
       "min": 6,
       "ean": "7804320985633",
-      "img": "https://images.openfoodfacts.org/images/products/780/432/098/5633/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7804320985633",
+      "img": "/produtos/casillero-del-diablo-reserva-merlot-750ml.webp",
       "sku": "VIN-001"
     },
     {
@@ -846,9 +848,7 @@
       "estoque": 36,
       "min": 6,
       "ean": "0579229215569",
-      "img": "https://images.openfoodfacts.org/images/products/057/922/921/5569/front_en.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0579229215569",
+      "img": "/produtos/pergola-tinto-suave-1l.webp",
       "sku": "VIN-002"
     },
     {
@@ -863,9 +863,7 @@
       "estoque": 12,
       "min": 3,
       "ean": "7790975197456",
-      "img": "https://images.openfoodfacts.org/images/products/779/097/519/7456/front_en.16.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7790975197456",
+      "img": "/produtos/chandon-brut-750ml.webp",
       "sku": "VIN-003"
     },
     {
@@ -879,9 +877,7 @@
       "volume_ml": 750,
       "abv": 13.0,
       "ean": "7804320756578",
-      "img": "https://images.openfoodfacts.org/images/products/780/432/075/6578/front_es.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7804320756578",
+      "img": "/produtos/santa-emiliana-reserva-cabernet-sauvignon-750ml.webp",
       "sku": "VIN-004"
     },
     {
@@ -895,9 +891,7 @@
       "volume_ml": 750,
       "abv": 13.0,
       "ean": "7804627200712",
-      "img": "https://images.openfoodfacts.org/images/products/780/462/720/0712/front_es.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7804627200712",
+      "img": "/produtos/vina-dalbosco-reserva-merlot-750ml.webp",
       "sku": "VIN-005"
     },
     {
@@ -911,9 +905,7 @@
       "volume_ml": 750,
       "abv": 14.0,
       "ean": "7804360000471",
-      "img": "https://images.openfoodfacts.org/images/products/780/436/000/0471/front_es.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7804360000471",
+      "img": "/produtos/los-vascos-cromas-gran-reserva-cabernet-sauvignon-750ml.webp",
       "sku": "VIN-006"
     },
     {
@@ -927,9 +919,7 @@
       "volume_ml": 750,
       "abv": 14.0,
       "ean": "7802940002006",
-      "img": "https://images.openfoodfacts.org/images/products/780/294/000/2006/front_es.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7802940002006",
+      "img": "/produtos/toro-de-piedra-gran-reserva-syrah-cabernet-750ml.webp",
       "sku": "VIN-007"
     },
     {
@@ -944,9 +934,7 @@
       "abv": 12.0,
       "gelada": true,
       "ean": "7804339002765",
-      "img": "https://images.openfoodfacts.org/images/products/780/433/900/2765/front_es.13.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7804339002765",
+      "img": "/produtos/espumante-francisco-de-aguirre-vfa-brut-750ml.webp",
       "sku": "VIN-008"
     },
     {
@@ -959,7 +947,8 @@
       "marca": "Santa Helena",
       "volume_ml": 750,
       "abv": 13.0,
-      "sku": "VIN-009"
+      "sku": "VIN-009",
+      "img": "/produtos/santa-helena-reservado-cabernet-sauvignon-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -971,7 +960,8 @@
       "marca": "Concha y Toro",
       "volume_ml": 750,
       "abv": 13.0,
-      "sku": "VIN-010"
+      "sku": "VIN-010",
+      "img": "/produtos/concha-y-toro-reservado-cabernet-sauvignon-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -983,7 +973,8 @@
       "marca": "Miolo",
       "volume_ml": 750,
       "abv": 13.0,
-      "sku": "VIN-011"
+      "sku": "VIN-011",
+      "img": "/produtos/miolo-selecao-cabernet-sauvignon-merlot-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -995,7 +986,8 @@
       "marca": "José Maria da Fonseca",
       "volume_ml": 750,
       "abv": 13.0,
-      "sku": "VIN-012"
+      "sku": "VIN-012",
+      "img": "/produtos/periquita-tinto-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -1008,7 +1000,8 @@
       "volume_ml": 750,
       "abv": 11.5,
       "gelada": true,
-      "sku": "VIN-013"
+      "sku": "VIN-013",
+      "img": "/produtos/espumante-salton-brut-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -1021,7 +1014,8 @@
       "volume_ml": 750,
       "abv": 12.0,
       "gelada": true,
-      "sku": "VIN-014"
+      "sku": "VIN-014",
+      "img": "/produtos/chandon-brut-rose-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -1034,7 +1028,8 @@
       "volume_ml": 750,
       "abv": 10.0,
       "gelada": true,
-      "sku": "VIN-015"
+      "sku": "VIN-015",
+      "img": "/produtos/casal-garcia-vinho-verde-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -1046,7 +1041,8 @@
       "marca": "Trapiche",
       "volume_ml": 750,
       "abv": 13.5,
-      "sku": "VIN-016"
+      "sku": "VIN-016",
+      "img": "/produtos/trapiche-malbec-750ml.webp"
     },
     {
       "c": "vinhos",
@@ -1058,7 +1054,8 @@
       "marca": "Alamos",
       "volume_ml": 750,
       "abv": 13.5,
-      "sku": "VIN-017"
+      "sku": "VIN-017",
+      "img": "/produtos/alamos-malbec-750ml.webp"
     },
     {
       "c": "vinhos",
