@@ -52,4 +52,10 @@ Descontos só são aceitos de membros da equipe e até `membros.desconto_max_pct
 
 ## Fotos dos produtos
 
-As imagens ficam no **Supabase Storage** (bucket público `produtos`), e a URL vai em `produtos.imagem_url`. Enquanto não houver foto, a vitrine mostra um cartão com o ícone da categoria. **Use fotos tiradas na própria loja ou fornecidas pelo distribuidor com autorização.** Fotos de embalagem baixadas de sites de terceiros podem ter direitos autorais.
+As imagens ficam no **Supabase Storage** (bucket público `produtos`), e a URL vai em `produtos.imagem_url`. Os campos `imagem_credito` e `imagem_credito_url` guardam autor e licença quando a foto não é da própria adega, e esse crédito aparece na página do produto.
+
+O catálogo de demonstração usa fotos de licença livre:
+- **Open Food Facts** (CC BY-SA): fotos de embalagens enviadas por voluntários, ligadas ao EAN do produto.
+- **Wikimedia Commons**: gelo, carvão e copos (CC BY-SA / CC0).
+
+Para o cliente real, o ideal é trocar por fotos tiradas na própria loja. Não use fotos de sites de marcas ou de lojas, porque elas têm direitos autorais.

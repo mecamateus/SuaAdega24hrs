@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
       // fotos de referência do catálogo demo (Open Food Facts, CC BY-SA)
       { protocol: "https", hostname: "images.openfoodfacts.org", pathname: "/images/products/**" },
+      { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],
   },
   turbopack: {
