@@ -2,7 +2,7 @@ import { ROTULO_PAPEL, type Loja, type Membro, type PapelEquipe } from "@/lib/ti
 import { AcoesMembro, FormConvite } from "./equipe";
 import { Painel, dataHora } from "./ui";
 
-const PAPEIS_FILIAL: PapelEquipe[] = ["gerente", "vendedor", "estoquista", "entregador"];
+const PAPEIS_FILIAL: PapelEquipe[] = ["gerente", "vendedor", "estoquista"];
 const TODOS: PapelEquipe[] = ["admin_matriz", "admin_filial", ...PAPEIS_FILIAL];
 
 export function PainelEquipe({ membros, lojas, lojaFixa, matriz, eu }: { membros: Membro[]; lojas: Loja[]; lojaFixa?: Loja; matriz: boolean; eu: string | null }) {

@@ -11,12 +11,6 @@
    insert into membros (user_id, tenant_id, papel, nome, desconto_max_pct)
    select '<UUID-do-usuário>', id, 'dono', 'Mateus', 100 from tenants where slug = 'loja-modelo';
    ```
-6. Entregador (opcional): crie o usuário e vincule:
-   ```sql
-   insert into membros (user_id, tenant_id, papel, nome) select '<UUID>', id, 'entregador', 'Wellington' from tenants where slug = 'loja-modelo';
-   insert into entregadores (tenant_id, user_id, nome, telefone, veiculo, carga_max_kg)
-   select id, '<UUID>', 'Wellington', '31999990000', 'moto', 30 from tenants where slug = 'loja-modelo';
-   ```
 
 ## 2. Vercel
 1. **Add New → Project** → importe `mecamateus/SuaAdega24hrs`.

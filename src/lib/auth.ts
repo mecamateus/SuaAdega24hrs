@@ -6,7 +6,7 @@ import { TENANT_SLUG } from "./supabase/config";
 import { banco } from "./demo/store";
 import type { Loja } from "./tipos";
 
-export type Papel = "admin_matriz" | "admin_filial" | "dono" | "gerente" | "estoquista" | "vendedor" | "entregador";
+export type Papel = "admin_matriz" | "admin_filial" | "dono" | "gerente" | "estoquista" | "vendedor";
 
 export interface Sessao {
   demo: boolean;

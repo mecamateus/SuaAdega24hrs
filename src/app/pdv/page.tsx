@@ -18,7 +18,7 @@ export default async function PdvPage(props: PageProps<"/pdv">) {
 
   if (totem) {
     return (
-      <CarrinhoProvider chave="sa24:totem">
+      <CarrinhoProvider key={vitrine.loja.slug} chave={`sa24:totem:${vitrine.loja.slug}`}>
         <TelaPdv totem operador={null} adega={vitrine.loja.nome} lojaSlug={vitrine.loja.slug} produtos={vitrine.produtos} categorias={vitrine.categorias} />
       </CarrinhoProvider>
     );

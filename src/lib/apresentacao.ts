@@ -65,7 +65,7 @@ const EXEMPLO: { nome: string; usuario: string; papel: string; loja: string }[] 
   { nome: "Lucas Prado", usuario: "lucas", papel: "vendedor", loja: "savassi" },
   { nome: "Tiago Moura", usuario: "tiago", papel: "estoquista", loja: "savassi" },
   { nome: "Paula Reis", usuario: "paula", papel: "admin_filial", loja: "pampulha" },
-  { nome: "Igor Santos", usuario: "igor", papel: "entregador", loja: "pampulha" },
+  { nome: "Igor Santos", usuario: "igor", papel: "estoquista", loja: "pampulha" },
   { nome: "Marcos Lima", usuario: "marcos", papel: "admin_filial", loja: "centro" },
   { nome: "Bia Costa", usuario: "bia", papel: "vendedor", loja: "centro" },
 ];

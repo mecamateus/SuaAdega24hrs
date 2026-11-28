@@ -20,7 +20,6 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       { name: "PDV / Caixa", url: "/pdv", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Entregador", url: "/entregador", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };
 }

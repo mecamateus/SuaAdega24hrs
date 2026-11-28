@@ -8,7 +8,7 @@ export default async function LojaLayout({ children }: LayoutProps<"/">) {
   const resumo = (l: typeof loja) => ({ slug: l.slug, nome: l.nome, bairro: l.endereco.bairro ?? "" });
   const comTotal = categorias.map((c) => ({ ...c, total: produtos.filter((p) => p.categoria_id === c.id).length }));
   return (
-    <CarrinhoProvider>
+    <CarrinhoProvider key={loja.slug} chave={`sa24:carrinho:${loja.slug}`}>
       <CascaLoja adega={adega} filial={resumo(loja)} filiais={filiais.map(resumo)} categorias={comTotal} demo={demo}>
         {children}
       </CascaLoja>

@@ -10,7 +10,7 @@ import type { PapelEquipe } from "@/lib/tipos";
 type Resultado = { ok: true; mensagem: string } | { ok: false; erro: string };
 
 /** Papéis que o admin da filial pode dar; a matriz dá qualquer um */
-const PAPEIS_FILIAL: PapelEquipe[] = ["gerente", "vendedor", "estoquista", "entregador"];
+const PAPEIS_FILIAL: PapelEquipe[] = ["gerente", "vendedor", "estoquista"];
 const PAPEIS: PapelEquipe[] = ["admin_matriz", "admin_filial", ...PAPEIS_FILIAL];
 
 async function validar(s: Sessao, papel: PapelEquipe, lojaId: string | null) {
