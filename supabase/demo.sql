@@ -66,7 +66,7 @@ begin
                          else date_trunc('day', now() - v_d * interval '1 day') + random() * interval '23 hours' end;
         v_ent := random() > 0.35;
         v_status := case when v_d = 0 and v_k > v_n - 3 then (array['confirmado','em_preparo','pronto']::status_pedido[])[v_k - v_n + 3]
-                         when random() > 0.95 then 'cancelado' else 'entregue' end;
+                         else 'entregue' end;  -- demonstração: todo pedido concluído com sucesso
         insert into pedidos (tenant_id, loja_id, canal, status, cliente_nome, cliente_telefone, tipo_entrega, endereco_entrega,
                              forma_pagamento, subtotal, total, taxa_entrega, status_pagamento, pago_em, created_at)
         values (v_tenant, v_loja.id, (array['site','site','app']::canal_venda[])[1 + floor(random() * 3)::int], v_status,
