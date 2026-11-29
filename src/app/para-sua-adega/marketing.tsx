@@ -1,5 +1,4 @@
 "use client";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -7,9 +6,6 @@ import {
   PackageCheck, QrCode, Receipt, ShieldCheck, Smartphone, Store, Tablet, Truck, Zap,
 } from "lucide-react";
 
-// o 3D só carrega no navegador, depois do resto da página
-const Cena3D = dynamic(() => import("./cena-3d"), { ssr: false });
-import { PRODUTOS_CARROSSEL } from "./produtos";
 
 /** Marca o elemento com data-visivel quando entra na tela (animações de entrada). */
 function useRevelar() {
@@ -110,6 +106,76 @@ function Holofote() {
     return () => window.removeEventListener("pointermove", mover);
   }, []);
   return <div ref={ref} className="holofote pointer-events-none fixed inset-0 z-[1] opacity-0 transition-opacity duration-700" aria-hidden />;
+}
+
+/** Moldura de celular com barra de status: a tela fica abaixo do recorte, sem sobrepor o conteúdo. */
+function Aparelho({ children }: { children: ReactNode }) {
+  return (
+    <div className="w-[300px] rounded-[2.9rem] bg-gradient-to-b from-stone-700 to-stone-900 p-[3px] shadow-2xl shadow-black/70">
+      <div className="overflow-hidden rounded-[2.75rem] bg-black p-[9px]">
+        <div className="relative overflow-hidden rounded-[2.2rem] bg-[#0a0908]">
+          <div className="relative z-10 flex h-8 items-center justify-between px-6 text-[10px] font-semibold text-white/80">
+            <span>02:14</span>
+            <span className="absolute left-1/2 top-1.5 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
+            <span>5G ▮</span>
+          </div>
+          <div className="relative aspect-[390/844]">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Telas do sistema logo abaixo do título: começam inclinadas e "deitam" na tela conforme a rolagem. */
+function TelasHeroi({ reduzido }: { reduzido: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (reduzido) return;
+    let id = 0;
+    const atualizar = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      // 0 quando o topo das telas está no pé da tela, 1 quando chega a 15% do topo
+      const k = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.85)));
+      const e = 1 - Math.pow(1 - k, 3);
+      el.style.transform = `rotateX(${(1 - e) * 32}deg) scale(${0.86 + 0.14 * e}) translateY(${(1 - e) * 40}px)`;
+      el.style.opacity = String(0.35 + 0.65 * e);
+    };
+    const rolar = () => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(atualizar);
+    };
+    atualizar();
+    window.addEventListener("scroll", rolar, { passive: true });
+    window.addEventListener("resize", rolar);
+    return () => {
+      window.removeEventListener("scroll", rolar);
+      window.removeEventListener("resize", rolar);
+    };
+  }, [reduzido]);
+
+  return (
+    <div className="relative z-10 mx-auto max-w-6xl px-6 [perspective:1800px]">
+      <div ref={ref} className="relative origin-top will-change-transform" style={{ transformStyle: "preserve-3d" }}>
+        <div className="absolute -inset-x-10 -top-10 bottom-10 rounded-[3rem] bg-gradient-to-b from-marca/25 via-orange-600/10 to-transparent blur-3xl" />
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
+          <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+            <span className="h-3 w-3 rounded-full bg-red-500/70" />
+            <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+            <span className="h-3 w-3 rounded-full bg-green-500/70" />
+            <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-xs text-suave">app.suaadega24hrs.com.br/matriz</span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marketing/matriz.webp" alt="Painel da matriz com a visão da rede" className="block w-full" />
+        </div>
+        <div className="absolute -bottom-10 -right-2 hidden w-[23%] rounded-[2rem] border-[7px] border-stone-800 bg-black shadow-2xl shadow-black/80 sm:block lg:-right-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/marketing/loja-celular.webp" alt="Loja online no celular" className="block w-full rounded-[1.5rem]" />
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Celular({ src, alt, ativo }: { src: string; alt: string; ativo: boolean }) {
@@ -228,8 +294,6 @@ export function Marketing() {
       <div className="ambiente" aria-hidden>
         <span />
       </div>
-      {/* com "reduzir movimento" ligado no sistema, o carrossel gira devagar e sem a abertura */}
-      <Cena3D reduzido={reduzido} />
       {!reduzido && <Abertura />}
       <Holofote />
 
@@ -252,7 +316,7 @@ export function Marketing() {
       </nav>
 
       {/* herói: o carrossel 3D gira atrás do título */}
-      <Secao className="flex min-h-[calc(100dvh-88px)] flex-col items-center justify-center pb-28 text-center">
+      <Secao className="flex min-h-[82dvh] flex-col items-center justify-center pb-16 pt-10 text-center">
         <span className="heroi-entra inline-flex items-center gap-2 rounded-full border border-marca/30 bg-black/40 px-3 py-1 text-xs font-medium text-marca backdrop-blur" style={{ animationDelay: "1.7s" }}>
           <Clock className="h-3.5 w-3.5" /> Feito para adegas que não fecham
         </span>
@@ -269,13 +333,12 @@ export function Marketing() {
         <p className="heroi-entra mt-6 max-w-xl text-lg text-white/80 sm:text-xl" style={{ animationDelay: "2.25s" }}>
           Seu sistema também. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
         </p>
-        <a href="#dor" className="heroi-entra absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-suave" style={{ animationDelay: "2.5s" }}>
-          role para mergulhar <ChevronDown className="h-4 w-4 animate-bounce" />
-        </a>
       </Secao>
 
+      <TelasHeroi reduzido={reduzido} />
+
       {/* números */}
-      <Secao>
+      <Secao className="pt-32">
         <div data-revelar className="revelar vidro grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] lg:grid-cols-4">
           {[
             [<Contador key="a" ate={24} sufixo="h" />, "vendendo, todo dia"],
@@ -290,21 +353,6 @@ export function Marketing() {
           ))}
         </div>
       </Secao>
-
-      {/* vitrine em fita: produtos passando rápido, duas faixas em sentidos opostos */}
-      <div className="relative z-10 mt-32 -rotate-3 space-y-4 py-6" aria-hidden>
-        {[0, 1].map((linha) => (
-          <div key={linha} className="fita overflow-hidden">
-            <div className={`fita-trilho ${linha ? "fita-volta" : ""}`}>
-              {[...PRODUTOS_CARROSSEL, ...PRODUTOS_CARROSSEL].map((sl, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={`/marketing/carrossel/${sl}.webp`} alt="" loading="lazy" className="h-24 w-24 shrink-0 object-contain sm:h-32 sm:w-32" />
-              ))}
-            </div>
-          </div>
-        ))}
-        <p className="text-center font-display text-sm uppercase tracking-[0.4em] text-marca">150 produtos · 4 lojas · 24 horas</p>
-      </div>
 
       {/* a dor */}
       <Secao id="dor" className="pt-36">
@@ -328,13 +376,14 @@ export function Marketing() {
       {/* cliente: celular preso + passos */}
       <Secao id="cliente" className="pt-40">
         <Titulo k="Para o seu cliente" t={<>Pedir é tão fácil <span className="text-marca">quanto abrir a geladeira.</span></>} />
-        <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,420px)_1fr]">
-          <div className="hidden lg:sticky lg:top-[8vh] lg:block lg:h-[84vh]">
-            <div className="relative mx-auto aspect-[390/844] h-auto w-[min(78vw,340px)] overflow-hidden rounded-[3rem] border-[10px] border-stone-800 bg-black shadow-2xl shadow-black/70 lg:h-full lg:w-auto">
-              <div className="absolute left-1/2 top-2 z-10 h-6 w-28 -translate-x-1/2 rounded-full bg-black" />
-              {PASSOS_CLIENTE.map((p, i) => (
-                <Celular key={p.img} src={p.img} alt={p.titulo} ativo={i === cliente.ativo} />
-              ))}
+        <div className="mt-16 grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-16">
+          <div className="hidden lg:block">
+            <div className="sticky top-[calc(50vh-330px)] flex justify-center">
+              <Aparelho>
+                {PASSOS_CLIENTE.map((p, i) => (
+                  <Celular key={p.img} src={p.img} alt={p.titulo} ativo={i === cliente.ativo} />
+                ))}
+              </Aparelho>
             </div>
           </div>
           <div>
@@ -509,7 +558,7 @@ export function Marketing() {
       </Secao>
 
       {/* fechamento */}
-      <Secao className="pb-16 pt-[60vh]">
+      <Secao className="pb-16 pt-44">
         <div data-revelar className="revelar text-center">
           <h2 className="mx-auto max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
             Enquanto a cidade dorme, <span className="text-marca">sua adega vende.</span>
