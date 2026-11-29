@@ -163,3 +163,65 @@ html.moldura .conteudo-app {
 html.moldura body {
   overflow: hidden;
 }
+
+/* ---------- Página de marketing: entrada ao rolar ---------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.revelar[data-visivel] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Página comercial: abertura, herói, fita e holofote ---------- */
+.abertura {
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.9s;
+}
+.abertura-sai {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+@keyframes heroi-sobe {
+  from { opacity: 0; transform: translateY(0.6em) rotateX(-40deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.heroi-palavra {
+  display: inline-block;
+  opacity: 0;
+  animation: heroi-sobe 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transform-origin: 50% 100%;
+}
+.heroi-entra {
+  opacity: 0;
+  animation: heroi-sobe 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.titulo-heroi {
+  perspective: 800px;
+  text-shadow: 0 10px 60px rgb(0 0 0 / 0.85);
+}
+.holofote {
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgb(251 191 36 / 0.09), transparent 60%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroi-palavra,
+  .heroi-entra {
+    opacity: 1;
+    animation: none;
+  }
+}
+@keyframes aba-enche {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.aba-progresso {
+  animation: aba-enche 2.6s linear forwards;
+}

@@ -131,7 +131,7 @@ const NUMEROS = [
   ["32", "funções SQL"],
   ["43", "políticas RLS"],
   ["150", "produtos no catálogo"],
-  ["33", "testes automatizados"],
+  ["34", "testes automatizados"],
   ["~11k", "linhas de código"],
 ];
 
@@ -207,9 +207,14 @@ export default function Apresentacao() {
             <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-xl" />
             <span className="font-display text-lg font-semibold">SuaAdega24hrs</span>
           </div>
-          <a href="https://github.com/mecamateus/SuaAdega24hrs" className="vidro-leve rounded-full px-4 py-2 text-sm text-white/80 hover:text-white">
-            GitHub
-          </a>
+          <div className="flex gap-2">
+            <Link href="/para-sua-adega" className="vidro-leve rounded-full px-4 py-2 text-sm text-white/80 hover:text-white">
+              Página comercial
+            </Link>
+            <a href="https://github.com/mecamateus/SuaAdega24hrs" className="vidro-leve rounded-full px-4 py-2 text-sm text-white/80 hover:text-white">
+              GitHub
+            </a>
+          </div>
         </nav>
 
         {/* hero */}

@@ -125,3 +125,29 @@ test("Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozi
   await expect(page.getByText("Pagamento aprovado")).toBeVisible({ timeout: 15000 });
   await expect(page.getByText("Enviar pedido no WhatsApp da loja")).toBeVisible();
 });
+
+test("página comercial mostra a proposta, os passos do cliente e os planos", async ({ page }) => {
+  await page.goto("/para-sua-adega");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("24 horas");
+  await expect(page.getByText("Pix com QR Code na hora")).toBeAttached();
+  for (const plano of ["Loja", "Rede", "Rede+"]) await expect(page.getByRole("heading", { name: plano, exact: true })).toBeAttached();
+  await expect(page.getByText("R$ 149")).toHaveCount(0); // sem preços
+  await expect(page.getByRole("link", { name: "Entrar em contato" }).first()).toHaveAttribute("href", /\/para-sua-adega\/contato\?plano=Loja/);
+});
+
+test("formulário de contato valida os campos e prepara o e-mail", async ({ page }) => {
+  await page.goto("/para-sua-adega/contato?plano=Rede");
+  await expect(page.locator("select[name=plano]")).toHaveValue("Rede");
+  await page.fill("input[name=nome]", "Ricardo Almeida");
+  await page.fill("input[name=email]", "ricardo@adega.com.br");
+  await page.fill("input[name=telefone]", "31 9");
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByText("Informe um telefone com DDD.")).toBeVisible();
+  await page.fill("input[name=telefone]", "(31) 98888-7777");
+  // sem serviço de e-mail configurado no teste, o formulário prepara o e-mail do visitante já preenchido
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByText("Quase lá!")).toBeVisible();
+  const href = await page.getByRole("link", { name: "Abrir meu e-mail" }).getAttribute("href");
+  expect(href).toContain("mailto:contato.mateusafonso@gmail.com");
+  expect(decodeURIComponent(href!)).toContain("Plano de interesse: Rede");
+});
