@@ -129,7 +129,7 @@ test("Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozi
 test("página comercial mostra a proposta, os passos do cliente e os planos", async ({ page }) => {
   await page.goto("/para-sua-adega");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("24 horas");
-  await expect(page.getByText("Pix com QR Code na hora")).toBeAttached();
+  await expect(page.getByAltText("Pix com QR Code na hora")).toBeAttached();
   for (const plano of ["Loja", "Rede", "Rede+"]) await expect(page.getByRole("heading", { name: plano, exact: true })).toBeAttached();
   await expect(page.getByText("R$ 149")).toHaveCount(0); // sem preços
   await expect(page.getByRole("link", { name: "Entrar em contato" }).first()).toHaveAttribute("href", /\/para-sua-adega\/contato\?plano=Loja/);

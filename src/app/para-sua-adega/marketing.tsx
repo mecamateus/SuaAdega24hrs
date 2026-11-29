@@ -1,41 +1,375 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowRight, BadgePercent, BarChart3, Bell, Building2, Check, ChevronDown, Clock, FileCheck2, Lock, MessageCircle, Monitor,
-  PackageCheck, QrCode, Receipt, ShieldCheck, Smartphone, Store, Tablet, Truck, Zap,
-} from "lucide-react";
+import Lenis from "lenis";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { ArrowDownRight, ArrowRight, Plus } from "lucide-react";
 
+/* ------------------------------------------------------------------ dados */
 
-/** Marca o elemento com data-visivel quando entra na tela (animações de entrada). */
-function useRevelar() {
+type Passo = { rotulo: string; titulo: string; texto: string; img: string; celular?: boolean; imgCelular?: string };
+
+/** O que aparece "dentro da tela", na ordem da rolagem. */
+const PASSOS: Passo[] = [
+  {
+    rotulo: "Loja online",
+    titulo: "Cada filial com a sua loja",
+    texto: "O cliente escolhe a filial mais perto e vê só o que tem no estoque dela. Com o seu nome, no seu endereço, sem marketplace no meio.",
+    img: "/marketing/site-home.webp",
+    imgCelular: "/marketing/loja-celular.webp",
+  },
+  {
+    rotulo: "Catálogo",
+    titulo: "Tudo o que a adega vende",
+    texto: "Cervejas, destilados, vinhos, energéticos, gelo, carvão e snacks. Foto em todos, gelada ou natural, ofertas com selo.",
+    img: "/marketing/site-cervejas.webp",
+  },
+  {
+    rotulo: "Pix",
+    titulo: "Pix com QR Code na hora",
+    texto: "Pix, cartão ou NuPay sem ninguém atender. O Pix tem prazo, e o pedido não pago devolve o estoque sozinho.",
+    img: "/marketing/pix-celular.webp",
+    celular: true,
+  },
+  {
+    rotulo: "WhatsApp",
+    titulo: "Pedido pago cai no WhatsApp",
+    texto: "O cliente envia o pedido pronto para o WhatsApp da filial: itens, total e o status “em preparação”.",
+    img: "/marketing/pago-celular.webp",
+    celular: true,
+  },
+  {
+    rotulo: "Matriz",
+    titulo: "A rede inteira numa tela",
+    texto: "Faturamento do dia, pedidos, reposições pendentes e alertas de todas as filiais, ao vivo.",
+    img: "/marketing/matriz.webp",
+  },
+  {
+    rotulo: "Relatórios",
+    titulo: "Saiba o que realmente vende",
+    texto: "Vendas por dia, os 10 produtos campeões, formas de pagamento, horário de pico e ranking das filiais.",
+    img: "/marketing/relatorios.webp",
+  },
+  {
+    rotulo: "Caixa",
+    titulo: "O caixa que não deixa fila",
+    texto: "Busca, código de barras e Pix, débito, crédito ou dinheiro. Vendeu no balcão, some do site na hora.",
+    img: "/marketing/pdv.webp",
+  },
+  {
+    rotulo: "Totem",
+    titulo: "Autoatendimento no balcão",
+    texto: "O cliente monta o próprio pedido no tablet da loja. O mesmo estoque, a mesma operação.",
+    img: "/marketing/totem.webp",
+  },
+];
+
+const DORES = [
+  ["Pedido perdido no WhatsApp", "Cliente pergunta preço, manda endereço, some. Às 2h da manhã ninguém viu."],
+  ["Vendeu o que não tinha", "Site, balcão e WhatsApp vendem do mesmo estoque sem saber um do outro."],
+  ["Filial compra sem você saber", "Faltou cerveja, compraram na esquina. Por quanto? De quem? Cadê a nota?"],
+  ["Promoção que não acaba", "O lote da oferta acabou faz tempo e a loja continua vendendo abaixo do preço."],
+  ["Refém de marketplace", "Comissão em cada pedido e o cliente é deles, não seu."],
+];
+
+const PILHA: [string, string[]][] = [
+  ["Loja online", ["Uma loja por filial", "Carrinho por filial", "Gelada ou natural", "Busca", "Ofertas com selo", "App instalável", "Verificação 18+"]],
+  ["Pagamentos", ["Pix com QR Code", "Cartão", "NuPay", "Pix com prazo", "Estoque devolvido se não pagar", "Pedido no WhatsApp"]],
+  ["Estoque", ["Saldo por filial", "Histórico de movimentações", "Alertas de estoque baixo", "Sem venda fantasma", "Compra local com nota fiscal"]],
+  ["Matriz e filiais", ["Visão da rede inteira", "Reposição total ou parcial", "Catálogo único", "Incluir em todas as filiais", "Promoção por lote e prazo"]],
+  ["Balcão", ["Caixa (PDV)", "Código de barras", "Pix, débito, crédito, dinheiro", "Totem de autoatendimento"]],
+  ["Gestão", ["Relatórios de vendas", "Top 10 produtos", "Ranking de filiais", "Horário de pico", "Exporta para planilha", "Equipe com papéis"]],
+  ["Segurança", ["Cada filial no seu quadrado", "Preço calculado pelo sistema", "Pagamento confirmado pelo servidor", "Servidores no Brasil"]],
+];
+
+const PLANOS = [
+  { nome: "Loja", para: "Uma adega", itens: ["1 loja com loja online", "Pix, cartão e NuPay", "Pedido no WhatsApp", "Caixa (PDV) e totem", "Estoque e relatórios"] },
+  { nome: "Rede", para: "Matriz + até 5 filiais", destaque: true, itens: ["Tudo do plano Loja", "Matriz com visão da rede", "Reposição entre lojas", "Compras com nota fiscal", "Promoções e ranking"] },
+  { nome: "Rede+", para: "Redes maiores", itens: ["Tudo do plano Rede", "Filiais ilimitadas", "Domínio próprio", "Emissão de NFC-e", "Suporte prioritário"] },
+];
+
+const PERGUNTAS = [
+  ["Preciso instalar alguma coisa?", "Não. Funciona no navegador do computador, do tablet e do celular, e o cliente pode instalar a loja como app na tela inicial."],
+  ["Cada filial vê os dados das outras?", "Não. Cada filial enxerga só o próprio estoque, pedidos e equipe. Só a matriz vê a rede inteira, e essa regra fica no banco de dados, não só na tela."],
+  ["Como o dinheiro do Pix chega até mim?", "O pagamento cai na conta da sua empresa, pelo gateway que você escolher. O sistema confirma o pagamento e libera o pedido."],
+  ["Preciso de marketplace?", "Não. A loja é sua, com o seu nome. Sem comissão por pedido e com o contato do cliente na sua mão."],
+  ["Consigo controlar promoções?", "Sim. Você define o preço, quantas unidades entram na oferta e até quando. Acabou o lote ou o prazo, a promoção sai sozinha."],
+];
+
+/* ------------------------------------------------------------------ utilidades */
+
+const limitar = (x: number) => Math.min(1, Math.max(0, x));
+const faixa = (a: number, b: number, x: number) => limitar((x - a) / (b - a));
+const suave = (t: number) => t * t * (3 - 2 * t);
+
+function useMovimentoReduzido() {
+  const [r, setR] = useState(false);
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>("[data-revelar]");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência do sistema lida uma vez
+    setR(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  return r;
+}
+
+/** Elementos com data-entra aparecem ao entrar na tela. */
+function useEntrar() {
+  useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && (e.target.setAttribute("data-visivel", ""), io.unobserve(e.target))),
-      { threshold: 0.15 },
+      { threshold: 0.12 },
     );
-    els.forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-entra]").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 }
 
-/** Qual passo de uma seção "presa" está no meio da tela. */
-function usePassoAtivo(qtd: number) {
-  const refs = useRef<(HTMLDivElement | null)[]>([]);
-  const [ativo, setAtivo] = useState(0);
+/** Progresso (0 a 1) de uma seção alta enquanto ela passa presa na tela. */
+function useProgresso(ref: RefObject<HTMLElement | null>) {
+  const [p, setP] = useState(0);
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setAtivo(Number((e.target as HTMLElement).dataset.passo))),
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    refs.current.slice(0, qtd).forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
-  }, [qtd]);
-  return { refs, ativo };
+    let id = 0;
+    const medir = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      setP(total > 0 ? limitar(-r.top / total) : 0);
+    };
+    const rolar = () => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(medir);
+    };
+    rolar();
+    window.addEventListener("scroll", rolar, { passive: true });
+    window.addEventListener("resize", rolar);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener("scroll", rolar);
+      window.removeEventListener("resize", rolar);
+    };
+  }, [ref]);
+  return p;
 }
 
-function Contador({ ate, sufixo = "", prefixo = "" }: { ate: number; sufixo?: string; prefixo?: string }) {
+function Relogio() {
+  const [agora, setAgora] = useState("");
+  useEffect(() => {
+    const f = () => setAgora(new Date().toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo" }).replace(/:/g, " : "));
+    const id = setInterval(f, 1000);
+    const t = setTimeout(f, 0);
+    return () => {
+      clearInterval(id);
+      clearTimeout(t);
+    };
+  }, []);
+  return <span>{agora || "-- : -- : --"}</span>;
+}
+
+/* ------------------------------------------------------------------ peças */
+
+/** Abertura: relógio corre de 00:00 a 24:00 e a página "abre". */
+function Abertura() {
+  const [m, setM] = useState(0);
+  const [saiu, setSaiu] = useState(false);
+  useEffect(() => {
+    const t0 = performance.now();
+    let id = 0;
+    const passo = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1400);
+      setM(Math.round(1440 * (1 - Math.pow(1 - k, 2.4))));
+      if (k < 1) id = requestAnimationFrame(passo);
+      else setTimeout(() => setSaiu(true), 220);
+    };
+    id = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return (
+    <div className={`abertura fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#0a0b0d] ${saiu ? "abertura-sai" : ""}`} aria-hidden>
+      <div className="mono text-xs text-white/40">[ abrindo a adega ]</div>
+      <div className="mono mt-3 text-6xl tabular-nums text-white sm:text-8xl">
+        {String(Math.floor(m / 60)).padStart(2, "0")}:{String(m % 60).padStart(2, "0")}
+      </div>
+      <div className="mt-6 h-px w-48 overflow-hidden bg-white/10">
+        <div className="h-full bg-marca" style={{ width: `${(m / 1440) * 100}%` }} />
+      </div>
+    </div>
+  );
+}
+
+/** Moldura fixa: logo, navegação, relógio ao vivo, legenda e progresso da rolagem. */
+function Moldura() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const f = () => setP(limitar(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)));
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  return (
+    <>
+      <span className="canto left-3 top-3 border-l border-t" />
+      <span className="canto right-3 top-3 border-r border-t" />
+      <span className="canto bottom-3 left-3 border-b border-l" />
+      <span className="canto bottom-3 right-3 border-b border-r" />
+      <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-5 mix-blend-difference sm:px-8">
+        <Link href="/para-sua-adega" className="flex items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center border border-white/60 text-[11px] font-bold">24</span>
+          <span className="mono hidden text-xs sm:inline">SuaAdega24hrs</span>
+        </Link>
+        <nav className="mono hidden gap-7 text-xs md:flex">
+          <a href="#tela" className="hover:opacity-60">Sistema</a>
+          <a href="#pilha" className="hover:opacity-60">Recursos</a>
+          <a href="#planos" className="hover:opacity-60">Planos</a>
+          <Link href="/para-sua-adega/contato" className="hover:opacity-60">Contato +</Link>
+        </nav>
+        <div className="mono flex items-center gap-2 text-xs">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#4ade80]" />
+          [ <Relogio /> ]
+        </div>
+      </header>
+      <footer className="mono pointer-events-none fixed inset-x-0 bottom-0 z-50 hidden items-end justify-between px-8 py-5 text-[11px] text-white/60 mix-blend-difference md:flex">
+        <span>Gestão e vendas · redes de adegas 24h</span>
+        <span>Belo Horizonte · BR</span>
+        <span className="flex items-center gap-3">
+          <span className="relative h-px w-24 bg-white/20">
+            <span className="absolute inset-y-0 left-0 bg-white" style={{ width: `${p * 100}%` }} />
+          </span>
+          {String(Math.round(p * 100)).padStart(3, "0")}%
+        </span>
+      </footer>
+    </>
+  );
+}
+
+/** Título que entra letra por letra, escondido por uma máscara. */
+function Letras({ texto, atraso = 0 }: { texto: string; atraso?: number }) {
+  return (
+    <span className="inline-block overflow-hidden pb-[0.06em] align-bottom">
+      {texto.split("").map((c, i) => (
+        <span key={i} className="letra" style={{ animationDelay: `${atraso + i * 0.035}s` }}>
+          {c === " " ? " " : c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Tela({ passo, visivel }: { passo: Passo; visivel: boolean }) {
+  return (
+    <div className={`absolute inset-0 transition-all duration-700 ease-out ${visivel ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}>
+      {passo.celular ? (
+        <div className="flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#2a1f0b_0%,#0a0b0d_70%)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={passo.img} alt={passo.titulo} className="h-[86%] rounded-[2rem] border-[8px] border-stone-800 shadow-2xl shadow-black" />
+        </div>
+      ) : (
+        <picture>
+          {passo.imgCelular && <source media="(max-width: 767px)" srcSet={passo.imgCelular} />}
+          <img src={passo.img} alt={passo.titulo} className="h-full w-full object-cover object-left-top" />
+        </picture>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Herói + "através da tela": um monitor pequeno atrás do título cresce até ocupar a tela inteira;
+ * lá dentro passam a loja, o Pix, o WhatsApp, a matriz, os relatórios e o caixa.
+ */
+function AtravesDaTela({ reduzido }: { reduzido: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const p = useProgresso(ref);
+  const entrada = suave(faixa(0.02, 0.2, p)); // monitor cresce
+  const tituloSai = faixa(0.0, 0.07, p);
+  const palavras = faixa(0.09, 0.17, p) * (1 - faixa(0.21, 0.25, p));
+  const passos = faixa(0.24, 0.97, p);
+  const ativo = Math.min(PASSOS.length - 1, Math.floor(passos * PASSOS.length));
+  const passo = PASSOS[ativo];
+
+  // monitor: de uma tela pequena com moldura até a tela inteira
+  const escala = 0.38 + 0.62 * entrada;
+  const raio = 18 * (1 - entrada);
+  const borda = 14 * (1 - entrada);
+
+  return (
+    <section ref={ref} id="tela" className="relative" style={{ height: reduzido ? "auto" : `${(PASSOS.length + 3) * 100}vh` }}>
+      <div className={`${reduzido ? "relative" : "sticky top-0"} h-dvh overflow-hidden`}>
+        {/* brilho atrás do monitor */}
+        <div
+          className="absolute left-1/2 top-[62%] h-[70vh] w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.22),transparent_65%)] blur-2xl"
+          style={{ opacity: 1 - entrada }}
+        />
+
+        {/* monitor */}
+        <div
+          className="absolute inset-0 flex items-center justify-center"
+          style={{ transform: `translateY(${(1 - entrada) * 14}vh) scale(${escala})`, transformOrigin: "50% 50%" }}
+        >
+          <div
+            className="varredura relative h-full w-full overflow-hidden bg-black"
+            style={{ borderRadius: raio, outline: `${borda}px solid #1b1c1f`, boxShadow: `0 0 ${80 * (1 - entrada)}px rgba(0,0,0,.9)` }}
+          >
+            {PASSOS.map((ps, i) => (
+              <Tela key={ps.img} passo={ps} visivel={i === (entrada < 1 ? 0 : ativo)} />
+            ))}
+            {/* escurece a tela enquanto o título está na frente */}
+            <div className="absolute inset-0 bg-[#0a0b0d]" style={{ opacity: 0.72 * (1 - entrada) }} />
+            <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black via-black/70 to-transparent" style={{ opacity: entrada }} />
+          </div>
+        </div>
+
+        {/* título do herói */}
+        <div
+          className="pointer-events-none absolute inset-0 flex flex-col justify-center px-6 sm:px-10"
+          style={{ opacity: 1 - tituloSai, transform: `translateY(${-tituloSai * 12}vh)` }}
+        >
+          <div className="mono text-xs text-marca">[ Feito para quem quer faturar enquanto dorme ]</div>
+          <h1 className="cartaz mt-5 whitespace-nowrap text-[10.8vw] text-white">
+            <Letras texto="SuaAdega" atraso={1.7} />
+            <br />
+            <span className="text-marca">
+              <Letras texto="24 horas" atraso={2.0} />
+            </span>
+          </h1>
+          <div className="mt-8 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <p className="max-w-md text-base text-white/75 sm:text-lg">
+              O sistema é <strong className="text-white">seu</strong>, sem depender de marketplaces. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
+            </p>
+            <div className="mono flex items-center gap-2 text-xs text-white/60">
+              Role para entrar <ArrowDownRight className="h-4 w-4" />
+            </div>
+          </div>
+        </div>
+
+        {/* "através da tela" */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-center px-6 sm:px-10" style={{ opacity: palavras }}>
+          <div className="cartaz whitespace-nowrap text-[12vw] text-white" style={{ transform: `translateX(${(1 - palavras) * -20}vw)` }}>
+            Através
+          </div>
+          <div className="cartaz self-end whitespace-nowrap text-[12vw] text-marca" style={{ transform: `translateX(${(1 - palavras) * 20}vw)` }}>
+            da tela
+          </div>
+        </div>
+
+        {/* legenda de cada passo, dentro da tela */}
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-16 sm:px-10 md:pb-20" style={{ opacity: faixa(0.22, 0.26, p) }}>
+          <div className="mono text-xs text-marca">
+            [ {String(ativo + 1).padStart(2, "0")} / {String(PASSOS.length).padStart(2, "0")} ] {passo.rotulo}
+          </div>
+          <h2 key={ativo} className="cartaz-estreito mt-3 text-5xl text-white sm:text-7xl">
+            {passo.titulo}
+          </h2>
+          <p className="mt-3 max-w-xl text-sm text-white/75 sm:text-base">{passo.texto}</p>
+          <div className="mt-6 flex gap-1.5">
+            {PASSOS.map((_, i) => (
+              <span key={i} className={`h-0.5 flex-1 ${i <= ativo ? "bg-marca" : "bg-white/15"}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contador({ ate, sufixo = "" }: { ate: number; sufixo?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -45,613 +379,149 @@ function Contador({ ate, sufixo = "", prefixo = "" }: { ate: number; sufixo?: st
       if (!e.isIntersecting) return;
       io.disconnect();
       const t0 = performance.now();
-      const passo = (t: number) => {
+      const f = (t: number) => {
         const k = Math.min(1, (t - t0) / 1400);
         setV(Math.round(ate * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(passo);
+        if (k < 1) requestAnimationFrame(f);
       };
-      requestAnimationFrame(passo);
+      requestAnimationFrame(f);
     });
     io.observe(el);
     return () => io.disconnect();
   }, [ate]);
   return (
     <span ref={ref}>
-      {prefixo}
       {v}
       {sufixo}
     </span>
   );
 }
 
-/** Abertura: relógio corre de 00:00 a 24:00 e a cortina sobe revelando a página. */
-function Abertura() {
-  const [h, setH] = useState(0);
-  const [saiu, setSaiu] = useState(false);
-  useEffect(() => {
-    const t0 = performance.now();
-    let id = 0;
-    const passo = (t: number) => {
-      const k = Math.min(1, (t - t0) / 1300);
-      setH(Math.round(1440 * (1 - Math.pow(1 - k, 2.2))));
-      if (k < 1) id = requestAnimationFrame(passo);
-      else setTimeout(() => setSaiu(true), 250);
-    };
-    id = requestAnimationFrame(passo);
-    return () => cancelAnimationFrame(id);
-  }, []);
-  const hh = String(Math.floor(h / 60)).padStart(2, "0");
-  const mm = String(h % 60).padStart(2, "0");
-  return (
-    <div className={`abertura fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050404] ${saiu ? "abertura-sai" : ""}`} aria-hidden>
-      <div className="font-mono text-[18vw] font-bold leading-none tracking-tighter text-marca tabular-nums sm:text-[11rem]">
-        {hh}:{mm}
-      </div>
-      <div className="mt-4 text-xs uppercase tracking-[0.5em] text-suave">aberto o dia inteiro</div>
-    </div>
-  );
+function Rotulo({ children }: { children: ReactNode }) {
+  return <div className="mono text-xs text-white/50">[ {children} ]</div>;
 }
 
-/** Luz que segue o mouse (só no computador). */
-function Holofote() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const mover = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !ref.current) return;
-      ref.current.style.setProperty("--x", `${e.clientX}px`);
-      ref.current.style.setProperty("--y", `${e.clientY}px`);
-      ref.current.style.opacity = "1";
-    };
-    window.addEventListener("pointermove", mover);
-    return () => window.removeEventListener("pointermove", mover);
-  }, []);
-  return <div ref={ref} className="holofote pointer-events-none fixed inset-0 z-[1] opacity-0 transition-opacity duration-700" aria-hidden />;
-}
-
-/** Moldura de celular com barra de status: a tela fica abaixo do recorte, sem sobrepor o conteúdo. */
-function Aparelho({ children }: { children: ReactNode }) {
-  return (
-    <div className="w-[300px] rounded-[2.9rem] bg-gradient-to-b from-stone-700 to-stone-900 p-[3px] shadow-2xl shadow-black/70">
-      <div className="overflow-hidden rounded-[2.75rem] bg-black p-[9px]">
-        <div className="relative overflow-hidden rounded-[2.2rem] bg-[#0a0908]">
-          <div className="relative z-10 flex h-8 items-center justify-between px-6 text-[10px] font-semibold text-white/80">
-            <span>02:14</span>
-            <span className="absolute left-1/2 top-1.5 h-5 w-20 -translate-x-1/2 rounded-full bg-black" />
-            <span>5G ▮</span>
-          </div>
-          <div className="relative aspect-[390/844]">{children}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Telas do sistema logo abaixo do título: começam inclinadas e "deitam" na tela conforme a rolagem. */
-function TelasHeroi({ reduzido }: { reduzido: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (reduzido) return;
-    let id = 0;
-    const atualizar = () => {
-      const el = ref.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      // 0 quando o topo das telas está no pé da tela, 1 quando chega a 15% do topo
-      const k = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.85)));
-      const e = 1 - Math.pow(1 - k, 3);
-      el.style.transform = `rotateX(${(1 - e) * 32}deg) scale(${0.86 + 0.14 * e}) translateY(${(1 - e) * 40}px)`;
-      el.style.opacity = String(0.35 + 0.65 * e);
-    };
-    const rolar = () => {
-      cancelAnimationFrame(id);
-      id = requestAnimationFrame(atualizar);
-    };
-    atualizar();
-    window.addEventListener("scroll", rolar, { passive: true });
-    window.addEventListener("resize", rolar);
-    return () => {
-      window.removeEventListener("scroll", rolar);
-      window.removeEventListener("resize", rolar);
-    };
-  }, [reduzido]);
-
-  return (
-    <div className="relative z-10 mx-auto max-w-6xl px-6 [perspective:1800px]">
-      <div ref={ref} className="relative origin-top will-change-transform" style={{ transformStyle: "preserve-3d" }}>
-        <div className="absolute -inset-x-10 -top-10 bottom-10 rounded-[3rem] bg-gradient-to-b from-marca/25 via-orange-600/10 to-transparent blur-3xl" />
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
-          <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-            <span className="h-3 w-3 rounded-full bg-red-500/70" />
-            <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-            <span className="h-3 w-3 rounded-full bg-green-500/70" />
-            <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-xs text-suave">app.suaadega24hrs.com.br/matriz</span>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marketing/matriz.webp" alt="Painel da matriz com a visão da rede" className="block w-full" />
-        </div>
-        <div className="absolute -bottom-10 -right-2 hidden w-[23%] rounded-[2rem] border-[7px] border-stone-800 bg-black shadow-2xl shadow-black/80 sm:block lg:-right-10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/marketing/loja-celular.webp" alt="Loja online no celular" className="block w-full rounded-[1.5rem]" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Loja online no computador: as abas trocam sozinhas mostrando as categorias; dá para clicar. */
-function VitrineLoja() {
-  const [ativo, setAtivo] = useState(0);
-  const [pausado, setPausado] = useState(false);
-  useEffect(() => {
-    if (pausado) return;
-    const id = setInterval(() => setAtivo((a) => (a + 1) % VITRINE.length), 2600);
-    return () => clearInterval(id);
-  }, [pausado]);
-  return (
-    <div onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)}>
-      <div className="mb-4 flex flex-wrap gap-2">
-        {VITRINE.map((v, i) => (
-          <button
-            key={v.rotulo}
-            type="button"
-            onClick={() => setAtivo(i)}
-            className={`relative overflow-hidden rounded-full px-4 py-2 text-sm transition ${i === ativo ? "bg-marca font-semibold text-black" : "border border-white/10 text-white/70 hover:text-white"}`}
-          >
-            {v.rotulo}
-            {i === ativo && !pausado && <span key={ativo} className="aba-progresso absolute bottom-0 left-0 h-0.5 bg-black/40" />}
-          </button>
-        ))}
-      </div>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
-        <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-          <span className="h-3 w-3 rounded-full bg-red-500/70" />
-          <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-          <span className="h-3 w-3 rounded-full bg-green-500/70" />
-          <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-xs text-suave">suaadega.com.br/{VITRINE[ativo].rotulo === "Início" ? "" : VITRINE[ativo].rotulo.toLowerCase().replace(/ /g, "-")}</span>
-        </div>
-        <div className="relative aspect-[1440/900]">
-          {VITRINE.map((v, i) => (
-            <Celular key={v.img} src={v.img} alt={`Loja online: ${v.rotulo}`} ativo={i === ativo} />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Celular({ src, alt, ativo }: { src: string; alt: string; ativo: boolean }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      alt={alt}
-      className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ${ativo ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"}`}
-    />
-  );
-}
-
-const PASSOS_CLIENTE = [
-  {
-    img: "/marketing/loja-celular.webp",
-    icone: <Store />,
-    titulo: "Cada filial com a sua loja online",
-    texto: "O cliente escolhe a filial mais perto e vê só o que tem no estoque dela: cerveja gelada ou natural, gelo, carvão, destilados e ofertas do dia.",
-  },
-  {
-    img: "/marketing/pix-celular.webp",
-    icone: <QrCode />,
-    titulo: "Pix com QR Code na hora",
-    texto: "Pagamento por Pix, cartão ou NuPay sem ninguém atender. O Pix tem prazo, e o pedido não pago devolve o estoque sozinho.",
-  },
-  {
-    img: "/marketing/pago-celular.webp",
-    icone: <MessageCircle />,
-    titulo: "Pedido pago cai no WhatsApp da loja",
-    texto: "Com um toque, o cliente envia o pedido pronto para o WhatsApp da filial: itens, total e o status “em preparação”. Nada de pedido perdido em conversa.",
-  },
-];
-
-const PASSOS_GESTAO = [
-  { img: "/marketing/matriz.webp", titulo: "A rede inteira numa tela", texto: "Faturamento do dia, pedidos em andamento, reposições pendentes e alertas de todas as filiais, atualizados ao vivo." },
-  { img: "/marketing/relatorios.webp", titulo: "Saiba o que realmente vende", texto: "Vendas por dia, os 10 produtos campeões, formas de pagamento, horário de pico e o ranking das filiais. Exporta para planilha." },
-  { img: "/marketing/reposicao.webp", titulo: "Reposição sem mensagem perdida", texto: "A filial pede, a matriz aprova e envia (total ou parcial), e o estoque das duas pontas se ajusta no recebimento." },
-  { img: "/marketing/compras.webp", titulo: "Compra local só entra com nota", texto: "Faltou produto e a filial comprou no atacado? Só dá entrada com a foto da nota fiscal, e a matriz vê tudo." },
-  { img: "/marketing/estoque.webp", titulo: "Estoque que não erra", texto: "Site, app, balcão e totem vendem do mesmo estoque. Duas vendas do último item ao mesmo tempo? Só uma passa." },
-];
-
-const VITRINE = [
-  { rotulo: "Início", img: "/marketing/site-home.webp" },
-  { rotulo: "Cervejas", img: "/marketing/site-cervejas.webp" },
-  { rotulo: "Destilados", img: "/marketing/site-destilados.webp" },
-  { rotulo: "Vinhos", img: "/marketing/site-vinhos.webp" },
-  { rotulo: "Energéticos", img: "/marketing/site-energeticos.webp" },
-  { rotulo: "Gelo e carvão", img: "/marketing/site-gelo-carvao-agua.webp" },
-  { rotulo: "Snacks", img: "/marketing/site-snacks-chocolates.webp" },
-  { rotulo: "Produto", img: "/marketing/site-produto.webp" },
-];
-
-const RECURSOS = [
-  [Store, "Loja online por filial"],
-  [QrCode, "Pix, cartão e NuPay"],
-  [MessageCircle, "Pedido no WhatsApp"],
-  [PackageCheck, "Estoque por filial"],
-  [Truck, "Reposição da matriz"],
-  [FileCheck2, "Compra com nota fiscal"],
-  [BadgePercent, "Promoção por lote"],
-  [Receipt, "Caixa (PDV) e totem"],
-  [BarChart3, "Relatórios e ranking"],
-  [Bell, "Alertas de estoque"],
-  [Building2, "Matriz e filiais"],
-  [Smartphone, "App instalável"],
-] as const;
-
-const PLANOS = [
-  {
-    nome: "Loja",
-    para: "Uma adega",
-    itens: ["1 loja com loja online própria", "Pix, cartão e NuPay", "Pedido no WhatsApp", "Caixa (PDV) e totem", "Estoque com histórico", "Relatórios de vendas"],
-  },
-  {
-    nome: "Rede",
-    para: "Matriz + até 5 filiais",
-    destaque: true,
-    itens: ["Tudo do plano Loja", "Matriz com visão da rede", "Reposição entre matriz e filiais", "Compras locais com nota fiscal", "Promoções por lote e prazo", "Ranking de filiais e produtos"],
-  },
-  {
-    nome: "Rede+",
-    para: "Redes maiores",
-    itens: ["Tudo do plano Rede", "Filiais ilimitadas", "Domínio próprio", "Emissão de NFC-e", "Integração com marketplaces", "Suporte prioritário"],
-  },
-];
-
-const PERGUNTAS = [
-  ["Preciso instalar alguma coisa?", "Não. Funciona no navegador do computador, do tablet e do celular, e o cliente pode instalar a loja como app na tela inicial."],
-  ["Cada filial vê os dados das outras?", "Não. Cada filial enxerga só o próprio estoque, pedidos e equipe. Só a matriz vê a rede inteira, e essa regra fica no banco de dados, não só na tela."],
-  ["Como o dinheiro do Pix chega até mim?", "O pagamento cai na conta da sua empresa, pelo gateway que você escolher. O sistema confirma o pagamento e libera o pedido."],
-  ["E se acabar a internet da loja?", "O caixa funciona no navegador e volta a sincronizar quando a conexão retorna (recurso em implantação para o go-live)."],
-  ["Consigo controlar promoções?", "Sim. Você define o preço, quantas unidades entram na oferta e até quando. Acabou o lote ou o prazo, a promoção sai sozinha."],
-];
-
-function Secao({ id, children, className = "" }: { id?: string; children: ReactNode; className?: string }) {
-  return (
-    <section id={id} className={`relative z-10 mx-auto max-w-6xl px-6 ${className}`}>
-      {children}
-    </section>
-  );
-}
-
-function Titulo({ k, t, d }: { k: string; t: ReactNode; d?: string }) {
-  return (
-    <div data-revelar className="revelar max-w-2xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-marca">{k}</p>
-      <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{t}</h2>
-      {d && <p className="mt-5 text-lg text-suave">{d}</p>}
-    </div>
-  );
-}
+/* ------------------------------------------------------------------ página */
 
 export function Marketing() {
-  useRevelar();
-  const cliente = usePassoAtivo(PASSOS_CLIENTE.length);
-  const gestao = usePassoAtivo(PASSOS_GESTAO.length);
-  const [reduzido, setReduzido] = useState(false);
+  const reduzido = useMovimentoReduzido();
+  useEntrar();
+
+  // rolagem macia, como nos sites de agência
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- preferência do sistema lida uma vez
-    setReduzido(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    let id = 0;
+    const loop = (t: number) => {
+      lenis.raf(t);
+      id = requestAnimationFrame(loop);
+    };
+    id = requestAnimationFrame(loop);
+    // âncoras do menu também deslizam
+    const clique = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
+      if (!a) return;
+      e.preventDefault();
+      lenis.scrollTo(a.getAttribute("href")!, { offset: -40 });
+    };
+    document.addEventListener("click", clique);
+    return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener("click", clique);
+      lenis.destroy();
+    };
   }, []);
 
   return (
-    <main className="relative overflow-x-clip">
-      <div className="ambiente" aria-hidden>
-        <span />
-      </div>
+    <main className="relative overflow-x-clip text-white">
       {!reduzido && <Abertura />}
-      <Holofote />
+      <div className="grao" aria-hidden />
+      <Moldura />
 
-      {/* topo */}
-      <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-xl" />
-          <span className="font-display text-lg font-semibold">SuaAdega24hrs</span>
-        </div>
-        <Link href="/para-sua-adega/contato" className="rounded-full border border-marca/40 px-4 py-1.5 text-sm text-marca sm:hidden">
-          Contato
-        </Link>
-        <div className="hidden gap-6 text-sm text-suave sm:flex">
-          <a href="#cliente" className="hover:text-white">Loja online</a>
-          <a href="#gestao" className="hover:text-white">Gestão</a>
-          <a href="#planos" className="hover:text-white">Planos</a>
-          <Link href="/para-sua-adega/contato" className="text-marca hover:text-amber-300">Contato</Link>
-        </div>
-      </nav>
-
-      {/* herói: o carrossel 3D gira atrás do título */}
-      <Secao className="flex min-h-[82dvh] flex-col items-center justify-center pb-16 pt-10 text-center">
-        <span className="heroi-entra inline-flex items-center gap-2 rounded-full border border-marca/30 bg-black/40 px-3 py-1 text-xs font-medium text-marca backdrop-blur" style={{ animationDelay: "1.7s" }}>
-          <Clock className="h-3.5 w-3.5" /> Feito para quem quer faturar enquanto dorme
-        </span>
-        <h1 className="titulo-heroi mt-6 font-display text-[13vw] font-bold uppercase leading-[0.86] tracking-[-0.04em] sm:text-[9vw] lg:text-[8.5rem]">
-          {["Sua", "adega", "vende"].map((p, i) => (
-            <span key={p} className="heroi-palavra mr-[0.22em]" style={{ animationDelay: `${1.75 + i * 0.08}s` }}>
-              {p}
-            </span>
-          ))}
-          <span className="heroi-palavra block bg-gradient-to-r from-amber-200 via-marca to-orange-500 bg-clip-text text-transparent" style={{ animationDelay: "2s" }}>
-            24 horas.
-          </span>
-        </h1>
-        <p className="heroi-entra mt-6 max-w-xl text-lg text-white/80 sm:text-xl" style={{ animationDelay: "2.25s" }}>
-          O sistema é <strong className="text-white">seu</strong>, sem depender de marketplaces. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
-        </p>
-      </Secao>
-
-      <TelasHeroi reduzido={reduzido} />
+      <AtravesDaTela reduzido={reduzido} />
 
       {/* números */}
-      <Secao className="pt-32">
-        <div data-revelar className="revelar vidro grid grid-cols-2 gap-px overflow-hidden rounded-[2rem] lg:grid-cols-4">
+      <section className="relative border-y border-white/10">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-2 divide-white/10 md:grid-cols-4 md:divide-x">
           {[
-            [<Contador key="a" ate={24} sufixo="h" />, "vendendo, todo dia"],
-            [<Contador key="b" ate={3} />, "acessos: cliente, filial e matriz"],
-            [<Contador key="c" ate={0} />, "vendas de produto que acabou"],
-            [<Contador key="d" ate={100} sufixo="%" />, "das compras locais com nota"],
+            [<Contador key="a" ate={24} sufixo="h" />, "Vendendo todo dia"],
+            [<Contador key="b" ate={0} sufixo="%" />, "De comissão para marketplace"],
+            [<Contador key="c" ate={0} />, "Vendas de produto que acabou"],
+            [<Contador key="d" ate={100} sufixo="%" />, "Das compras locais com nota"],
           ].map(([n, t], i) => (
-            <div key={i} className="px-6 py-8 text-center">
-              <div className="font-display text-5xl font-semibold text-marca">{n}</div>
-              <div className="mt-2 text-sm text-suave">{t}</div>
+            <div key={i} data-entra className="entra px-6 py-12 sm:px-10" style={{ transitionDelay: `${i * 80}ms` }}>
+              <div className="cartaz text-6xl text-white sm:text-7xl">{n}</div>
+              <div className="mono mt-4 text-xs text-white/55">{t}</div>
             </div>
           ))}
         </div>
-      </Secao>
+      </section>
 
-      {/* a dor */}
-      <Secao id="dor" className="pt-36">
-        <Titulo k="Hoje" t={<>Do jeito que está, <span className="text-suave">o dinheiro escapa.</span></>} />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Pedido perdido no WhatsApp", "Cliente pergunta preço, manda endereço, some. Às 2h da manhã ninguém viu."],
-            ["Vendeu o que não tinha", "O site, o balcão e o WhatsApp vendem do mesmo estoque sem saber um do outro."],
-            ["Filial compra sem você saber", "Faltou cerveja, compraram na esquina. Por quanto? De quem? Cadê a nota?"],
-            ["Promoção que não acaba", "O lote da oferta acabou faz tempo, e a loja continua vendendo abaixo do preço."],
-          ].map(([t, d], i) => (
-            <div key={t} data-revelar className="revelar vidro rounded-3xl p-6" style={{ transitionDelay: `${i * 90}ms` }}>
-              <div className="font-display text-3xl font-semibold text-rose-300/80">0{i + 1}</div>
-              <h3 className="mt-3 font-semibold">{t}</h3>
-              <p className="mt-2 text-sm text-suave">{d}</p>
+      {/* dores */}
+      <section className="mx-auto max-w-[1400px] px-6 pt-36 sm:px-10">
+        <Rotulo>O problema</Rotulo>
+        <h2 data-entra className="entra cartaz mt-6 text-[11vw] text-white lg:text-[9rem]">
+          O dinheiro <span className="text-white/30">escapa.</span>
+        </h2>
+        <div className="mt-16 border-t border-white/10">
+          {DORES.map(([t, d], i) => (
+            <div key={t} data-entra className="entra group grid gap-3 border-b border-white/10 py-8 md:grid-cols-[120px_1fr_1fr] md:items-baseline" style={{ transitionDelay: `${i * 60}ms` }}>
+              <span className="mono text-xs text-marca">[ {String(i + 1).padStart(2, "0")} ]</span>
+              <h3 className="cartaz-estreito text-4xl text-white transition group-hover:translate-x-2 sm:text-5xl">{t}</h3>
+              <p className="text-white/60 md:text-lg">{d}</p>
             </div>
           ))}
         </div>
-      </Secao>
+      </section>
 
-      {/* cliente: celular preso + passos */}
-      <Secao id="cliente" className="pt-40">
-        <Titulo k="Para o seu cliente" t={<>Pedir é tão fácil <span className="text-marca">quanto abrir a geladeira.</span></>} />
-        <div className="mt-16 grid gap-10 lg:grid-cols-[400px_1fr] lg:gap-16">
-          <div className="hidden lg:block">
-            <div className="sticky top-[calc(50vh-330px)] flex justify-center">
-              <Aparelho>
-                {PASSOS_CLIENTE.map((p, i) => (
-                  <Celular key={p.img} src={p.img} alt={p.titulo} ativo={i === cliente.ativo} />
+      {/* recursos em pilha, com etiquetas */}
+      <section id="pilha" className="mx-auto max-w-[1400px] px-6 pt-40 sm:px-10">
+        <Rotulo>Tudo incluso</Rotulo>
+        <h2 data-entra className="entra cartaz mt-6 text-[11vw] text-white lg:text-[9rem]">
+          Um sistema. <span className="text-marca">Sem remendo.</span>
+        </h2>
+        <div className="mt-16">
+          {PILHA.map(([titulo, itens], i) => (
+            <div key={titulo} data-entra className="entra grid gap-4 border-t border-white/10 py-7 lg:grid-cols-[minmax(0,420px)_1fr] lg:items-center" style={{ transitionDelay: `${i * 50}ms` }}>
+              <h3 className="cartaz text-4xl text-white sm:text-5xl">{titulo}</h3>
+              <div className="flex flex-wrap gap-2">
+                {itens.map((x) => (
+                  <span key={x} className="etiqueta">
+                    {x}
+                  </span>
                 ))}
-              </Aparelho>
-            </div>
-          </div>
-          <div>
-            {PASSOS_CLIENTE.map((p, i) => (
-              <div
-                key={p.titulo}
-                data-passo={i}
-                ref={(el) => void (cliente.refs.current[i] = el)}
-                className={`flex flex-col justify-center py-10 transition-opacity duration-500 lg:min-h-[70vh] lg:py-0 ${i === cliente.ativo ? "opacity-100" : "lg:opacity-30"}`}
-              >
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-marca/15 text-marca [&>svg]:h-6 [&>svg]:w-6">{p.icone}</div>
-                <h3 className="mt-5 font-display text-3xl font-semibold sm:text-4xl">{p.titulo}</h3>
-                <p className="mt-4 max-w-md text-lg text-suave">{p.texto}</p>
-                {/* no celular a tela aparece junto do passo */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.img} alt="" className="mx-auto mt-6 w-[min(70vw,300px)] rounded-[2rem] border-[6px] border-stone-800 lg:hidden" />
               </div>
-            ))}
-          </div>
-        </div>
-      </Secao>
-
-      {/* loja online no computador: variedade de produtos */}
-      <Secao className="pt-40">
-        <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-          <Titulo
-            k="A sua loja online"
-            t={<>Tudo o que a sua adega vende, <span className="text-marca">organizado e com foto.</span></>}
-            d="Cervejas, destilados, vinhos, energéticos, gelo, carvão e snacks. Ofertas com selo, gelada ou natural, busca e página de cada produto. Com o seu nome, no seu endereço."
-          />
-          <div data-revelar className="revelar grid grid-cols-3 gap-6 text-center lg:mb-2">
-            {[
-              ["150+", "produtos"],
-              ["8", "categorias"],
-              ["100%", "com foto"],
-            ].map(([n, t]) => (
-              <div key={t}>
-                <div className="font-display text-3xl font-semibold text-marca">{n}</div>
-                <div className="text-xs text-suave">{t}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div data-revelar className="revelar mt-10">
-          <VitrineLoja />
-        </div>
-      </Secao>
-
-      {/* gestão: navegador preso + passos */}
-      <Secao id="gestao" className="pt-40">
-        <Titulo
-          k="Para você e sua equipe"
-          t={<>Da matriz ao balcão, <span className="text-marca">tudo conversa.</span></>}
-          d="Cada filial cuida da sua operação. A matriz enxerga a rede inteira, ao vivo."
-        />
-        <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_minmax(0,1.35fr)]">
-          <div className="order-2 lg:order-1">
-            {PASSOS_GESTAO.map((p, i) => (
-              <div
-                key={p.titulo}
-                data-passo={i}
-                ref={(el) => void (gestao.refs.current[i] = el)}
-                className={`flex flex-col justify-center py-10 transition-opacity duration-500 lg:min-h-[60vh] lg:py-0 ${i === gestao.ativo ? "opacity-100" : "lg:opacity-30"}`}
-              >
-                <span className="font-mono text-sm text-marca">0{i + 1}</span>
-                <h3 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">{p.titulo}</h3>
-                <p className="mt-4 max-w-md text-lg text-suave">{p.texto}</p>
-                {/* no celular a imagem aparece junto do passo */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.img} alt="" className="mt-6 rounded-2xl border border-white/10 lg:hidden" />
-              </div>
-            ))}
-          </div>
-          <div className="order-1 hidden lg:order-2 lg:block">
-            <div className="sticky top-[18vh]">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-2xl shadow-black/70 [transform:perspective(1600px)_rotateY(-8deg)_rotateX(3deg)]">
-                <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-                  <span className="h-3 w-3 rounded-full bg-red-500/70" />
-                  <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                  <span className="h-3 w-3 rounded-full bg-green-500/70" />
-                  <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-xs text-suave">app.suaadega24hrs.com.br</span>
-                </div>
-                <div className="relative aspect-[1440/900]">
-                  {PASSOS_GESTAO.map((p, i) => (
-                    <Celular key={p.img} src={p.img} alt={p.titulo} ativo={i === gestao.ativo} />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Secao>
-
-      {/* caixa (PDV) e totem */}
-      <Secao className="pt-40">
-        <Titulo
-          k="No balcão"
-          t={<>O caixa que <span className="text-marca">não deixa fila.</span></>}
-          d="O mesmo sistema vende no balcão e no totem, e baixa do mesmo estoque da loja online. Vendeu no caixa, some do site na hora."
-        />
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.45fr_1fr]">
-          <figure data-revelar className="revelar">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
-              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-red-500/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                <span className="h-3 w-3 rounded-full bg-green-500/70" />
-                <span className="ml-3 text-xs text-suave">Caixa · Filial Savassi</span>
-              </div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/marketing/pdv.webp" alt="Caixa (PDV) com produtos, carrinho e formas de pagamento" className="block w-full" />
-            </div>
-            <figcaption className="mt-3 text-sm text-suave">Caixa (PDV) no computador do balcão</figcaption>
-          </figure>
-          <figure data-revelar className="revelar" style={{ transitionDelay: "120ms" }}>
-            <div className="rounded-[2rem] border-[10px] border-stone-800 bg-black shadow-2xl shadow-black/70">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/marketing/totem.webp" alt="Totem de autoatendimento" className="block w-full rounded-[1.3rem]" />
-            </div>
-            <figcaption className="mt-3 text-sm text-suave">Totem de autoatendimento no tablet da loja</figcaption>
-          </figure>
-        </div>
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Busca e código de barras", "Achou, tocou, entrou no carrinho. Também lê o código de barras."],
-            ["Pix, débito, crédito e dinheiro", "A forma de pagamento é escolhida com um toque no fechamento da venda."],
-            ["Totem de autoatendimento", "O cliente monta o pedido sozinho no tablet da loja, sem fila no balcão."],
-            ["Um estoque só", "Balcão, totem, site e app vendem do mesmo saldo, sem venda fantasma."],
-          ].map(([t, d], i) => (
-            <div key={t} data-revelar className="revelar vidro-leve rounded-2xl p-5" style={{ transitionDelay: `${i * 70}ms` }}>
-              <h3 className="font-semibold">{t}</h3>
-              <p className="mt-1.5 text-sm text-suave">{d}</p>
             </div>
           ))}
         </div>
-      </Secao>
-
-      {/* recursos */}
-      <Secao className="pt-40">
-        <Titulo k="Tudo incluso" t="Doze ferramentas. Um sistema." />
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {RECURSOS.map(([I, t], i) => (
-            <div key={t} data-revelar className="revelar vidro-leve flex items-center gap-3 rounded-2xl px-4 py-4" style={{ transitionDelay: `${(i % 4) * 70}ms` }}>
-              <I className="h-5 w-5 shrink-0 text-marca" />
-              <span className="text-sm font-medium">{t}</span>
-            </div>
-          ))}
-        </div>
-      </Secao>
-
-      {/* qualquer tela */}
-      <Secao className="pt-40">
-        <div data-revelar className="revelar vidro grid items-center gap-10 overflow-hidden rounded-[2.5rem] p-8 sm:p-12 lg:grid-cols-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-marca">Em qualquer tela</p>
-            <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">No celular do cliente, no tablet do balcão, no computador do escritório.</h2>
-            <p className="mt-4 text-suave">Sem instalar nada. O cliente ainda pode colocar a loja da sua adega na tela inicial, como um app.</p>
-          </div>
-          <div className="flex items-end justify-center gap-6 text-marca">
-            <Smartphone className="h-20 w-20" strokeWidth={1.2} />
-            <Tablet className="h-28 w-28" strokeWidth={1.2} />
-            <Monitor className="h-36 w-36" strokeWidth={1.2} />
-          </div>
-        </div>
-      </Secao>
-
-      {/* confiança */}
-      <Secao className="pt-40">
-        <Titulo k="Segurança" t="Seu negócio protegido de verdade." />
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {[
-            [Lock, "Cada filial no seu quadrado", "Uma filial nunca vê os pedidos, o estoque ou a equipe da outra. A regra fica no próprio banco de dados."],
-            [ShieldCheck, "Pagamento à prova de truque", "O preço é sempre calculado pelo sistema e o pagamento só é confirmado pelo servidor, nunca pelo navegador do cliente."],
-            [Zap, "Hospedado no Brasil", "Servidores em São Paulo: rápido para o seu cliente e para a sua equipe."],
-          ].map(([I, t, d], i) => {
-            const Icone = I as typeof Lock;
-            return (
-              <div key={t as string} data-revelar className="revelar vidro rounded-3xl p-7" style={{ transitionDelay: `${i * 90}ms` }}>
-                <Icone className="h-7 w-7 text-marca" />
-                <h3 className="mt-4 font-display text-xl font-semibold">{t as string}</h3>
-                <p className="mt-2 text-sm text-suave">{d as string}</p>
-              </div>
-            );
-          })}
-        </div>
-      </Secao>
+      </section>
 
       {/* planos */}
-      <Secao id="planos" className="pt-40">
-        <div className="text-center">
-          <div className="mx-auto max-w-2xl">
-            <p data-revelar className="revelar text-xs font-semibold uppercase tracking-[0.3em] text-marca">Planos</p>
-            <h2 data-revelar className="revelar mt-4 font-display text-4xl font-semibold tracking-tight sm:text-6xl">Do tamanho da sua adega.</h2>
-          </div>
-        </div>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+      <section id="planos" className="mx-auto max-w-[1400px] px-6 pt-40 sm:px-10">
+        <Rotulo>Planos</Rotulo>
+        <h2 data-entra className="entra cartaz mt-6 text-[11vw] text-white lg:text-[9rem]">
+          Do seu <span className="text-marca">tamanho.</span>
+        </h2>
+        <div className="mt-16 grid border-t border-white/10 lg:grid-cols-3 lg:divide-x lg:divide-white/10">
           {PLANOS.map((p, i) => (
-            <div
-              key={p.nome}
-              data-revelar
-              className={`revelar relative flex flex-col rounded-[2rem] p-8 ${p.destaque ? "border border-marca/50 bg-gradient-to-b from-marca/15 to-white/[0.03] shadow-2xl shadow-marca/10" : "vidro"}`}
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
-              {p.destaque && <span className="absolute -top-3 left-8 rounded-full bg-marca px-3 py-1 text-xs font-bold text-black">Mais escolhido</span>}
-              <h3 className="font-display text-2xl font-semibold">{p.nome}</h3>
-              <p className="text-sm text-suave">{p.para}</p>
-              <ul className="mt-8 flex-1 space-y-3 text-sm">
+            <div key={p.nome} data-entra className={`entra flex flex-col border-b border-white/10 p-8 lg:border-b-0 ${p.destaque ? "bg-marca/[0.07]" : ""}`} style={{ transitionDelay: `${i * 90}ms` }}>
+              <div className="mono flex items-center justify-between text-xs text-white/50">
+                <span>[ {String(i + 1).padStart(2, "0")} ]</span>
+                {p.destaque && <span className="text-marca">Mais escolhido</span>}
+              </div>
+              <h3 className="cartaz mt-6 text-6xl text-white">{p.nome}</h3>
+              <p className="mono mt-2 text-xs text-white/55">{p.para}</p>
+              <ul className="mt-8 flex-1 space-y-3">
                 {p.itens.map((x) => (
-                  <li key={x} className="flex gap-3">
-                    <Check className={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? "text-marca" : "text-emerald-400"}`} /> {x}
+                  <li key={x} className="flex items-center gap-3 text-white/80">
+                    <Plus className="h-3.5 w-3.5 text-marca" /> {x}
                   </li>
                 ))}
               </ul>
               <Link
                 href={`/para-sua-adega/contato?plano=${encodeURIComponent(p.nome)}`}
-                className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${
-                  p.destaque ? "bg-marca text-black hover:bg-amber-300" : "border border-white/15 hover:border-marca/50 hover:text-marca"
+                className={`mono mt-10 flex items-center justify-between border px-5 py-4 text-xs transition ${
+                  p.destaque ? "border-marca bg-marca text-black hover:bg-amber-300" : "border-white/25 hover:border-white"
                 }`}
               >
                 Entrar em contato <ArrowRight className="h-4 w-4" />
@@ -659,40 +529,43 @@ export function Marketing() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-sm text-suave">Valores sob medida para o tamanho da sua rede. Fale com a gente.</p>
-      </Secao>
+        <p className="mono mt-6 text-xs text-white/45">Valores sob medida para o tamanho da sua rede.</p>
+      </section>
 
       {/* perguntas */}
-      <Secao className="pt-40">
-        <Titulo k="Dúvidas" t="Perguntas de quem toca adega." />
-        <div className="mt-10 divide-y divide-white/10 rounded-3xl border border-white/10">
+      <section className="mx-auto max-w-[1400px] px-6 pt-40 sm:px-10">
+        <Rotulo>Dúvidas</Rotulo>
+        <div className="mt-10 border-t border-white/10">
           {PERGUNTAS.map(([q, r]) => (
-            <details key={q} className="group px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
-                {q}
-                <ChevronDown className="h-5 w-5 shrink-0 text-suave transition group-open:rotate-180" />
+            <details key={q} className="group border-b border-white/10 py-6 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
+                <span className="cartaz-estreito text-2xl text-white sm:text-4xl">{q}</span>
+                <Plus className="h-6 w-6 shrink-0 text-marca transition group-open:rotate-45" />
               </summary>
-              <p className="mt-3 text-suave">{r}</p>
+              <p className="mt-4 max-w-2xl text-white/65 sm:text-lg">{r}</p>
             </details>
           ))}
         </div>
-      </Secao>
+      </section>
 
       {/* fechamento */}
-      <Secao className="pb-16 pt-44">
-        <div data-revelar className="revelar text-center">
-          <h2 className="mx-auto max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
-            Enquanto a cidade dorme, <span className="text-marca">sua adega vende.</span>
-          </h2>
-          <Link href="/para-sua-adega/contato" className="mt-10 inline-flex items-center gap-2 rounded-full bg-marca px-8 py-4 font-semibold text-black shadow-lg shadow-marca/30 hover:bg-amber-300">
-            Entrar em contato <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        <footer className="mt-32 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-suave sm:flex-row">
+      <section className="mx-auto max-w-[1400px] px-6 pb-32 pt-44 sm:px-10">
+        <Rotulo>Vamos conversar</Rotulo>
+        <h2 data-entra className="entra cartaz mt-6 text-[10vw] text-white">
+          Fature <br />
+          <span className="text-marca">enquanto dorme.</span>
+        </h2>
+        <Link
+          href="/para-sua-adega/contato"
+          className="mono mt-12 inline-flex items-center gap-4 border border-marca bg-marca px-8 py-5 text-sm text-black transition hover:bg-amber-300"
+        >
+          Entrar em contato <ArrowRight className="h-4 w-4" />
+        </Link>
+        <div className="mono mt-28 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-[11px] text-white/45 sm:flex-row">
           <span>SuaAdega24hrs · gestão e vendas para redes de adegas 24h</span>
-          <span>Venda de bebidas alcoólicas proibida para menores de 18 anos.</span>
-        </footer>
-      </Secao>
+          <span>Venda de bebidas alcoólicas proibida para menores de 18 anos</span>
+        </div>
+      </section>
     </main>
   );
 }
