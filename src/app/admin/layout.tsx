@@ -1,4 +1,4 @@
-import { BadgePercent, Users, Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Receipt, Settings, Truck } from "lucide-react";
+import { BadgePercent, ChartColumn, Users, Boxes, Building2, ClipboardList, ExternalLink, LayoutDashboard, Monitor, Receipt, Settings, Truck } from "lucide-react";
 import { escolherLojaPainel } from "@/app/actions/sessao";
 import { CascaPainel } from "@/components/painel/casca";
 import { SinoAlertas } from "@/components/painel/alertas";
@@ -23,6 +23,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
 
   const menu = [
     { href: "/admin", rotulo: "Visão geral", icone: <LayoutDashboard /> },
+    { href: "/admin/relatorios", rotulo: "Relatórios", icone: <ChartColumn /> },
     { href: "/admin/pedidos", rotulo: "Pedidos", icone: <ClipboardList />, contador: pedidos.filter((p) => p.status_pagamento !== "aguardando").length },
     { href: "/admin/estoque", rotulo: "Estoque", icone: <Boxes /> },
     { href: "/admin/compras", rotulo: "Compras locais", icone: <Receipt /> },

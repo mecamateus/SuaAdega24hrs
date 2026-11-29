@@ -10,6 +10,10 @@
 - Loja de cada filial: `/f/savassi`, `/f/pampulha`, `/f/centro`
 - Área da empresa: `/login` → admin da matriz (`/matriz`) ou admin de filial (`/admin`)
 
+**Documentação do projeto** (padrão acadêmico): [docs/academico](docs/academico/README.md) · **Engenharia** (ADRs, runbook, segurança): [docs/mercado](docs/mercado/README.md) · **API**: [OpenAPI](docs/api/openapi.json) / Swagger em `/api-docs/index.html`
+
+**Testes:** `npm run test:db` (Postgres) · `npm run test:api` (OpenAPI contra o Supabase) · `npm run test:e2e` (Playwright). Rodam no GitHub Actions a cada push.
+
 Matriz, filiais, reposição de estoque e pagamento online: [docs/06-matriz-filiais-pagamentos.md](docs/06-matriz-filiais-pagamentos.md)
 
 Deploy próprio com Docker (`docker compose up -d --build`): [docs/04-deploy.md](docs/04-deploy.md#docker-empresa-que-hospeda-por-conta-própria)
