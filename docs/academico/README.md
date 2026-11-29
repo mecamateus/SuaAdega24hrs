@@ -18,6 +18,7 @@ Plataforma de vendas e gestão para redes de adegas 24 horas: matriz, filiais, l
 6. [Plano e Registro de Testes](06-Plano-e-Registro-de-Testes.md): estratégia, casos de teste, resultados e defeitos encontrados
 7. [Metodologia e Gestão](07-Metodologia-e-Gestao.md): processo, versionamento, integração contínua e ferramentas
 8. [Referências](08-Referencias.md)
+9. [Roteiro de Apresentação](09-Roteiro-de-Apresentacao.md): demonstração em 10 minutos e perguntas prováveis da banca
 
 ## Documentação de mercado (complementar)
 
