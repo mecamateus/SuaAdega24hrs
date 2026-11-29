@@ -30,7 +30,7 @@ function perfilCopo() {
   return p;
 }
 
-function Copo() {
+function Copo({ estatico }: { estatico: boolean }) {
   const grupo = useRef<THREE.Group>(null);
   const liquido = useRef<THREE.Mesh>(null);
   const gelos = useRef<(THREE.Group | null)[]>([]);
@@ -54,21 +54,27 @@ function Copo() {
   const tmp = useMemo(() => new THREE.Object3D(), []);
 
   useFrame((estado, dt) => {
-    const p = progresso();
-    const t = estado.clock.elapsedTime;
+    // movimento reduzido: copo parado, cheio e com gelo, na posição do herói
+    const p = estatico ? 0.16 : progresso();
+    const t = estatico ? 0 : estado.clock.elapsedTime;
     const g = grupo.current;
     if (!g) return;
 
     // trajetória: herói (direita) → acompanha as seções girando → volta ao centro no fim
     // desktop: copo à direita do texto; celular: copo acima do título, depois "espiando" na borda
-    const meio = suave(0.05, 0.2, p);
+    const meio = estatico ? 0 : suave(0.05, 0.2, p);
     const fim = suave(0.965, 1, p);
     const x = celular ? THREE.MathUtils.lerp(0, 1.25, meio) - 1.25 * fim : THREE.MathUtils.lerp(2.1, 3.2, meio) - 3.2 * fim;
     const y = Math.sin(t * 0.8) * 0.06 + (celular ? THREE.MathUtils.lerp(1.15, -0.4, meio) + 1.75 * fim : -0.4 * meio + 1.7 * fim);
     const escala = celular ? THREE.MathUtils.lerp(0.52, 0.42, meio) + 0.1 * fim : THREE.MathUtils.lerp(0.82, 0.62, meio) + 0.25 * fim;
-    g.position.lerp(new THREE.Vector3(x, y, 0), Math.min(1, dt * 4));
-    g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, escala, 4, dt));
-    g.rotation.y = p * Math.PI * 4 + t * 0.15;
+    if (estatico) {
+      g.position.set(x, y, 0);
+      g.scale.setScalar(escala);
+    } else {
+      g.position.lerp(new THREE.Vector3(x, y, 0), Math.min(1, dt * 4));
+      g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, escala, 4, dt));
+    }
+    g.rotation.y = estatico ? 0.5 : p * Math.PI * 4 + t * 0.15;
     g.rotation.z = Math.sin(t * 0.5) * 0.04 + (p - 0.5) * 0.1;
 
     // o copo enche nos primeiros 15% da rolagem
@@ -153,20 +159,22 @@ function Copo() {
 }
 
 /** Fundo 3D fixo da página de marketing. Sem arquivos externos: luzes e reflexos são gerados aqui. */
-export default function Cena3D() {
+export default function Cena3D({ estatico = false }: { estatico?: boolean }) {
   return (
     <Canvas
       dpr={[1, 1.75]}
+      frameloop={estatico ? "demand" : "always"}
       camera={{ position: [0, 0.3, 6.2], fov: 38 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
+      // parado: o copo fica só no topo e rola junto com a página
+      style={estatico ? { position: "absolute", top: 0, left: 0, width: "100%", height: "100dvh", zIndex: 0, pointerEvents: "none" } : { position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
       aria-hidden
     >
       <ambientLight intensity={0.35} />
       <directionalLight position={[3, 5, 4]} intensity={1.6} color="#fff4d6" />
       <pointLight position={[-3, -1, 2]} intensity={14} color="#f59e0b" distance={8} />
       <pointLight position={[2.5, 2, -2]} intensity={10} color="#7dd3fc" distance={8} />
-      <Copo />
+      <Copo estatico={estatico} />
       {/* "estúdio" de luz para os reflexos do vidro, gerado localmente */}
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 4, 2]} scale={[8, 2, 1]} />

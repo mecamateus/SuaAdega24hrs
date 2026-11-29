@@ -185,7 +185,8 @@ export function Marketing() {
       <div className="ambiente" aria-hidden>
         <span />
       </div>
-      {!reduzido && <Cena3D />}
+      {/* com "reduzir movimento" ligado no sistema, o copo aparece parado */}
+      <Cena3D estatico={reduzido} />
 
       {/* topo */}
       <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
