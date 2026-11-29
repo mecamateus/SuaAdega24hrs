@@ -1285,7 +1285,8 @@
       "volume_ml": 350,
       "abv": 5.0,
       "gelada": true,
-      "sku": "DRK-011"
+      "sku": "DRK-011",
+      "img": "/produtos/jack-daniels-coca-cola-lata-350ml.webp"
     },
     {
       "c": "drinks-prontos",
@@ -1297,7 +1298,8 @@
       "marca": "Catuaba Selvagem",
       "volume_ml": 1000,
       "abv": 13.5,
-      "sku": "DRK-012"
+      "sku": "DRK-012",
+      "img": "/produtos/catuaba-selvagem-1l.webp"
     },
     {
       "c": "energeticos",
@@ -1311,9 +1313,7 @@
       "min": 24,
       "destaque": true,
       "ean": "0040469200030",
-      "img": "https://images.openfoodfacts.org/images/products/004/046/920/0030/front_es.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0040469200030",
+      "img": "/produtos/red-bull-250ml.webp",
       "sku": "ENE-001"
     },
     {
@@ -1327,9 +1327,7 @@
       "estoque": 72,
       "min": 24,
       "ean": "0070847022015",
-      "img": "https://images.openfoodfacts.org/images/products/007/084/702/2015/front_pt.6.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0070847022015",
+      "img": "/produtos/monster-energy-473ml.webp",
       "sku": "ENE-002"
     },
     {
@@ -1343,9 +1341,7 @@
       "estoque": 48,
       "min": 12,
       "ean": "0070847033929",
-      "img": "https://images.openfoodfacts.org/images/products/007/084/703/3929/front_en.5.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/0070847033929",
+      "img": "/produtos/monster-energy-ultra-lata-473ml.webp",
       "sku": "ENE-003"
     },
     {
@@ -1359,9 +1355,7 @@
       "volume_ml": 250,
       "gelada": true,
       "ean": "90424496",
-      "img": "https://images.openfoodfacts.org/images/products/000/009/042/4496/front_es.9.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/90424496",
+      "img": "/produtos/red-bull-tropical-250ml.webp",
       "sku": "ENE-004"
     },
     {
@@ -1375,9 +1369,7 @@
       "volume_ml": 250,
       "gelada": true,
       "ean": "90457517",
-      "img": "https://images.openfoodfacts.org/images/products/000/009/045/7517/front_de.23.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/90457517",
+      "img": "/produtos/red-bull-sugarfree-250ml.webp",
       "sku": "ENE-005"
     },
     {
@@ -1391,9 +1383,7 @@
       "volume_ml": 473,
       "gelada": true,
       "ean": "7898938890113",
-      "img": "https://images.openfoodfacts.org/images/products/789/893/889/0113/front_es.12.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7898938890113",
+      "img": "/produtos/monster-ultra-fiesta-mango-473ml.webp",
       "sku": "ENE-006"
     },
     {
@@ -1407,9 +1397,7 @@
       "volume_ml": 473,
       "gelada": true,
       "ean": "7897395031626",
-      "img": "https://images.openfoodfacts.org/images/products/789/739/503/1626/front_en.9.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7897395031626",
+      "img": "/produtos/tnt-energy-drink-lata-473ml.webp",
       "sku": "ENE-007"
     },
     {
@@ -1422,7 +1410,8 @@
       "marca": "Red Bull",
       "volume_ml": 250,
       "gelada": true,
-      "sku": "ENE-008"
+      "sku": "ENE-008",
+      "img": "/produtos/red-bull-melancia-250ml.webp"
     },
     {
       "c": "energeticos",
@@ -1434,7 +1423,8 @@
       "marca": "Monster",
       "volume_ml": 473,
       "gelada": true,
-      "sku": "ENE-009"
+      "sku": "ENE-009",
+      "img": "/produtos/monster-pipeline-punch-473ml.webp"
     },
     {
       "c": "energeticos",
@@ -1446,7 +1436,8 @@
       "marca": "Burn",
       "volume_ml": 260,
       "gelada": true,
-      "sku": "ENE-010"
+      "sku": "ENE-010",
+      "img": "/produtos/burn-energy-drink-lata-260ml.webp"
     },
     {
       "c": "energeticos",
@@ -1458,7 +1449,8 @@
       "marca": "Fusion",
       "volume_ml": 1000,
       "gelada": true,
-      "sku": "ENE-011"
+      "sku": "ENE-011",
+      "img": "/produtos/fusion-energy-drink-1l.webp"
     },
     {
       "c": "energeticos",
@@ -1470,7 +1462,8 @@
       "marca": "Baly",
       "volume_ml": 2000,
       "gelada": true,
-      "sku": "ENE-012"
+      "sku": "ENE-012",
+      "img": "/produtos/baly-energy-drink-2l.webp"
     },
     {
       "c": "refrigerantes",
@@ -1483,9 +1476,7 @@
       "estoque": 60,
       "min": 12,
       "ean": "7894900027020",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/002/7020/front_pt.8.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900027020",
+      "img": "/produtos/coca-cola-2-5l.webp",
       "sku": "REF-001"
     },
     {
@@ -1499,9 +1490,7 @@
       "estoque": 60,
       "min": 12,
       "ean": "7891991012867",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/101/2867/front_en.16.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891991012867",
+      "img": "/produtos/guarana-antarctica-lata-269ml.webp",
       "sku": "REF-002"
     },
     {
@@ -1515,9 +1504,7 @@
       "estoque": 96,
       "min": 24,
       "ean": "7891991000840",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/100/0840/front_en.13.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891991000840",
+      "img": "/produtos/agua-tonica-antarctica-lata-350ml.webp",
       "sku": "REF-003"
     },
     {
@@ -1531,9 +1518,7 @@
       "estoque": 144,
       "min": 36,
       "ean": "7894900011159",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/001/1159/front_en.15.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900011159",
+      "img": "/produtos/coca-cola-lata-310ml.webp",
       "sku": "REF-004"
     },
     {
@@ -1547,9 +1532,7 @@
       "estoque": 72,
       "min": 24,
       "ean": "2860900681017",
-      "img": "https://images.openfoodfacts.org/images/products/286/090/068/1017/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/2860900681017",
+      "img": "/produtos/sprite-lata-350ml.webp",
       "sku": "REF-005"
     },
     {
@@ -1563,9 +1546,7 @@
       "volume_ml": 2500,
       "gelada": true,
       "ean": "7894900701593",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/070/1593/front_pt.9.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900701593",
+      "img": "/produtos/coca-cola-sem-acucar-2-5l.webp",
       "sku": "REF-006"
     },
     {
@@ -1579,9 +1560,7 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7894900030013",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/003/0013/front_pt.30.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900030013",
+      "img": "/produtos/fanta-laranja-lata-350ml.webp",
       "sku": "REF-007"
     },
     {
@@ -1595,9 +1574,7 @@
       "volume_ml": 2000,
       "gelada": true,
       "ean": "7892840800000",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/080/0000/front_pt.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840800000",
+      "img": "/produtos/pepsi-2l.webp",
       "sku": "REF-008"
     },
     {
@@ -1611,9 +1588,7 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7891991000826",
-      "img": "https://images.openfoodfacts.org/images/products/789/199/100/0826/front_es.50.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891991000826",
+      "img": "/produtos/guarana-antarctica-lata-350ml.webp",
       "sku": "REF-009"
     },
     {
@@ -1627,9 +1602,7 @@
       "volume_ml": 350,
       "gelada": true,
       "ean": "7894900320015",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/032/0015/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900320015",
+      "img": "/produtos/schweppes-citrus-lata-350ml.webp",
       "sku": "REF-010"
     },
     {
@@ -1643,9 +1616,7 @@
       "volume_ml": 500,
       "gelada": true,
       "ean": "7892840812850",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/081/2850/front_pt.25.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840812850",
+      "img": "/produtos/h2oh-limoneto-500ml.webp",
       "sku": "REF-011"
     },
     {
@@ -1658,7 +1629,8 @@
       "marca": "Antarctica",
       "volume_ml": 2000,
       "gelada": true,
-      "sku": "REF-012"
+      "sku": "REF-012",
+      "img": "/produtos/guarana-antarctica-2l.webp"
     },
     {
       "c": "refrigerantes",
@@ -1670,7 +1642,8 @@
       "marca": "Coca-Cola",
       "volume_ml": 600,
       "gelada": true,
-      "sku": "REF-013"
+      "sku": "REF-013",
+      "img": "/produtos/coca-cola-600ml.webp"
     },
     {
       "c": "refrigerantes",
@@ -1682,7 +1655,8 @@
       "marca": "Sprite",
       "volume_ml": 2000,
       "gelada": true,
-      "sku": "REF-014"
+      "sku": "REF-014",
+      "img": "/produtos/sprite-2l.webp"
     },
     {
       "c": "refrigerantes",
@@ -1694,7 +1668,8 @@
       "marca": "Fanta",
       "volume_ml": 350,
       "gelada": true,
-      "sku": "REF-015"
+      "sku": "REF-015",
+      "img": "/produtos/fanta-uva-lata-350ml.webp"
     },
     {
       "c": "refrigerantes",
@@ -1706,7 +1681,8 @@
       "marca": "Kuat",
       "volume_ml": 2000,
       "gelada": true,
-      "sku": "REF-016"
+      "sku": "REF-016",
+      "img": "/produtos/kuat-guarana-2l.webp"
     },
     {
       "c": "refrigerantes",
@@ -1718,7 +1694,8 @@
       "marca": "Schweppes",
       "volume_ml": 350,
       "gelada": true,
-      "sku": "REF-017"
+      "sku": "REF-017",
+      "img": "/produtos/schweppes-agua-tonica-lata-350ml.webp"
     },
     {
       "c": "refrigerantes",
@@ -1730,7 +1707,8 @@
       "marca": "Pepsi",
       "volume_ml": 350,
       "gelada": true,
-      "sku": "REF-018"
+      "sku": "REF-018",
+      "img": "/produtos/pepsi-black-lata-350ml.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1743,9 +1721,7 @@
       "estoque": 120,
       "min": 24,
       "ean": "7896065880069",
-      "img": "https://images.openfoodfacts.org/images/products/789/606/588/0069/front_pt.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896065880069",
+      "img": "/produtos/agua-mineral-minalba-510ml.webp",
       "sku": "GEL-001"
     },
     {
@@ -1757,9 +1733,7 @@
       "estoque": 40,
       "min": 10,
       "destaque": true,
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Ice_cube_bag_01.jpg/500px-Ice_cube_bag_01.jpg",
-      "credito": "Alicia Fagerving / Wikimedia Commons · CC BY-SA 4.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Ice_cube_bag_01.jpg",
+      "img": "/produtos/gelo-em-cubos-5kg.webp",
       "sku": "GEL-002"
     },
     {
@@ -1770,9 +1744,7 @@
       "preco": 19.9,
       "estoque": 25,
       "min": 5,
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Charcoal_briquettes_in_bags.jpg/500px-Charcoal_briquettes_in_bags.jpg",
-      "credito": "Ossewa / Wikimedia Commons · CC BY-SA 4.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Charcoal_briquettes_in_bags.jpg",
+      "img": "/produtos/carvao-vegetal-3kg.webp",
       "sku": "GEL-003"
     },
     {
@@ -1783,9 +1755,7 @@
       "preco": 8.9,
       "estoque": 30,
       "min": 5,
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg/500px-Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg",
-      "credito": "Ser Amantio di Nicolao / Wikimedia Commons · CC0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Colorful_plastic_drinking_cups_for_sale_at_Giant_3.jpg",
+      "img": "/produtos/copo-descartavel-300ml-50-un.webp",
       "sku": "GEL-004"
     },
     {
@@ -1799,9 +1769,7 @@
       "estoque": 72,
       "min": 24,
       "ean": "7896065880052",
-      "img": "https://images.openfoodfacts.org/images/products/789/606/588/0052/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896065880052",
+      "img": "/produtos/agua-mineral-minalba-com-gas-300ml.webp",
       "sku": "GEL-005"
     },
     {
@@ -1811,9 +1779,7 @@
       "preco": 24.9,
       "estoque": 20,
       "min": 5,
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Ice_cube_bag_02.jpg/500px-Ice_cube_bag_02.jpg",
-      "credito": "Alicia Fagerving / Wikimedia Commons · CC BY-SA 4.0",
-      "credito_url": "https://commons.wikimedia.org/wiki/File:Ice_cube_bag_02.jpg",
+      "img": "/produtos/gelo-em-cubos-10kg.webp",
       "sku": "GEL-006"
     },
     {
@@ -1827,9 +1793,7 @@
       "volume_ml": 1500,
       "gelada": true,
       "ean": "7894900530032",
-      "img": "https://images.openfoodfacts.org/images/products/789/490/053/0032/front_pt.21.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7894900530032",
+      "img": "/produtos/agua-mineral-crystal-1-5l.webp",
       "sku": "GEL-007"
     },
     {
@@ -1843,9 +1807,7 @@
       "volume_ml": 1000,
       "gelada": true,
       "ean": "7896004402192",
-      "img": "https://images.openfoodfacts.org/images/products/789/600/440/2192/front_en.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896004402192",
+      "img": "/produtos/agua-de-coco-sococo-1l.webp",
       "sku": "GEL-008"
     },
     {
@@ -1859,9 +1821,7 @@
       "volume_ml": 500,
       "gelada": true,
       "ean": "7892840808044",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/080/8044/front_en.19.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840808044",
+      "img": "/produtos/gatorade-tangerina-500ml.webp",
       "sku": "GEL-009"
     },
     {
@@ -1874,7 +1834,8 @@
       "marca": "Crystal",
       "volume_ml": 500,
       "gelada": true,
-      "sku": "GEL-010"
+      "sku": "GEL-010",
+      "img": "/produtos/agua-mineral-crystal-500ml.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1886,7 +1847,8 @@
       "marca": "Crystal",
       "volume_ml": 500,
       "gelada": true,
-      "sku": "GEL-011"
+      "sku": "GEL-011",
+      "img": "/produtos/agua-com-gas-crystal-500ml.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1898,7 +1860,8 @@
       "marca": "Kero Coco",
       "volume_ml": 1000,
       "gelada": true,
-      "sku": "GEL-012"
+      "sku": "GEL-012",
+      "img": "/produtos/agua-de-coco-kero-coco-1l.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1907,7 +1870,8 @@
       "preco": 9.9,
       "estoque": 30,
       "min": 8,
-      "sku": "GEL-013"
+      "sku": "GEL-013",
+      "img": "/produtos/gelo-triturado-2kg.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1916,7 +1880,8 @@
       "preco": 29.9,
       "estoque": 15,
       "min": 4,
-      "sku": "GEL-014"
+      "sku": "GEL-014",
+      "img": "/produtos/carvao-vegetal-5kg.webp"
     },
     {
       "c": "gelo-carvao-agua",
@@ -1925,7 +1890,8 @@
       "preco": 4.9,
       "estoque": 40,
       "min": 10,
-      "sku": "GEL-015"
+      "sku": "GEL-015",
+      "img": "/produtos/guardanapo-de-papel-50-un.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -1937,9 +1903,7 @@
       "min": 8,
       "destaque": true,
       "ean": "7892840822446",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2446/front_en.28.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840822446",
+      "img": "/produtos/doritos-queijo-nacho-120g.webp",
       "sku": "SNK-001"
     },
     {
@@ -1951,9 +1915,7 @@
       "estoque": 30,
       "min": 8,
       "ean": "7892840817978",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/081/7978/front_pt.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840817978",
+      "img": "/produtos/ruffles-original-115g.webp",
       "sku": "SNK-002"
     },
     {
@@ -1965,9 +1927,7 @@
       "estoque": 20,
       "min": 5,
       "ean": "7896004006277",
-      "img": "https://images.openfoodfacts.org/images/products/789/600/400/6277/front_pt.24.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896004006277",
+      "img": "/produtos/pringles-original-104g.webp",
       "sku": "SNK-003"
     },
     {
@@ -1979,9 +1939,7 @@
       "estoque": 36,
       "min": 10,
       "ean": "7896058599794",
-      "img": "https://images.openfoodfacts.org/images/products/789/605/859/9794/front_pt.10.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896058599794",
+      "img": "/produtos/amendoim-crocante-dori-pettiz-cebola-e-salsa-120g.webp",
       "sku": "SNK-004"
     },
     {
@@ -1993,9 +1951,7 @@
       "estoque": 40,
       "min": 10,
       "ean": "7622210674319",
-      "img": "https://images.openfoodfacts.org/images/products/762/221/067/4319/front_pt.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7622210674319",
+      "img": "/produtos/chocolate-lacta-laka-80g.webp",
       "sku": "SNK-005"
     },
     {
@@ -2007,9 +1963,7 @@
       "estoque": 48,
       "min": 12,
       "ean": "7891000248829",
-      "img": "https://images.openfoodfacts.org/images/products/789/100/024/8829/front_pt.12.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7891000248829",
+      "img": "/produtos/kitkat-dark-41-5g.webp",
       "sku": "SNK-006"
     },
     {
@@ -2021,9 +1975,7 @@
       "estoque": 48,
       "min": 12,
       "ean": "7896019603430",
-      "img": "https://images.openfoodfacts.org/images/products/789/601/960/3430/front_pt.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7896019603430",
+      "img": "/produtos/bis-ao-leite-140g.webp",
       "sku": "SNK-007"
     },
     {
@@ -2035,9 +1987,7 @@
       "estoque": 60,
       "min": 15,
       "ean": "78938823",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/8823/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/78938823",
+      "img": "/produtos/halls-mentol-28g.webp",
       "sku": "SNK-008"
     },
     {
@@ -2049,9 +1999,7 @@
       "min": 8,
       "marca": "Cheetos",
       "ean": "7892840822323",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2323/front_en.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840822323",
+      "img": "/produtos/cheetos-160g.webp",
       "sku": "SNK-009"
     },
     {
@@ -2063,9 +2011,7 @@
       "min": 8,
       "marca": "Fandangos",
       "ean": "7892840822859",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2859/front_en.4.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840822859",
+      "img": "/produtos/fandangos-presunto-140g.webp",
       "sku": "SNK-010"
     },
     {
@@ -2077,9 +2023,7 @@
       "min": 6,
       "marca": "Cebolitos",
       "ean": "7892840822804",
-      "img": "https://images.openfoodfacts.org/images/products/789/284/082/2804/front_en.3.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7892840822804",
+      "img": "/produtos/cebolitos-91g.webp",
       "sku": "SNK-011"
     },
     {
@@ -2091,9 +2035,7 @@
       "min": 15,
       "marca": "Trident",
       "ean": "7622300847791",
-      "img": "https://images.openfoodfacts.org/images/products/762/230/084/7791/front_pt.17.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/7622300847791",
+      "img": "/produtos/trident-menta-25-2g.webp",
       "sku": "SNK-012"
     },
     {
@@ -2105,9 +2047,7 @@
       "min": 20,
       "marca": "Lacta",
       "ean": "78939301",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9301/front_pt.18.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/78939301",
+      "img": "/produtos/sonho-de-valsa-20g.webp",
       "sku": "SNK-013"
     },
     {
@@ -2119,9 +2059,7 @@
       "min": 20,
       "marca": "Lacta",
       "ean": "78939318",
-      "img": "https://images.openfoodfacts.org/images/products/000/007/893/9318/front_pt.25.400.jpg",
-      "credito": "Open Food Facts · CC BY-SA",
-      "credito_url": "https://br.openfoodfacts.org/produto/78939318",
+      "img": "/produtos/ouro-branco-20g.webp",
       "sku": "SNK-014"
     },
     {
@@ -2132,7 +2070,8 @@
       "estoque": 40,
       "min": 10,
       "marca": "Torcida",
-      "sku": "SNK-015"
+      "sku": "SNK-015",
+      "img": "/produtos/torcida-pimenta-mexicana-70g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2142,7 +2081,8 @@
       "estoque": 24,
       "min": 6,
       "marca": "Ruffles",
-      "sku": "SNK-016"
+      "sku": "SNK-016",
+      "img": "/produtos/ruffles-cebola-e-salsa-115g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2152,7 +2092,8 @@
       "estoque": 20,
       "min": 5,
       "marca": "Pringles",
-      "sku": "SNK-017"
+      "sku": "SNK-017",
+      "img": "/produtos/pringles-creme-e-cebola-104g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2162,7 +2103,8 @@
       "estoque": 40,
       "min": 10,
       "marca": "Lacta",
-      "sku": "SNK-018"
+      "sku": "SNK-018",
+      "img": "/produtos/chocolate-lacta-ao-leite-80g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2172,7 +2114,8 @@
       "estoque": 48,
       "min": 12,
       "marca": "Lacta",
-      "sku": "SNK-019"
+      "sku": "SNK-019",
+      "img": "/produtos/bis-xtra-ao-leite-45g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2182,7 +2125,8 @@
       "estoque": 48,
       "min": 12,
       "marca": "Snickers",
-      "sku": "SNK-020"
+      "sku": "SNK-020",
+      "img": "/produtos/snickers-45g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2192,7 +2136,8 @@
       "estoque": 60,
       "min": 15,
       "marca": "Mentos",
-      "sku": "SNK-021"
+      "sku": "SNK-021",
+      "img": "/produtos/mentos-menta-37-5g.webp"
     },
     {
       "c": "snacks-chocolates",
@@ -2202,7 +2147,8 @@
       "estoque": 60,
       "min": 15,
       "marca": "Halls",
-      "sku": "SNK-022"
+      "sku": "SNK-022",
+      "img": "/produtos/halls-extra-forte-28g.webp"
     }
   ],
   "promocoes": [
