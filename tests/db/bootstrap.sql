@@ -31,3 +31,5 @@ end $$;
 grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
+-- e, como no Supabase, toda função nova já nasce executável pelos papéis da API ("revoke from public" não desfaz isso)
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
