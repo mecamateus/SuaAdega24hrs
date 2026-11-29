@@ -103,7 +103,7 @@ test.describe("Área da empresa", () => {
     expect(csv.suggestedFilename()).toBe("rede-30d-ranking-produtos.csv");
   });
 
-  test("na apresentação, \"Abrir o caixa\" entra direto na tela de venda do PDV", async ({ page }) => {
+  test("na apresentação, o botão Abrir o caixa entra direto na tela de venda do PDV", async ({ page }) => {
     await page.goto("/apresentacao");
     await page.getByRole("button", { name: "Abrir o caixa (PDV)" }).click();
     await expect(page).toHaveURL(/\/pdv$/);
