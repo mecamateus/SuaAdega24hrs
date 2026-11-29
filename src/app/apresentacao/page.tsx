@@ -4,7 +4,87 @@ import {
   QrCode, Radio, Receipt, Rocket, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Store, Tag, Timer, Workflow, Zap,
 } from "lucide-react";
 
+import { AbasCodigo, type CardCodigo } from "./abas-codigo";
+import { Realce } from "./codigo";
+import { listar, trecho, type Parte } from "./trechos";
+
 export const metadata = { title: "Apresentação do projeto" };
+
+const M3 = "supabase/migrations/20261128000003_matriz_filiais.sql";
+const M4 = "supabase/migrations/20261128000004_compras_locais.sql";
+const M6 = "supabase/migrations/20261128000006_promocoes.sql";
+
+const comNota = (p: Parte, nota?: string) => ({ arquivo: p.arquivo, linha: p.linha, nota, html: <Realce codigo={p.codigo} /> });
+
+/** Cada card aponta para o código que de fato implementa aquela decisão (lido do repositório no build). */
+function cardsKnowHow(): CardCodigo[] {
+  const ic = "h-5 w-5";
+  return [
+    {
+      id: "regras",
+      icone: <ShieldCheck className={ic} />,
+      titulo: "Regra de negócio dentro do banco",
+      texto: "Venda, reposição, compra local e promoção são funções SQL transacionais. Se uma etapa falha, nada é gravado pela metade.",
+      partes: [
+        comNota(trecho(M6, "create or replace function criar_pedido(", 14), "A venda inteira é uma função do Postgres: o servidor chama uma vez e ela roda numa única transação."),
+        comNota(trecho(M6, "select * into v_tenant from tenants where slug = p_tenant_slug", 9), "As regras são checadas antes de gravar qualquer coisa. Um raise exception desfaz tudo."),
+        comNota(trecho(M4, "if coalesce(p_compra->>'nota_path', '') = ''", 3), "Compra local: sem nota fiscal anexada, a entrada de estoque nem começa."),
+      ],
+    },
+    {
+      id: "concorrencia",
+      icone: <Lock className={ic} />,
+      titulo: "Concorrência sem venda fantasma",
+      texto: "Baixa de estoque atômica e lote de promoção travado na linha. Duas vendas simultâneas do último item: só uma passa.",
+      partes: [
+        comNota(trecho(M6, "update estoque set quantidade = quantidade - v_qtd", 4), "A condição quantidade >= v_qtd fica DENTRO do update: confere e baixa numa só operação atômica. Se outro pedido levou o item antes, nenhuma linha é afetada e a venda é recusada."),
+        comNota(trecho(M6, "-- promoção vigente (trava o lote", 7), "O lote da promoção é travado com FOR UPDATE: a segunda compra espera a primeira terminar e enxerga o lote já descontado."),
+      ],
+    },
+    {
+      id: "preco",
+      icone: <Receipt className={ic} />,
+      titulo: "Preço nunca vem do navegador",
+      texto: "O carrinho manda só produto e quantidade. Preço, promoção e taxa são recalculados no servidor.",
+      partes: [
+        comNota(trecho("src/app/actions/pedidos.ts", "itens: { produto_id: string; quantidade: number; gelada: boolean }[];", 1), "O que o navegador consegue enviar: não existe campo de preço."),
+        comNota(trecho("src/app/actions/pedidos.ts", "if (p.itens.some((i) => !Number.isInteger(i.quantidade)", 1), "Quantidade validada no servidor antes de chegar ao banco."),
+        comNota(trecho(M6, "values (v_pedido, v_prod.id, v_prod.nome, v_prod.preco", 2, -1), "O preço gravado no pedido vem da tabela de produtos (v_prod.preco) ou da promoção vigente."),
+      ],
+    },
+    {
+      id: "tenant",
+      icone: <Network className={ic} />,
+      titulo: "Multiempresa e multifilial",
+      texto: "Tenant + loja em todas as tabelas. Uma nova filial é um cadastro e já nasce com loja online em /f/<filial>.",
+      partes: [
+        comNota(trecho(M3, "create or replace function pode_na_loja", 9), "Uma função decide se o usuário logado pode agir naquela filial: membro da própria loja ou da matriz."),
+        comNota(trecho(M3, "create policy pedidos_equipe on pedidos", 7), "Row Level Security: o próprio Postgres filtra cada consulta. Mesmo com um bug na tela, a filial não vê pedidos de outra."),
+      ],
+    },
+    {
+      id: "versionado",
+      icone: <GitBranch className={ic} />,
+      titulo: "Banco versionado",
+      texto: "8 migrações SQL em sequência, seed gerado por script e dados de apresentação recriáveis com um clique.",
+      partes: [
+        comNota(listar("supabase/migrations"), "Cada mudança no banco é um arquivo numerado, aplicado em ordem. Qualquer ambiente novo é recriado do zero."),
+        comNota(trecho("package.json", '"seed:gerar"', 1), "O catálogo de 150 produtos e o estoque de cada filial são gerados por script a partir de um JSON."),
+        comNota(trecho("supabase/demo.sql", "revoke all on function demo_reiniciar", 2), "O botão “Recriar dados de exemplo” só pode ser chamado pelo servidor (service_role), nunca pelo navegador."),
+      ],
+    },
+    {
+      id: "variante",
+      icone: <Workflow className={ic} />,
+      titulo: "Uma base, dois produtos",
+      texto: "Uma variável de ambiente transforma o mesmo código no site da empresa ou no app só de loja do cliente.",
+      partes: [
+        comNota(trecho("src/lib/supabase/config.ts", 'export const VARIANTE', 6, -5), "Dois projetos no Vercel apontam para o mesmo repositório; só muda NEXT_PUBLIC_VARIANTE."),
+        comNota(trecho("src/proxy.ts", 'if (process.env.NEXT_PUBLIC_VARIANTE === "app")', 4), "No app do cliente, qualquer rota da área administrativa simplesmente não existe."),
+      ],
+    },
+  ];
+}
 
 const NUMEROS = [
   ["27", "telas"],
@@ -25,39 +105,6 @@ const STACK = [
   { i: Cloud, n: "Vercel", d: "Deploy automático a cada push, CDN global e link de preview por branch." },
   { i: Container, n: "Docker", d: "Imagem standalone e docker-compose para rodar na infraestrutura da empresa." },
   { i: Smartphone, n: "PWA", d: "App do cliente instalável, gerado da mesma base de código do site." },
-];
-
-const KNOWHOW = [
-  {
-    i: ShieldCheck,
-    t: "Regra de negócio dentro do banco",
-    d: "Venda, reposição, compra local e promoção são funções SQL transacionais. Se uma etapa falha, nada é gravado pela metade.",
-  },
-  {
-    i: Lock,
-    t: "Concorrência sem venda fantasma",
-    d: "Baixa de estoque atômica e lote de promoção travado na linha. Duas vendas simultâneas do último item: só uma passa.",
-  },
-  {
-    i: Receipt,
-    t: "Preço nunca vem do navegador",
-    d: "O carrinho manda só produto e quantidade. Preço, promoção e taxa são recalculados no servidor.",
-  },
-  {
-    i: Network,
-    t: "Multiempresa e multifilial",
-    d: "Tenant + loja em todas as tabelas. Uma nova filial é um cadastro e já nasce com loja online em /f/<filial>.",
-  },
-  {
-    i: GitBranch,
-    t: "Banco versionado",
-    d: "8 migrações SQL em sequência, seed gerado por script e dados de apresentação recriáveis com um clique.",
-  },
-  {
-    i: Workflow,
-    t: "Uma base, dois produtos",
-    d: "Uma variável de ambiente transforma o mesmo código no site da empresa ou no app só de loja do cliente.",
-  },
 ];
 
 const PERSONAS = [
@@ -227,39 +274,8 @@ export default function Apresentacao() {
         {/* know-how */}
         <section className="mt-28">
           <Titulo k="Know-how" t="Engenharia por trás da vitrine" d="As decisões que deixam o sistema confiável quando a operação é real." />
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {KNOWHOW.map((k) => (
-                <div key={k.t} className="vidro rounded-3xl p-5">
-                  <k.i className="h-5 w-5 text-marca" />
-                  <h3 className="mt-3 font-semibold">{k.t}</h3>
-                  <p className="mt-1.5 text-sm text-suave">{k.d}</p>
-                </div>
-              ))}
-            </div>
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d0b0a] shadow-2xl shadow-black/50">
-              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-red-500/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
-                <span className="h-3 w-3 rounded-full bg-green-500/70" />
-                <span className="ml-3 font-mono text-xs text-suave">migrations/20261128000006_promocoes.sql</span>
-              </div>
-              <pre className="overflow-x-auto p-5 font-mono text-[12.5px] leading-relaxed text-white/80">
-{`-- criar_pedido(): tudo ou nada, numa transação
-`}<span className="text-sky-300">update</span>{` estoque `}<span className="text-sky-300">set</span>{` quantidade = quantidade - v_qtd
- `}<span className="text-sky-300">where</span>{` loja_id = v_loja.id `}<span className="text-sky-300">and</span>{` produto_id = v_prod.id
-   `}<span className="text-sky-300">and</span>{` `}<span className="text-marca">quantidade &gt;= v_qtd</span>{`
-`}<span className="text-sky-300">returning</span>{` quantidade `}<span className="text-sky-300">into</span>{` v_saldo;
-`}<span className="text-sky-300">if not found then</span>{`
-  `}<span className="text-rose-300">raise exception</span>{` 'Estoque insuficiente';
-`}<span className="text-sky-300">end if</span>{`;
-
-`}<span className="text-white/40">-- promoção vigente: trava o lote de unidades</span>{`
-`}<span className="text-sky-300">select</span>{` p.* `}<span className="text-sky-300">into</span>{` v_promo `}<span className="text-sky-300">from</span>{` promocoes p
- `}<span className="text-sky-300">where</span>{` p.vendidas < p.quantidade `}<span className="text-sky-300">and</span>{` …
-   `}<span className="text-marca">for update</span>{`;`}
-              </pre>
-            </div>
+          <div className="mt-10">
+            <AbasCodigo cards={cardsKnowHow()} />
           </div>
         </section>
 
