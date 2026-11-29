@@ -18,7 +18,7 @@ export function VoltarApresentacao() {
     if (host.includes("suaadega24hrs-app")) setDestino(`https://${host.replace("suaadega24hrs-app", "suaadega24hrs-web")}/apresentacao`);
   }, []);
   // nos painéis da matriz e da filial o menu lateral já tem a saída; o botão atrapalhava
-  const painel = rota.startsWith("/admin") || rota.startsWith("/matriz");
+  const painel = rota.startsWith("/admin") || rota.startsWith("/matriz") || rota.startsWith("/para-sua-adega");
   if (rota === "/apresentacao" || painel || noIframe) return null;
   return (
     <a

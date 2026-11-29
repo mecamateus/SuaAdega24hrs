@@ -163,3 +163,21 @@ html.moldura .conteudo-app {
 html.moldura body {
   overflow: hidden;
 }
+
+/* ---------- Página de marketing: entrada ao rolar ---------- */
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.revelar[data-visivel] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

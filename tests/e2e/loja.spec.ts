@@ -125,3 +125,11 @@ test("Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozi
   await expect(page.getByText("Pagamento aprovado")).toBeVisible({ timeout: 15000 });
   await expect(page.getByText("Enviar pedido no WhatsApp da loja")).toBeVisible();
 });
+
+test("página comercial mostra a proposta, os passos do cliente e os planos", async ({ page }) => {
+  await page.goto("/para-sua-adega");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("24 horas");
+  await expect(page.getByText("Pix com QR Code na hora")).toBeAttached();
+  for (const plano of ["Loja", "Rede", "Rede+"]) await expect(page.getByRole("heading", { name: plano, exact: true })).toBeAttached();
+  await expect(page.getByText("Valores ilustrativos")).toBeAttached();
+});
