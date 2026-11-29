@@ -1,0 +1,101 @@
+{
+  "quando": "2026-11-29T01:37:45.654Z",
+  "testes": [
+    {
+      "nome": "venda online baixa o estoque da filial e registra a movimentação",
+      "suite": "Venda",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 15,
+      "ms": 16,
+      "ok": true
+    },
+    {
+      "nome": "o preço do pedido vem do catálogo, nunca do navegador",
+      "suite": "Venda",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 25,
+      "ms": 5,
+      "ok": true
+    },
+    {
+      "nome": "a matriz não vende online",
+      "suite": "Venda",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 34,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "pedido online abaixo do mínimo é recusado",
+      "suite": "Venda",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 41,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "duas vendas simultâneas do último item: só uma passa",
+      "suite": "Concorrência",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 52,
+      "ms": 26,
+      "ok": true
+    },
+    {
+      "nome": "lote promocional: o excedente sai pelo preço cheio e a promoção encerra ao esgotar",
+      "suite": "Promoções",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 76,
+      "ms": 6,
+      "ok": true
+    },
+    {
+      "nome": "Pix não pago expira e devolve o estoque sozinho",
+      "suite": "Pagamento",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 96,
+      "ms": 8,
+      "ok": true
+    },
+    {
+      "nome": "só o servidor confirma pagamento: o navegador não consegue chamar registrar_pagamento",
+      "suite": "Pagamento",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 108,
+      "ms": 1,
+      "ok": true
+    },
+    {
+      "nome": "o gerente da Savassi não enxerga pedidos da Pampulha",
+      "suite": "Isolamento entre filiais (RLS)",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 125,
+      "ms": 11,
+      "ok": true
+    },
+    {
+      "nome": "o admin da matriz enxerga as filiais da rede",
+      "suite": "Isolamento entre filiais (RLS)",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 136,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "um visitante anônimo é barrado ao tentar ler pedidos",
+      "suite": "Isolamento entre filiais (RLS)",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 144,
+      "ms": 1,
+      "ok": true
+    },
+    {
+      "nome": "compra local sem nota fiscal é recusada",
+      "suite": "Compras locais",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 152,
+      "ms": 4,
+      "ok": true
+    }
+  ]
+}

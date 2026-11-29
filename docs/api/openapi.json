@@ -1,0 +1,501 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SuaAdega24hrs — API de dados (PostgREST/Supabase)",
+    "version": "1.0.0",
+    "description": "Superfície REST que o Supabase expõe a partir do Postgres. Leitura pública do catálogo; tudo que altera dados passa por funções SQL (RPC) com regras e RLS. Chamadas autenticadas usam o JWT do usuário; o navegador usa só a chave publicável."
+  },
+  "servers": [
+    {
+      "url": "https://ryqmowkmqokcywlwuskt.supabase.co/rest/v1",
+      "description": "Demonstração (São Paulo)"
+    }
+  ],
+  "security": [
+    {
+      "apikey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Catálogo",
+      "description": "Leitura pública da vitrine"
+    },
+    {
+      "name": "Pedidos",
+      "description": "Venda e pagamento"
+    },
+    {
+      "name": "Gestão",
+      "description": "Somente equipe autenticada"
+    }
+  ],
+  "paths": {
+    "/produtos": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Lista produtos ativos",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/select"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Produtos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Produto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Cadastra produto (somente matriz)",
+        "security": [
+          {
+            "apikey": [],
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Criado"
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Altera produto (somente matriz)",
+        "security": [
+          {
+            "apikey": [],
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linhas alteradas (vazio se a RLS barrar)"
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      }
+    },
+    "/lojas": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Matriz e filiais da rede",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/select"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lojas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Loja"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/promocoes_vigentes": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Promoções ativas por filial (view)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/select"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Promoções",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Promocao"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos": {
+      "get": {
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Pedidos da filial do usuário (RLS)",
+        "security": [
+          {
+            "apikey": [],
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedidos visíveis ao usuário"
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      }
+    },
+    "/rpc/criar_pedido": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Cria o pedido numa transação (estoque, preço, promoção, mínimo)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovoPedido"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pedido criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "pedido_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "numero": {
+                        "type": "integer"
+                      },
+                      "total": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/RegraDeNegocio"
+          }
+        }
+      }
+    },
+    "/rpc/registrar_pagamento": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Confirma pagamento (somente servidor / service_role)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "404": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      }
+    },
+    "/rpc/demo_reiniciar": {
+      "post": {
+        "tags": [
+          "Gestão"
+        ],
+        "summary": "Recria os dados de exemplo (somente servidor / service_role)",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Negado"
+          },
+          "404": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apikey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "apikey"
+      },
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "select": {
+        "name": "select",
+        "in": "query",
+        "schema": {
+          "type": "string"
+        },
+        "example": "id,nome,preco"
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "Negado": {
+        "description": "Sem permissão (papel sem GRANT ou bloqueado pela RLS)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Erro"
+            }
+          }
+        }
+      },
+      "RegraDeNegocio": {
+        "description": "Regra de negócio violada (raise exception na função SQL)",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Erro"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Produto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "preco": {
+            "type": "number"
+          },
+          "ativo": {
+            "type": "boolean"
+          },
+          "imagem_url": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Loja": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "matriz",
+              "filial"
+            ]
+          }
+        }
+      },
+      "Promocao": {
+        "type": "object",
+        "properties": {
+          "produto_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "loja_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "preco": {
+            "type": "number"
+          },
+          "restantes": {
+            "type": "integer"
+          },
+          "fim": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "NovoPedido": {
+        "type": "object",
+        "required": [
+          "p_tenant_slug",
+          "p_loja_slug",
+          "p_canal",
+          "p_itens",
+          "p_forma_pagamento"
+        ],
+        "properties": {
+          "p_tenant_slug": {
+            "type": "string",
+            "example": "loja-modelo"
+          },
+          "p_loja_slug": {
+            "type": "string",
+            "example": "savassi"
+          },
+          "p_canal": {
+            "type": "string",
+            "enum": [
+              "site",
+              "app",
+              "totem",
+              "pdv",
+              "balcao"
+            ]
+          },
+          "p_itens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "produto_id",
+                "quantidade"
+              ],
+              "properties": {
+                "produto_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "quantidade": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "gelada": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "Sem preço: o banco calcula."
+          },
+          "p_forma_pagamento": {
+            "type": "string",
+            "enum": [
+              "pix",
+              "credito",
+              "debito",
+              "dinheiro",
+              "nupay"
+            ]
+          },
+          "p_tipo_entrega": {
+            "type": "string",
+            "enum": [
+              "retirada",
+              "entrega"
+            ]
+          }
+        }
+      },
+      "Erro": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "42501"
+          },
+          "message": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      }
+    }
+  }
+}
