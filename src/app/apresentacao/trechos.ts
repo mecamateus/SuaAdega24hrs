@@ -23,3 +23,16 @@ export function listar(pasta: string, prefixo = ""): Parte {
   const nomes = readdirSync(join(/* turbopackIgnore: true */ process.cwd(), pasta)).sort();
   return { arquivo: pasta, linha: 0, codigo: nomes.map((n) => `${prefixo}${n}`).join("\n") };
 }
+
+/** Bloco inteiro a partir da linha que contém `inicio` (ou `voltar` linhas antes) até fechar na mesma indentação. */
+export function bloco(arquivo: string, inicio: string, voltar = 0): Parte {
+  const linhas = readFileSync(join(/* turbopackIgnore: true */ process.cwd(), arquivo), "utf8").split("\n");
+  const achou = linhas.findIndex((l) => l.includes(inicio));
+  if (achou < 0) throw new Error(`Trecho "${inicio}" não encontrado em ${arquivo}`);
+  const de = achou - voltar;
+  const recuo = linhas[de].match(/^ */)![0].length;
+  let ate = de + 1;
+  while (ate < linhas.length && !(linhas[ate].match(/^ */)![0].length === recuo && /^\s*[})\]]/.test(linhas[ate]))) ate++;
+  const sel = linhas.slice(de, ate + 1);
+  return { arquivo, linha: de + 1, codigo: sel.map((l) => l.slice(recuo)).join("\n") };
+}

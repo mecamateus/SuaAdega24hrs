@@ -1,12 +1,15 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
   ArrowRight, Boxes, Building2, Cloud, Code2, Container, Database, GitBranch, Layers, Lock, Network,
-  QrCode, Radio, Receipt, Rocket, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Store, Tag, Timer, Workflow, Zap,
+  CircleCheck, CircleX, FlaskConical, Globe, Monitor, QrCode, Radio, Receipt, Rocket, ShieldCheck, ShoppingBag, Smartphone, Sparkles, Store, Tag, Timer, Workflow, Zap,
 } from "lucide-react";
 
 import { AbasCodigo, type CardCodigo } from "./abas-codigo";
 import { Realce } from "./codigo";
-import { listar, trecho, type Parte } from "./trechos";
+import { AbasTestes, type GrupoTela } from "./abas-testes";
+import { resultadosDosTestes } from "./testes";
+import { bloco, listar, trecho, type Parte } from "./trechos";
 
 export const metadata = { title: "Apresentação do projeto" };
 
@@ -15,6 +18,36 @@ const M4 = "supabase/migrations/20261128000004_compras_locais.sql";
 const M6 = "supabase/migrations/20261128000006_promocoes.sql";
 
 const comNota = (p: Parte, nota?: string) => ({ arquivo: p.arquivo, linha: p.linha, nota, html: <Realce codigo={p.codigo} /> });
+
+function gruposDeTeste(): GrupoTela[] {
+  const icones: Record<string, ReactNode> = {
+    banco: <Database className="h-6 w-6" />,
+    api: <Globe className="h-6 w-6" />,
+    front: <Monitor className="h-6 w-6" />,
+  };
+  return resultadosDosTestes().map((g) => ({
+    id: g.id,
+    titulo: g.titulo,
+    ferramenta: g.ferramenta,
+    quando: g.quando,
+    total: g.testes.length,
+    passaram: g.testes.filter((t) => t.ok).length,
+    icone: icones[g.id],
+    cards: g.testes.map((t, i) => {
+      const codigo = t.arquivo.endsWith("casos.mjs") ? bloco(t.arquivo, `nome: "${t.nome}"`, 1) : bloco(t.arquivo, t.nome);
+      return {
+        id: `${g.id}-${i}`,
+        icone: t.ok ? <CircleCheck className="h-4 w-4 text-emerald-400" /> : <CircleX className="h-4 w-4 text-rose-400" />,
+        titulo: t.nome,
+        texto: [t.suite, `${t.ms} ms`].filter(Boolean).join(" · "),
+        partes: [comNota(codigo, t.ok ? "✓ passou na última execução" : "✗ falhou na última execução")],
+      };
+    }),
+  }));
+}
+
+const dataBR = (iso?: string) =>
+  iso ? new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }) : "—";
 
 /** Cada card aponta para o código que de fato implementa aquela decisão (lido do repositório no build). */
 function cardsKnowHow(): CardCodigo[] {
@@ -310,6 +343,37 @@ export default function Apresentacao() {
               );
             })}
           </div>
+        </section>
+
+        {/* testes */}
+        <section className="mt-28">
+          <Titulo
+            k="Testes"
+            t="Provado, não prometido"
+            d="Três suítes automáticas: regras do banco num Postgres real, contrato da API contra a especificação OpenAPI e fluxos do usuário num navegador de verdade. Clique em um teste para ver o código."
+          />
+          {(() => {
+            const grupos = gruposDeTeste();
+            const total = grupos.reduce((n, g) => n + g.total, 0);
+            const ok = grupos.reduce((n, g) => n + g.passaram, 0);
+            const ultima = grupos.map((g) => g.quando).filter(Boolean).sort().at(-1);
+            return (
+              <>
+                <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-4 py-1.5 font-semibold text-emerald-300">
+                    <FlaskConical className="h-4 w-4" /> {ok} de {total} testes passando
+                  </span>
+                  <span className="text-suave">última execução: {dataBR(ultima)}</span>
+                  <a href="/api-docs/index.html" className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-1.5 text-white/80 hover:border-marca/40 hover:text-marca">
+                    Especificação da API no Swagger <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+                <div className="mt-6">
+                  <AbasTestes grupos={grupos} />
+                </div>
+              </>
+            );
+          })()}
         </section>
 
         {/* CTA */}
