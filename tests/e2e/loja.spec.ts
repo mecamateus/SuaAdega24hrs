@@ -92,4 +92,14 @@ test.describe("Área da empresa", () => {
     await page.goto("/matriz");
     await expect(page).not.toHaveURL(/\/matriz$/);
   });
+
+  test("relatórios da matriz mostram o ranking de produtos e de filiais", async ({ page }) => {
+    await entrar(page, "Admin da matriz", /\/matriz/);
+    await page.goto("/matriz/relatorios?periodo=30");
+    await expect(page.getByRole("heading", { name: "Top 10 produtos mais vendidos" })).toBeVisible();
+    await expect(page.locator("ol li")).not.toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Ranking de filiais" })).toBeVisible();
+    const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "CSV" }).nth(1).click()]);
+    expect(csv.suggestedFilename()).toBe("rede-30d-ranking-produtos.csv");
+  });
 });
