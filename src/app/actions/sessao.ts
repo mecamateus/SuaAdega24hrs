@@ -25,7 +25,8 @@ export async function entrarDemo(perfil: string, volta: string) {
     const token = await tokenDoPerfil(perfil);
     const { error } = await sb.auth.verifyOtp({ type: "magiclink", token_hash: token });
     if (error) redirect("/login?erro=apresentacao");
-    await Promise.all([garantirNotasExemplo().catch(() => {}), garantirEquipeExemplo().catch(() => {})]);
+    // notas e equipe de exemplo só interessam aos painéis; o caixa abre direto, sem esperar por elas
+    if (volta !== "/pdv") await Promise.all([garantirNotasExemplo().catch(() => {}), garantirEquipeExemplo().catch(() => {})]);
   } else {
     (await cookies()).set(COOKIE_DEMO, perfil, { httpOnly: true, sameSite: "lax", path: "/", maxAge: 60 * 60 * 12 });
   }
