@@ -163,7 +163,6 @@ export default function Cena3D({ estatico = false }: { estatico?: boolean }) {
   return (
     <Canvas
       dpr={[1, 1.75]}
-      frameloop={estatico ? "demand" : "always"}
       camera={{ position: [0, 0.3, 6.2], fov: 38 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       // parado: o copo fica só no topo e rola junto com a página
