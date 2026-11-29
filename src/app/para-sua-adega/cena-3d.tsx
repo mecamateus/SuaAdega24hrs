@@ -1,186 +1,122 @@
 "use client";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
+import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
+import { PRODUTOS_CARROSSEL } from "./produtos";
 
-/** Progresso da rolagem da página inteira (0 no topo, 1 no fim). Lido a cada quadro. */
+
+/** Progresso da rolagem da página inteira (0 no topo, 1 no fim). */
 function progresso() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 }
-
-const fracao = (x: number) => x - Math.floor(x);
-
 const suave = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
 
-/** Perfil do copo (girado em volta do eixo Y): base grossa, parede fina, boca levemente aberta. */
-function perfilCopo() {
-  const p: THREE.Vector2[] = [];
-  p.push(new THREE.Vector2(0, -1.25));
-  p.push(new THREE.Vector2(0.78, -1.25));
-  p.push(new THREE.Vector2(0.82, -1.2));
-  p.push(new THREE.Vector2(0.98, 1.25));
-  p.push(new THREE.Vector2(0.93, 1.25));
-  p.push(new THREE.Vector2(0.75, -1.02));
-  p.push(new THREE.Vector2(0, -1.02));
-  return p;
-}
+type Anel = { itens: string[]; raio: number; y: number; inclinacao: number; sentido: 1 | -1; tamanho: number; brilho: number };
+type Estado = { giro: number; raio: number; opacidade: number; velocidade: number };
 
-function Copo({ estatico }: { estatico: boolean }) {
-  const grupo = useRef<THREE.Group>(null);
-  const liquido = useRef<THREE.Mesh>(null);
-  const gelos = useRef<(THREE.Group | null)[]>([]);
-  const bolhas = useRef<THREE.InstancedMesh>(null);
-  const perfil = useMemo(() => perfilCopo(), []);
-  const larg = typeof window !== "undefined" ? window.innerWidth : 1200;
-  const celular = larg < 768;
-
-  // cada gelo cai de uma altura e para num ponto dentro do copo
-  const GELOS = useMemo(
-    () => [
-      { x: -0.28, z: 0.12, y: 0.55, de: 0.0, rot: [0.4, 0.2, 0.1] },
-      { x: 0.3, z: -0.1, y: 0.35, de: 0.03, rot: [0.1, 0.7, 0.3] },
-      { x: 0.02, z: 0.3, y: 0.85, de: 0.06, rot: [0.6, 0.1, 0.5] },
-    ],
-    [],
+/** Um anel de produtos girando em volta do centro, cada produto sempre de frente para a câmera. */
+function AnelProdutos({ anel, estado }: { anel: Anel; estado: RefObject<Estado> }) {
+  const texturas = useTexture(anel.itens.map((s) => `/marketing/carrossel/${s}.webp`), (ts) =>
+    ts.forEach((t) => (t.colorSpace = THREE.SRGBColorSpace)),
   );
-  const N = 40;
-  // pseudoaleatório determinístico (mesmo resultado a cada render)
-  const sementes = useMemo(() => Array.from({ length: N }, (_, i) => [0, 1, 2].map((k) => fracao(Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453))), []);
-  const tmp = useMemo(() => new THREE.Object3D(), []);
+  const grupo = useRef<THREE.Group>(null);
+  const malhas = useRef<(THREE.Mesh | null)[]>([]);
+  const n = anel.itens.length;
+  const v = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((estado, dt) => {
-    // movimento reduzido: copo parado, cheio e com gelo, na posição do herói
-    const p = estatico ? 0.16 : progresso();
-    const t = estatico ? 0 : estado.clock.elapsedTime;
+  useFrame(({ camera }) => {
     const g = grupo.current;
     if (!g) return;
-
-    // trajetória: herói (direita) → acompanha as seções girando → volta ao centro no fim
-    // desktop: copo à direita do texto; celular: copo acima do título, depois "espiando" na borda
-    const meio = estatico ? 0 : suave(0.05, 0.2, p);
-    const fim = suave(0.965, 1, p);
-    const x = celular ? THREE.MathUtils.lerp(0, 1.25, meio) - 1.25 * fim : THREE.MathUtils.lerp(2.1, 3.2, meio) - 3.2 * fim;
-    const y = Math.sin(t * 0.8) * 0.06 + (celular ? THREE.MathUtils.lerp(1.15, -0.4, meio) + 1.75 * fim : -0.4 * meio + 1.7 * fim);
-    const escala = celular ? THREE.MathUtils.lerp(0.52, 0.42, meio) + 0.1 * fim : THREE.MathUtils.lerp(0.82, 0.62, meio) + 0.25 * fim;
-    if (estatico) {
-      g.position.set(x, y, 0);
-      g.scale.setScalar(escala);
-    } else {
-      g.position.lerp(new THREE.Vector3(x, y, 0), Math.min(1, dt * 4));
-      g.scale.setScalar(THREE.MathUtils.damp(g.scale.x, escala, 4, dt));
-    }
-    g.rotation.y = estatico ? 0.5 : p * Math.PI * 4 + t * 0.15;
-    g.rotation.z = Math.sin(t * 0.5) * 0.04 + (p - 0.5) * 0.1;
-
-    // o copo enche nos primeiros 15% da rolagem
-    const nivel = 0.5 + 0.42 * suave(0, 0.15, p);
-    if (liquido.current) {
-      liquido.current.scale.y = nivel;
-      liquido.current.position.y = -1.0 + 1.0 * nivel;
-    }
-
-    // gelos caem conforme a rolagem e depois boiam
-    GELOS.forEach((c, i) => {
-      const m = gelos.current[i];
-      if (!m) return;
-      const queda = suave(c.de, c.de + 0.1, p);
-      const alvoY = -1.0 + 2.0 * nivel - 0.35 + c.y * 0.4;
-      m.position.set(c.x, THREE.MathUtils.lerp(3.2 + i * 0.6, alvoY, queda) + Math.sin(t * 1.3 + i) * 0.03 * queda, c.z);
-      m.rotation.set(c.rot[0] + t * 0.2 * (1 - queda), c.rot[1] + p * 2, c.rot[2]);
-    });
-
-    // bolhas subindo dentro do líquido
-    if (bolhas.current) {
-      const topo = -1.0 + 2.0 * nivel;
-      sementes.forEach(([a, b, c], i) => {
-        const ciclo = (t * (0.25 + a * 0.35) + b) % 1;
-        const ang = c * Math.PI * 2;
-        const r = 0.15 + a * 0.5;
-        tmp.position.set(Math.cos(ang) * r, -0.95 + ciclo * (topo + 0.95), Math.sin(ang) * r);
-        tmp.scale.setScalar(0.015 + a * 0.025);
-        tmp.updateMatrix();
-        bolhas.current!.setMatrixAt(i, tmp.matrix);
-      });
-      bolhas.current.instanceMatrix.needsUpdate = true;
+    const e = estado.current;
+    g.rotation.set(anel.inclinacao, 0, 0);
+    for (let i = 0; i < n; i++) {
+      const m = malhas.current[i];
+      if (!m) continue;
+      const ang = (i / n) * Math.PI * 2 + e.giro * anel.sentido;
+      const r = anel.raio * e.raio;
+      m.position.set(Math.cos(ang) * r, anel.y, Math.sin(ang) * r);
+      m.getWorldPosition(v);
+      m.quaternion.copy(camera.quaternion); // sempre de frente
+      // atrás fica mais apagado e menor, na frente mais forte
+      const frente = THREE.MathUtils.clamp((v.z + r) / (2 * r), 0, 1);
+      (m.material as THREE.MeshBasicMaterial).opacity = e.opacidade * anel.brilho * (0.2 + 0.8 * frente);
+      m.scale.setScalar(anel.tamanho * (0.8 + 0.35 * frente));
     }
   });
 
   return (
     <group ref={grupo}>
-      {/* vidro */}
-      <mesh castShadow>
-        <latheGeometry args={[perfil, 96]} />
-        <meshPhysicalMaterial
-          transparent
-          opacity={0.22}
-          roughness={0.02}
-          metalness={0}
-          clearcoat={1}
-          clearcoatRoughness={0.02}
-          color="#f8fafc"
-          envMapIntensity={2.2}
-          depthWrite={false}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-      {/* bebida âmbar */}
-      <mesh ref={liquido} position={[0, -0.5, 0]}>
-        <cylinderGeometry args={[0.9, 0.76, 2, 64, 1]} />
-        <meshPhysicalMaterial
-          color="#f59e0b"
-          transparent
-          opacity={0.88}
-          roughness={0.08}
-          clearcoat={1}
-          envMapIntensity={1.2}
-          emissive="#b45309"
-          emissiveIntensity={0.55}
-        />
-      </mesh>
-      {/* gelo */}
-      {GELOS.map((_, i) => (
-        <group key={i} ref={(el) => void (gelos.current[i] = el)}>
-          <RoundedBox args={[0.42, 0.42, 0.42]} radius={0.07} smoothness={4}>
-            <meshPhysicalMaterial transparent opacity={0.55} roughness={0.15} clearcoat={1} color="#e0f2fe" envMapIntensity={2} emissive="#7dd3fc" emissiveIntensity={0.12} />
-          </RoundedBox>
-        </group>
+      {texturas.map((t, i) => (
+        <mesh key={i} ref={(el) => void (malhas.current[i] = el)}>
+          <planeGeometry args={[1, 1]} />
+          <meshBasicMaterial map={t} transparent depthWrite={false} toneMapped={false} />
+        </mesh>
       ))}
-      <instancedMesh ref={bolhas} args={[undefined, undefined, N]}>
-        <sphereGeometry args={[1, 10, 10]} />
-        <meshStandardMaterial color="#fde68a" transparent opacity={0.55} emissive="#fbbf24" emissiveIntensity={0.4} />
-      </instancedMesh>
     </group>
   );
 }
 
-/** Fundo 3D fixo da página de marketing. Sem arquivos externos: luzes e reflexos são gerados aqui. */
-export default function Cena3D({ estatico = false }: { estatico?: boolean }) {
+function Carrossel({ reduzido }: { reduzido: boolean }) {
+  const { size } = useThree();
+  const celular = size.width < 768;
+  const estado = useRef<Estado>({ giro: 0, raio: 1, opacidade: 1, velocidade: reduzido ? 0.25 : 16 });
+
+  const aneis = useMemo<Anel[]>(() => {
+    const a = PRODUTOS_CARROSSEL;
+    return celular
+      ? [
+          { itens: a.slice(0, 12), raio: 2.3, y: -0.9, inclinacao: 0.22, sentido: 1, tamanho: 1.2, brilho: 1 },
+          { itens: a.slice(12, 24), raio: 3.2, y: 2.2, inclinacao: -0.12, sentido: -1, tamanho: 0.8, brilho: 0.4 },
+        ]
+      : [
+          { itens: a.slice(0, 16), raio: 4.4, y: -1.1, inclinacao: 0.2, sentido: 1, tamanho: 1.5, brilho: 1 },
+          { itens: a.slice(16, 28), raio: 5.8, y: 2.1, inclinacao: -0.1, sentido: -1, tamanho: 1, brilho: 0.38 },
+          { itens: a.slice(28), raio: 3, y: -3, inclinacao: 0.35, sentido: -1, tamanho: 0.8, brilho: 0.28 },
+        ];
+  }, [celular]);
+
+  useFrame(({ camera }, dt) => {
+    const e = estado.current;
+    const p = progresso();
+    // abertura: começa girando muito rápido, como uma roleta, e desacelera para o giro normal (que continua rápido)
+    e.velocidade = THREE.MathUtils.damp(e.velocidade, reduzido ? 0.25 : 1.15, 1.4, dt);
+    // ao rolar o herói, acelera e a câmera mergulha no centro do carrossel
+    const mergulho = reduzido ? 0 : suave(0, 0.11, p);
+    const fim = suave(0.955, 1, p);
+    e.giro += dt * (e.velocidade + mergulho * 8 * (1 - fim));
+    e.raio = 1 + mergulho * 1.8 * (1 - fim);
+    e.opacidade = Math.max(0, 1 - suave(0.07, 0.12, p)) + fim * 0.85;
+    camera.position.z = THREE.MathUtils.lerp(celular ? 9.5 : 10, 1.5, mergulho * (1 - fim));
+    camera.position.y = 0.6 - mergulho * 0.6;
+    camera.lookAt(0, 0, 0);
+  });
+
+  return (
+    <>
+      {aneis.map((a, i) => (
+        <AnelProdutos key={i} anel={a} estado={estado} />
+      ))}
+    </>
+  );
+}
+
+/** Fundo 3D fixo da página comercial: carrossel de produtos que gira sozinho e reage à rolagem. */
+export default function Cena3D({ reduzido = false }: { reduzido?: boolean }) {
   return (
     <Canvas
       dpr={[1, 1.75]}
-      camera={{ position: [0, 0.3, 6.2], fov: 38 }}
+      camera={{ position: [0, 0.6, 10], fov: 45 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      // parado: o copo fica só no topo e rola junto com a página
-      style={estatico ? { position: "absolute", top: 0, left: 0, width: "100%", height: "100dvh", zIndex: 0, pointerEvents: "none" } : { position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
+      onCreated={({ gl }) => (gl.outputColorSpace = THREE.SRGBColorSpace)}
+      style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
       aria-hidden
     >
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[3, 5, 4]} intensity={1.6} color="#fff4d6" />
-      <pointLight position={[-3, -1, 2]} intensity={14} color="#f59e0b" distance={8} />
-      <pointLight position={[2.5, 2, -2]} intensity={10} color="#7dd3fc" distance={8} />
-      <Copo estatico={estatico} />
-      {/* "estúdio" de luz para os reflexos do vidro, gerado localmente */}
-      <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={3} position={[0, 4, 2]} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={2} color="#fbbf24" position={[-4, 0, 1]} rotation-y={Math.PI / 2} scale={[4, 6, 1]} />
-        <Lightformer form="rect" intensity={1.5} color="#7dd3fc" position={[4, 1, -1]} rotation-y={-Math.PI / 2} scale={[4, 6, 1]} />
-        <Lightformer form="ring" intensity={2} position={[0, 0, -5]} scale={3} />
-      </Environment>
+      <Carrossel reduzido={reduzido} />
     </Canvas>
   );
 }

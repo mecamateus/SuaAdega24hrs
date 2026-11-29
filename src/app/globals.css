@@ -181,3 +181,60 @@ html.moldura body {
     transition: none;
   }
 }
+
+/* ---------- Página comercial: abertura, herói, fita e holofote ---------- */
+.abertura {
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.9s;
+}
+.abertura-sai {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+@keyframes heroi-sobe {
+  from { opacity: 0; transform: translateY(0.6em) rotateX(-40deg); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.heroi-palavra {
+  display: inline-block;
+  opacity: 0;
+  animation: heroi-sobe 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transform-origin: 50% 100%;
+}
+.heroi-entra {
+  opacity: 0;
+  animation: heroi-sobe 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.titulo-heroi {
+  perspective: 800px;
+  text-shadow: 0 10px 60px rgb(0 0 0 / 0.85);
+}
+@keyframes fita-anda {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.fita {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.fita-trilho {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: fita-anda 28s linear infinite;
+}
+.fita-volta {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+.holofote {
+  background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgb(251 191 36 / 0.09), transparent 60%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroi-palavra,
+  .heroi-entra {
+    opacity: 1;
+    animation: none;
+  }
+  .fita-trilho {
+    animation-duration: 90s;
+  }
+}

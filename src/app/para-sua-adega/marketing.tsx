@@ -9,6 +9,7 @@ import {
 
 // o 3D só carrega no navegador, depois do resto da página
 const Cena3D = dynamic(() => import("./cena-3d"), { ssr: false });
+import { PRODUTOS_CARROSSEL } from "./produtos";
 
 /** Marca o elemento com data-visivel quando entra na tela (animações de entrada). */
 function useRevelar() {
@@ -65,6 +66,50 @@ function Contador({ ate, sufixo = "", prefixo = "" }: { ate: number; sufixo?: st
       {sufixo}
     </span>
   );
+}
+
+/** Abertura: relógio corre de 00:00 a 24:00 e a cortina sobe revelando a página. */
+function Abertura() {
+  const [h, setH] = useState(0);
+  const [saiu, setSaiu] = useState(false);
+  useEffect(() => {
+    const t0 = performance.now();
+    let id = 0;
+    const passo = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1300);
+      setH(Math.round(1440 * (1 - Math.pow(1 - k, 2.2))));
+      if (k < 1) id = requestAnimationFrame(passo);
+      else setTimeout(() => setSaiu(true), 250);
+    };
+    id = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(id);
+  }, []);
+  const hh = String(Math.floor(h / 60)).padStart(2, "0");
+  const mm = String(h % 60).padStart(2, "0");
+  return (
+    <div className={`abertura fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050404] ${saiu ? "abertura-sai" : ""}`} aria-hidden>
+      <div className="font-mono text-[18vw] font-bold leading-none tracking-tighter text-marca tabular-nums sm:text-[11rem]">
+        {hh}:{mm}
+      </div>
+      <div className="mt-4 text-xs uppercase tracking-[0.5em] text-suave">aberto o dia inteiro</div>
+    </div>
+  );
+}
+
+/** Luz que segue o mouse (só no computador). */
+function Holofote() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !ref.current) return;
+      ref.current.style.setProperty("--x", `${e.clientX}px`);
+      ref.current.style.setProperty("--y", `${e.clientY}px`);
+      ref.current.style.opacity = "1";
+    };
+    window.addEventListener("pointermove", mover);
+    return () => window.removeEventListener("pointermove", mover);
+  }, []);
+  return <div ref={ref} className="holofote pointer-events-none fixed inset-0 z-[1] opacity-0 transition-opacity duration-700" aria-hidden />;
 }
 
 function Celular({ src, alt, ativo }: { src: string; alt: string; ativo: boolean }) {
@@ -183,8 +228,10 @@ export function Marketing() {
       <div className="ambiente" aria-hidden>
         <span />
       </div>
-      {/* com "reduzir movimento" ligado no sistema, o copo aparece parado */}
-      <Cena3D estatico={reduzido} />
+      {/* com "reduzir movimento" ligado no sistema, o carrossel gira devagar e sem a abertura */}
+      <Cena3D reduzido={reduzido} />
+      {!reduzido && <Abertura />}
+      <Holofote />
 
       {/* topo */}
       <nav className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
@@ -204,23 +251,26 @@ export function Marketing() {
         </div>
       </nav>
 
-      {/* herói */}
-      <Secao className="flex min-h-[calc(100dvh-88px)] flex-col justify-end pb-24 pt-[34vh] md:justify-center md:pt-0">
-        <div className="max-w-2xl">
-          <span className="revelar inline-flex items-center gap-2 rounded-full border border-marca/30 bg-marca/10 px-3 py-1 text-xs font-medium text-marca" data-revelar>
-            <Clock className="h-3.5 w-3.5" /> Feito para adegas que não fecham
+      {/* herói: o carrossel 3D gira atrás do título */}
+      <Secao className="flex min-h-[calc(100dvh-88px)] flex-col items-center justify-center pb-28 text-center">
+        <span className="heroi-entra inline-flex items-center gap-2 rounded-full border border-marca/30 bg-black/40 px-3 py-1 text-xs font-medium text-marca backdrop-blur" style={{ animationDelay: "1.7s" }}>
+          <Clock className="h-3.5 w-3.5" /> Feito para adegas que não fecham
+        </span>
+        <h1 className="titulo-heroi mt-6 font-display text-[13vw] font-bold uppercase leading-[0.86] tracking-[-0.04em] sm:text-[9vw] lg:text-[8.5rem]">
+          {["Sua", "adega", "vende"].map((p, i) => (
+            <span key={p} className="heroi-palavra mr-[0.22em]" style={{ animationDelay: `${1.75 + i * 0.08}s` }}>
+              {p}
+            </span>
+          ))}
+          <span className="heroi-palavra block bg-gradient-to-r from-amber-200 via-marca to-orange-500 bg-clip-text text-transparent" style={{ animationDelay: "2s" }}>
+            24 horas.
           </span>
-          <h1 className="revelar mt-6 font-display text-5xl font-semibold leading-[0.98] tracking-tight sm:text-7xl lg:text-8xl" data-revelar>
-            Sua adega vende
-            <span className="block bg-gradient-to-r from-amber-200 via-marca to-orange-500 bg-clip-text text-transparent">24 horas.</span>
-            <span className="block text-white/90">Seu sistema também.</span>
-          </h1>
-          <p className="revelar mt-7 max-w-lg text-lg text-suave sm:text-xl" data-revelar>
-            Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo. Num só lugar.
-          </p>
-        </div>
-        <a href="#dor" className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-suave">
-          role para ver <ChevronDown className="h-4 w-4 animate-bounce" />
+        </h1>
+        <p className="heroi-entra mt-6 max-w-xl text-lg text-white/80 sm:text-xl" style={{ animationDelay: "2.25s" }}>
+          Seu sistema também. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
+        </p>
+        <a href="#dor" className="heroi-entra absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-suave" style={{ animationDelay: "2.5s" }}>
+          role para mergulhar <ChevronDown className="h-4 w-4 animate-bounce" />
         </a>
       </Secao>
 
@@ -240,6 +290,21 @@ export function Marketing() {
           ))}
         </div>
       </Secao>
+
+      {/* vitrine em fita: produtos passando rápido, duas faixas em sentidos opostos */}
+      <div className="relative z-10 mt-32 -rotate-3 space-y-4 py-6" aria-hidden>
+        {[0, 1].map((linha) => (
+          <div key={linha} className="fita overflow-hidden">
+            <div className={`fita-trilho ${linha ? "fita-volta" : ""}`}>
+              {[...PRODUTOS_CARROSSEL, ...PRODUTOS_CARROSSEL].map((sl, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={i} src={`/marketing/carrossel/${sl}.webp`} alt="" loading="lazy" className="h-24 w-24 shrink-0 object-contain sm:h-32 sm:w-32" />
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="text-center font-display text-sm uppercase tracking-[0.4em] text-marca">150 produtos · 4 lojas · 24 horas</p>
+      </div>
 
       {/* a dor */}
       <Secao id="dor" className="pt-36">
