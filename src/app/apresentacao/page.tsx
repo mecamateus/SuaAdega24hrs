@@ -106,7 +106,7 @@ function cardsKnowHow(): CardCodigo[] {
       id: "versionado",
       icone: <GitBranch className={ic} />,
       titulo: "Banco versionado",
-      texto: "9 migrações SQL em sequência, seed gerado por script e dados de apresentação recriáveis com um clique.",
+      texto: "10 migrações SQL em sequência, seed gerado por script e dados de apresentação recriáveis com um clique.",
       partes: [
         comNota(listar("supabase/migrations"), "Cada mudança no banco é um arquivo numerado, aplicado em ordem. Qualquer ambiente novo é recriado do zero."),
         comNota(trecho("package.json", '"seed:gerar"', 1), "O catálogo de 150 produtos e o estoque de cada filial são gerados por script a partir de um JSON."),
