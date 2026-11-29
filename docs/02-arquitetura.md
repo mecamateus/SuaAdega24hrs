@@ -1,5 +1,7 @@
 # Arquitetura
 
+> **Documento histórico (primeira versão do produto, visão técnica inicial).** A arquitetura atual, com diagramas C4 e decisões registradas, está em [`docs/academico`](academico/04-Arquitetura-da-Solucao.md).
+
 ```
  Celular / PC / Tablet do caixa / Totem
             │  (PWA — mesma aplicação)

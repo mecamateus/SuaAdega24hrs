@@ -1,34 +1,32 @@
 # Roadmap
 
-## Fase 0: base ✅ (este commit)
-- [x] Next.js 16 + Supabase + PWA, deploy no Vercel
-- [x] Schema multi-tenant com RLS, baixa atômica de estoque e histórico
-- [x] Loja on-line: vitrine, produto, carrinho, checkout (entrega/retirada, gelada/natural, troco)
-- [x] Confirmação de 18+
-- [x] Painel: visão geral, pedidos ao vivo, estoque com entradas e perdas
-- [x] PDV e totem
-- [x] App do entregador
-- [x] Modo demonstração
+## Entregue (demonstração)
+- [x] Next.js 16 + Supabase + PWA, deploy no Vercel (site e app do cliente) e Docker
+- [x] Matriz e filiais: estoque, loja online e carrinho por filial
+- [x] Pagamento por Pix (BR Code e QR Code), cartão e NuPay (simulados) e pedido no WhatsApp da filial
+- [x] Painel da filial: pedidos ao vivo, estoque com histórico, caixa (PDV) e totem, equipe
+- [x] Reposição filial → matriz com envio parcial e confirmação de recebimento
+- [x] Compras locais com nota fiscal obrigatória e transparência para a matriz
+- [x] Promoções por lote de unidades e prazo, com encerramento automático
+- [x] Catálogo único com "incluir em todas as filiais" e convite de equipe por e-mail
+- [x] Alertas de estoque com "visto" por usuário
+- [x] Relatórios e dashboard (vendas por dia, top produtos, pagamento, canal, horário, ranking de filiais, CSV)
+- [x] 150 produtos com foto própria
+- [x] Testes automatizados (banco, API/OpenAPI, Playwright) e CI no GitHub Actions
+- [x] Documentação acadêmica, ADRs, runbook e checklist de segurança
 
-## Fase 1: primeiro cliente real
-- [ ] Escolher a adega piloto: nome, logo, cores, endereço, horário, taxa e raio
-- [ ] Fotos reais dos produtos (sessão na loja) → Supabase Storage
-- [ ] Cadastro e edição de produtos e categorias no painel, com upload de foto
-- [ ] Cadastro de equipe e entregadores no painel (convite por e-mail)
-- [ ] Acompanhamento do pedido pelo cliente (link com token, sem login)
-- [ ] Aviso sonoro e notificação de novo pedido no painel
-- [ ] Domínio próprio no Vercel
-- [ ] Política de privacidade e termos (LGPD)
-
-## Fase 2: pagamento e retenção
-- [ ] PIX on-line (Mercado Pago ou Asaas) com webhook de confirmação
-- [ ] Web Push: "seu pedido saiu para entrega"
-- [ ] Cupons e combos (ex.: kit churrasco = carvão + gelo + cerveja)
-- [ ] Cálculo de taxa por bairro/distância
-- [ ] Relatórios: produtos mais vendidos, giro, ruptura, exportação CSV
-
-## Fase 3: marketplaces e SaaS
-- [ ] Integração iFood (Merchant API) → `canal = 'ifood'`
-- [ ] 99Food e Uber Direct
-- [ ] Multi-adega por subdomínio + onboarding self-service
+## Antes de um cliente real
+- [ ] Login com senha ou link por e-mail (desligar o modo apresentação) e rotação das chaves
+- [ ] Gateway de pagamento real (Mercado Pago, Pagar.me ou Asaas) com webhook assinado
 - [ ] Emissão de NFC-e
+- [ ] Política de privacidade e termos (LGPD)
+- [ ] Monitoramento de erros, backups e domínio próprio
+- [ ] Horário de funcionamento e área de entrega por filial
+
+## Depois
+- [ ] App para administradores
+- [ ] Relatórios avançados: margem, curva ABC, giro e previsão de reposição
+- [ ] Web Push: "seu pedido saiu para entrega"
+- [ ] Cupons e combos (kit churrasco = carvão + gelo + cerveja)
+- [ ] Integração com iFood, 99Food e Uber Direct
+- [ ] Multiempresa por subdomínio com cadastro self-service

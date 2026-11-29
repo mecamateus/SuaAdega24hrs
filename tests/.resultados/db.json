@@ -1,12 +1,12 @@
 {
-  "quando": "2026-11-29T01:40:09.449Z",
+  "quando": "2026-11-29T03:38:08.485Z",
   "testes": [
     {
       "nome": "venda online baixa o estoque da filial e registra a movimentação",
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 15,
-      "ms": 17,
+      "ms": 14,
       "ok": true
     },
     {
@@ -14,7 +14,7 @@
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 25,
-      "ms": 5,
+      "ms": 3,
       "ok": true
     },
     {
@@ -22,7 +22,7 @@
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 34,
-      "ms": 3,
+      "ms": 2,
       "ok": true
     },
     {
@@ -38,7 +38,7 @@
       "suite": "Concorrência",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 52,
-      "ms": 33,
+      "ms": 21,
       "ok": true
     },
     {
@@ -46,7 +46,7 @@
       "suite": "Promoções",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 76,
-      "ms": 6,
+      "ms": 5,
       "ok": true
     },
     {
@@ -70,7 +70,7 @@
       "suite": "Pagamento",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 116,
-      "ms": 3,
+      "ms": 7,
       "ok": true
     },
     {
@@ -78,7 +78,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 137,
-      "ms": 9,
+      "ms": 7,
       "ok": true
     },
     {
@@ -86,7 +86,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 148,
-      "ms": 4,
+      "ms": 2,
       "ok": true
     },
     {
@@ -94,7 +94,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 156,
-      "ms": 3,
+      "ms": 1,
       "ok": true
     },
     {
@@ -102,7 +102,7 @@
       "suite": "Compras locais",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 165,
-      "ms": 5,
+      "ms": 3,
       "ok": true
     }
   ]
