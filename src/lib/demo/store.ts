@@ -64,8 +64,9 @@ function produtosDemo() {
       preco: p.preco,
       preco_promocional: null as number | null,
       imagem_url: "img" in p ? (p.img ?? null) : null,
-      imagem_credito: "credito" in p ? (p.credito ?? null) : null,
-      imagem_credito_url: "credito_url" in p ? (p.credito_url ?? null) : null,
+      // todas as fotos agora são próprias; o crédito só existe para imagem externa
+      imagem_credito: ((p as { credito?: string }).credito ?? null) as string | null,
+      imagem_credito_url: ((p as { credito_url?: string }).credito_url ?? null) as string | null,
       destaque: "destaque" in p ? !!p.destaque : false,
     };
   });
