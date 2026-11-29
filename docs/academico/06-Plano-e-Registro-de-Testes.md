@@ -71,6 +71,8 @@ Os resultados ficam em `tests/.resultados/*.json` e alimentam a seção **Testes
 | CT-45 | Filial pede reposição e a matriz aprova o envio | RF-12, RF-20 | ✅ |
 | CT-46 | Filial não acessa o painel da matriz | RNF-03 | ✅ |
 | CT-47 | Relatórios da matriz mostram rankings e exportam CSV | RF-23 | ✅ |
+| CT-48 | "Abrir o caixa" na apresentação entra direto na tela de venda | RF-14 | ✅ |
+| CT-49 | Pix na demonstração é aprovado sozinho ao chegar à etapa final | RF-06, RE-02 | ✅ |
 
 ## Defeitos encontrados
 

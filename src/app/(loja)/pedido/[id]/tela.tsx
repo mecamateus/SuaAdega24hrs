@@ -47,10 +47,20 @@ export function TelaPedido({ pedido, lojaNome, qr, whatsapp, simulado }: Props) 
     return () => clearInterval(t);
   }, [pedido.id, pg, status]);
 
+  // Demonstração: todo pagamento que chega à etapa final é aprovado. O Pix confirma sozinho em alguns segundos.
+  const [confirmaEm, setConfirmaEm] = useState(simulado && pedido.forma_pagamento === "pix" && pg === "aguardando" ? 6 : null);
+  useEffect(() => {
+    if (confirmaEm == null || pendente) return;
+    const t = setTimeout(() => (confirmaEm <= 1 ? pagar(true, false) : setConfirmaEm(confirmaEm - 1)), 1000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [confirmaEm, pendente]);
+
   /** abre o WhatsApp numa aba já reservada no clique (o navegador bloqueia pop-up fora do clique) */
-  function pagar(aprovado = true) {
+  function pagar(aprovado = true, doClique = true) {
     setErro(null);
-    const aba = aprovado && whatsapp ? window.open("about:blank", "_blank") : null;
+    setConfirmaEm(null);
+    const aba = aprovado && whatsapp && doClique ? window.open("about:blank", "_blank") : null;
     iniciar(async () => {
       const r = await simularPagamento(pedido.id, aprovado);
       if (!r.ok) {
@@ -235,12 +245,11 @@ export function TelaPedido({ pedido, lojaNome, qr, whatsapp, simulado }: Props) 
 
         {simulado && pedido.forma_pagamento === "pix" && (
           <div className="flex flex-wrap gap-2 border-t border-white/10 pt-4">
-            <span className="w-full text-xs text-suave">Demonstração — simular o retorno do banco:</span>
+            <span className="w-full text-xs text-suave">
+              Demonstração: o banco confirma o Pix {confirmaEm != null ? `em ${confirmaEm}s` : "agora"}.
+            </span>
             <button onClick={() => pagar(true)} disabled={pendente} className="rounded-full bg-emerald-400 px-4 py-2 text-sm font-semibold text-black disabled:opacity-50">
-              Pix recebido
-            </button>
-            <button onClick={() => pagar(false)} disabled={pendente} className="rounded-full border border-white/10 px-4 py-2 text-sm text-white/70">
-              Recusar
+              Já paguei
             </button>
           </div>
         )}

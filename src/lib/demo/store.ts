@@ -173,7 +173,8 @@ function criarBanco(): Banco {
         const subtotal = itens.reduce((s, i) => s + i.preco_unitario * i.quantidade, 0);
         const entrega = r() > 0.35;
         const recente = d === 0 && k >= n - 3;
-        const status: StatusPedido = recente ? (["confirmado", "em_preparo", "pronto"] as const)[k % 3] : r() > 0.95 ? "cancelado" : "entregue";
+        // demonstração: todo pedido termina com sucesso (r() mantém a mesma sequência aleatória)
+        const status = (recente ? (["confirmado", "em_preparo", "pronto"] as const)[k % 3] : (r(), "entregue")) as StatusPedido;
         const taxa = entrega ? l.taxa_entrega : 0;
         db.pedidos.push({
           id: `d${db.seq.pedido}`,
