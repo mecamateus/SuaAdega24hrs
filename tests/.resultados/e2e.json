@@ -81,7 +81,7 @@
       "specs": [
         {
           "title": "Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozinho",
-          "ok": true,
+          "ok": false,
           "tags": [],
           "tests": [
             {
@@ -92,20 +92,55 @@
               "projectName": "desktop",
               "results": [
                 {
-                  "workerIndex": 0,
+                  "workerIndex": 9,
                   "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 9427,
-                  "errors": [],
+                  "status": "failed",
+                  "duration": 257,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/centro\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/centro\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/centro\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/centro\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:115:14",
+                    "location": {
+                      "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                      "column": 14,
+                      "line": 115
+                    },
+                    "snippet": "  113 | test(\"Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozinho\", async ({ page }) => {\n  114 |   await maior18(page);\n> 115 |   await page.goto(\"/f/centro\");\n      |              ^\n  116 |   const adicionar = page.locator(\"button[aria-label^='Adicionar']\");\n  117 |   for (let i = 0; i < 4; i++) await adicionar.nth(i).click();\n  118 |   await page.goto(\"/carrinho\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 14,
+                        "line": 115
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/centro\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/centro\", waiting until \"load\"\u001b[22m\n\n\n  113 | test(\"Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozinho\", async ({ page }) => {\n  114 |   await maior18(page);\n> 115 |   await page.goto(\"/f/centro\");\n      |              ^\n  116 |   const adicionar = page.locator(\"button[aria-label^='Adicionar']\");\n  117 |   for (let i = 0; i < 4; i++) await adicionar.nth(i).click();\n  118 |   await page.goto(\"/carrinho\");\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:115:14"
+                    }
+                  ],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T02:01:48.920Z",
+                  "startTime": "2026-11-29T02:02:28.989Z",
                   "annotations": [],
-                  "attachments": []
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/claude/suaadega24hrs/test-results/loja-Pix-na-demonstração-c-fa221-agamento-é-aprovado-sozinho-desktop/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/claude/suaadega24hrs/test-results/loja-Pix-na-demonstração-c-fa221-agamento-é-aprovado-sozinho-desktop/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                    "column": 14,
+                    "line": 115
+                  }
                 }
               ],
-              "status": "expected"
+              "status": "unexpected"
             }
           ],
           "id": "882b3d1bb25d2ecfa8d2-06dc16d8e534099d11eb",
@@ -123,7 +158,7 @@
           "specs": [
             {
               "title": "verificação de idade bloqueia a loja até o cliente confirmar",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -136,18 +171,53 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1559,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 297,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:14:16",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 16,
+                          "line": 14
+                        },
+                        "snippet": "  12 | test.describe(\"Loja online\", () => {\n  13 |   test(\"verificação de idade bloqueia a loja até o cliente confirmar\", async ({ page }) => {\n> 14 |     await page.goto(\"/\");\n     |                ^\n  15 |     await expect(page.getByRole(\"dialog\")).toContainText(\"Você tem 18 anos ou mais?\");\n  16 |     await page.getByRole(\"button\", { name: \"Sim, tenho\" }).click();\n  17 |     await expect(page.getByRole(\"dialog\")).toHaveCount(0);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 16,
+                            "line": 14
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n\n\n  12 | test.describe(\"Loja online\", () => {\n  13 |   test(\"verificação de idade bloqueia a loja até o cliente confirmar\", async ({ page }) => {\n> 14 |     await page.goto(\"/\");\n     |                ^\n  15 |     await expect(page.getByRole(\"dialog\")).toContainText(\"Você tem 18 anos ou mais?\");\n  16 |     await page.getByRole(\"button\", { name: \"Sim, tenho\" }).click();\n  17 |     await expect(page.getByRole(\"dialog\")).toHaveCount(0);\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:14:16"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:31.596Z",
+                      "startTime": "2026-11-29T02:02:20.679Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-verificaç-c451b-oja-até-o-cliente-confirmar-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-verificaç-c451b-oja-até-o-cliente-confirmar-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 16,
+                        "line": 14
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-9f2c2f17179f795e5340",
@@ -157,7 +227,7 @@
             },
             {
               "title": "buscar um produto e apagar a busca volta para a vitrine",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -168,20 +238,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 1,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1854,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 294,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:22:16",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 16,
+                          "line": 22
+                        },
+                        "snippet": "  20 |   test(\"buscar um produto e apagar a busca volta para a vitrine\", async ({ page }) => {\n  21 |     await maior18(page);\n> 22 |     await page.goto(\"/\");\n     |                ^\n  23 |     const busca = page.getByRole(\"searchbox\").first();\n  24 |     await busca.fill(\"heineken\");\n  25 |     await busca.press(\"Enter\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 16,
+                            "line": 22
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/\", waiting until \"load\"\u001b[22m\n\n\n  20 |   test(\"buscar um produto e apagar a busca volta para a vitrine\", async ({ page }) => {\n  21 |     await maior18(page);\n> 22 |     await page.goto(\"/\");\n     |                ^\n  23 |     const busca = page.getByRole(\"searchbox\").first();\n  24 |     await busca.fill(\"heineken\");\n  25 |     await busca.press(\"Enter\");\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:22:16"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:33.375Z",
+                      "startTime": "2026-11-29T02:02:21.613Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-buscar-um-2fcf8--busca-volta-para-a-vitrine-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-buscar-um-2fcf8--busca-volta-para-a-vitrine-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 16,
+                        "line": 22
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-20829bbe3b7a8cf4b803",
@@ -191,7 +296,7 @@
             },
             {
               "title": "o carrinho é separado por filial",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -202,20 +307,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 2,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2299,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 261,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:33:16",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 16,
+                          "line": 33
+                        },
+                        "snippet": "  31 |   test(\"o carrinho é separado por filial\", async ({ page }) => {\n  32 |     await maior18(page);\n> 33 |     await page.goto(\"/f/savassi\");\n     |                ^\n  34 |     await page.locator(\"button[aria-label^='Adicionar']\").first().click();\n  35 |     await page.goto(\"/carrinho\");\n  36 |     await expect(page.getByText(\"Ir para o pagamento\")).toBeVisible();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 16,
+                            "line": 33
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n\n\n  31 |   test(\"o carrinho é separado por filial\", async ({ page }) => {\n  32 |     await maior18(page);\n> 33 |     await page.goto(\"/f/savassi\");\n     |                ^\n  34 |     await page.locator(\"button[aria-label^='Adicionar']\").first().click();\n  35 |     await page.goto(\"/carrinho\");\n  36 |     await expect(page.getByText(\"Ir para o pagamento\")).toBeVisible();\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:33:16"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:35.236Z",
+                      "startTime": "2026-11-29T02:02:22.506Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-o-carrinho-é-separado-por-filial-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-o-carrinho-é-separado-por-filial-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 16,
+                        "line": 33
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-7c94868d8c88c30af6d6",
@@ -225,7 +365,7 @@
             },
             {
               "title": "checkout com Pix gera o QR Code e, pago, abre o WhatsApp da filial",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -236,20 +376,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 3316,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 296,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:44:16",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 16,
+                          "line": 44
+                        },
+                        "snippet": "  42 |   test(\"checkout com Pix gera o QR Code e, pago, abre o WhatsApp da filial\", async ({ page, context }) => {\n  43 |     await maior18(page);\n> 44 |     await page.goto(\"/f/savassi\");\n     |                ^\n  45 |     const adicionar = page.locator(\"button[aria-label^='Adicionar']\");\n  46 |     for (let i = 0; i < 4; i++) await adicionar.nth(i).click();\n  47 |     await page.goto(\"/carrinho\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 16,
+                            "line": 44
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/f/savassi\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/f/savassi\", waiting until \"load\"\u001b[22m\n\n\n  42 |   test(\"checkout com Pix gera o QR Code e, pago, abre o WhatsApp da filial\", async ({ page, context }) => {\n  43 |     await maior18(page);\n> 44 |     await page.goto(\"/f/savassi\");\n     |                ^\n  45 |     const adicionar = page.locator(\"button[aria-label^='Adicionar']\");\n  46 |     for (let i = 0; i < 4; i++) await adicionar.nth(i).click();\n  47 |     await page.goto(\"/carrinho\");\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:44:16"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:37.542Z",
+                      "startTime": "2026-11-29T02:02:23.419Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-checkout--d47f4-o-abre-o-WhatsApp-da-filial-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Loja-online-checkout--d47f4-o-abre-o-WhatsApp-da-filial-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 16,
+                        "line": 44
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-3c461356d04287dbb9d8",
@@ -267,7 +442,7 @@
           "specs": [
             {
               "title": "admin da matriz entra sem senha e vê a rede inteira",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -278,20 +453,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 4,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1145,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 277,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:68:11",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 14,
+                          "line": 7
+                        },
+                        "snippet": "   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 14,
+                            "line": 7
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n\n   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:68:11"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:40.871Z",
+                      "startTime": "2026-11-29T02:02:24.374Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-admin-01889-m-senha-e-vê-a-rede-inteira-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-admin-01889-m-senha-e-vê-a-rede-inteira-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 14,
+                        "line": 7
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-1f3a575bf3c81531d814",
@@ -301,7 +511,7 @@
             },
             {
               "title": "a filial pede reposição e a matriz aprova o envio",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -312,20 +522,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 5,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2945,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 156,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:76:11",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 14,
+                          "line": 7
+                        },
+                        "snippet": "   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 14,
+                            "line": 7
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n\n   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:76:11"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:42.030Z",
+                      "startTime": "2026-11-29T02:02:25.318Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-a-fil-5e426-o-e-a-matriz-aprova-o-envio-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-a-fil-5e426-o-e-a-matriz-aprova-o-envio-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 14,
+                        "line": 7
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-d24f7aca0d22a41ef98a",
@@ -335,7 +580,7 @@
             },
             {
               "title": "a filial não acessa o painel da matriz",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -346,20 +591,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 6,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1116,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 280,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:91:11",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 14,
+                          "line": 7
+                        },
+                        "snippet": "   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 14,
+                            "line": 7
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n\n   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:91:11"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:44.984Z",
+                      "startTime": "2026-11-29T02:02:26.263Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-a-filial-não-acessa-o-painel-da-matriz-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-a-filial-não-acessa-o-painel-da-matriz-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 14,
+                        "line": 7
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-c5f2cf33a77227d8b963",
@@ -369,7 +649,7 @@
             },
             {
               "title": "relatórios da matriz mostram o ranking de produtos e de filiais",
-              "ok": true,
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -380,20 +660,55 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1640,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 299,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:97:11",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 14,
+                          "line": 7
+                        },
+                        "snippet": "   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 14,
+                            "line": 7
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/login\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/login\", waiting until \"load\"\u001b[22m\n\n\n   5 | /** Login por perfil (modo apresentação): um clique, sem senha. */\n   6 | async function entrar(page: Page, perfil: string, destino: RegExp) {\n>  7 |   await page.goto(\"/login\");\n     |              ^\n   8 |   await page.getByText(perfil).click();\n   9 |   await expect(page).toHaveURL(destino);\n  10 | }\n    at entrar (/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:7:14)\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:97:11"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:46.125Z",
+                      "startTime": "2026-11-29T02:02:27.169Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-relat-fce18-ng-de-produtos-e-de-filiais-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-relat-fce18-ng-de-produtos-e-de-filiais-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 14,
+                        "line": 7
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
               "id": "882b3d1bb25d2ecfa8d2-03099a48672e4e35897f",
@@ -402,8 +717,8 @@
               "column": 7
             },
             {
-              "title": "na apresentação, \"Abrir o caixa\" entra direto na tela de venda do PDV",
-              "ok": true,
+              "title": "na apresentação, o botão Abrir o caixa entra direto na tela de venda do PDV",
+              "ok": false,
               "tags": [],
               "tests": [
                 {
@@ -414,23 +729,58 @@
                   "projectName": "desktop",
                   "results": [
                     {
-                      "workerIndex": 0,
+                      "workerIndex": 8,
                       "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 1057,
-                      "errors": [],
+                      "status": "failed",
+                      "duration": 311,
+                      "error": {
+                        "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/apresentacao\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/apresentacao\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/apresentacao\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/apresentacao\", waiting until \"load\"\u001b[22m\n\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:107:16",
+                        "location": {
+                          "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                          "column": 16,
+                          "line": 107
+                        },
+                        "snippet": "  105 |\n  106 |   test(\"na apresentação, o botão Abrir o caixa entra direto na tela de venda do PDV\", async ({ page }) => {\n> 107 |     await page.goto(\"/apresentacao\");\n      |                ^\n  108 |     await page.getByRole(\"button\", { name: \"Abrir o caixa (PDV)\" }).click();\n  109 |     await expect(page).toHaveURL(/\\/pdv$/);\n  110 |   });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                            "column": 16,
+                            "line": 107
+                          },
+                          "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3123/apresentacao\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3123/apresentacao\", waiting until \"load\"\u001b[22m\n\n\n  105 |\n  106 |   test(\"na apresentação, o botão Abrir o caixa entra direto na tela de venda do PDV\", async ({ page }) => {\n> 107 |     await page.goto(\"/apresentacao\");\n      |                ^\n  108 |     await page.getByRole(\"button\", { name: \"Abrir o caixa (PDV)\" }).click();\n  109 |     await expect(page).toHaveURL(/\\/pdv$/);\n  110 |   });\n    at /home/claude/suaadega24hrs/tests/e2e/loja.spec.ts:107:16"
+                        }
+                      ],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T02:01:47.815Z",
+                      "startTime": "2026-11-29T02:02:28.107Z",
                       "annotations": [],
-                      "attachments": []
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-na-ap-80c5e-eto-na-tela-de-venda-do-PDV-desktop/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/claude/suaadega24hrs/test-results/loja-Área-da-empresa-na-ap-80c5e-eto-na-tela-de-venda-do-PDV-desktop/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/claude/suaadega24hrs/tests/e2e/loja.spec.ts",
+                        "column": 16,
+                        "line": 107
+                      }
                     }
                   ],
-                  "status": "expected"
+                  "status": "unexpected"
                 }
               ],
-              "id": "882b3d1bb25d2ecfa8d2-c4b5e9633f4b1505dd01",
+              "id": "882b3d1bb25d2ecfa8d2-132596fca978585b2e9b",
               "file": "loja.spec.ts",
               "line": 106,
               "column": 7
@@ -442,11 +792,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T02:01:30.744Z",
-    "duration": 27892.354,
-    "expected": 10,
+    "startTime": "2026-11-29T02:02:19.779Z",
+    "duration": 9825.568000000001,
+    "expected": 0,
     "skipped": 0,
-    "unexpected": 0,
+    "unexpected": 10,
     "flaky": 0
   }
 }
