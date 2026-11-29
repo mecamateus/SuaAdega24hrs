@@ -1,0 +1,95 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const maior18 = async (page: Page) => page.addInitScript(() => localStorage.setItem("sa24:maior18", "sim"));
+
+/** Login por perfil (modo apresentação): um clique, sem senha. */
+async function entrar(page: Page, perfil: string, destino: RegExp) {
+  await page.goto("/login");
+  await page.getByText(perfil).click();
+  await expect(page).toHaveURL(destino);
+}
+
+test.describe("Loja online", () => {
+  test("verificação de idade bloqueia a loja até o cliente confirmar", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("dialog")).toContainText("Você tem 18 anos ou mais?");
+    await page.getByRole("button", { name: "Sim, tenho" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("buscar um produto e apagar a busca volta para a vitrine", async ({ page }) => {
+    await maior18(page);
+    await page.goto("/");
+    const busca = page.getByRole("searchbox").first();
+    await busca.fill("heineken");
+    await busca.press("Enter");
+    await expect(page).toHaveURL(/\/busca\?q=heineken/);
+    await busca.fill("");
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("o carrinho é separado por filial", async ({ page }) => {
+    await maior18(page);
+    await page.goto("/f/savassi");
+    await page.locator("button[aria-label^='Adicionar']").first().click();
+    await page.goto("/carrinho");
+    await expect(page.getByText("Ir para o pagamento")).toBeVisible();
+    await page.goto("/f/pampulha");
+    await page.goto("/carrinho");
+    await expect(page.getByText("Ir para o pagamento")).toHaveCount(0);
+  });
+
+  test("checkout com Pix gera o QR Code e, pago, abre o WhatsApp da filial", async ({ page, context }) => {
+    await maior18(page);
+    await page.goto("/f/savassi");
+    const adicionar = page.locator("button[aria-label^='Adicionar']");
+    for (let i = 0; i < 4; i++) await adicionar.nth(i).click();
+    await page.goto("/carrinho");
+    await page.fill("input[name=nome]", "Cliente Teste");
+    await page.fill("input[name=telefone]", "31988887777");
+    await page.fill("input[name=logradouro]", "Rua Pernambuco");
+    await page.fill("input[name=numero]", "100");
+    await page.fill("input[name=bairro]", "Savassi");
+    await page.getByText("Ir para o pagamento").click();
+    await expect(page).toHaveURL(/\/pedido\//);
+    const pix = await page.locator("input[readonly]").first().inputValue();
+    expect(pix.startsWith("000201")).toBeTruthy(); // BR Code do Pix
+    // não sai para a internet: responde o WhatsApp localmente e só confere o link montado
+    await context.route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ body: "whatsapp" }));
+    const [whats] = await Promise.all([context.waitForEvent("page"), page.getByText("Pix recebido").click()]);
+    await expect(page.getByText("Pagamento aprovado")).toBeVisible();
+    await whats.waitForURL(/wa\.me|whatsapp/);
+    expect(decodeURIComponent(whats.url())).toMatch(/em preparação|Pedido/i);
+  });
+});
+
+test.describe("Área da empresa", () => {
+  test("admin da matriz entra sem senha e vê a rede inteira", async ({ page }) => {
+    await entrar(page, "Admin da matriz", /\/matriz/);
+    await expect(page.getByRole("heading", { name: "Visão geral da rede" })).toBeVisible();
+    await page.goto("/matriz/filiais");
+    for (const f of ["Savassi", "Pampulha", "Centro"]) await expect(page.getByText(new RegExp(f)).first()).toBeVisible();
+  });
+
+  test("a filial pede reposição e a matriz aprova o envio", async ({ browser }) => {
+    const filial = await (await browser.newContext()).newPage();
+    await entrar(filial, "Filial Savassi", /\/admin/);
+    await filial.goto("/admin/estoque?filtro=baixo");
+    await filial.getByRole("button", { name: /Enviar para a matriz/ }).click();
+    await expect(filial.getByText(/Solicitação enviada/)).toBeVisible();
+
+    const matriz = await (await browser.newContext()).newPage();
+    await entrar(matriz, "Admin da matriz", /\/matriz/);
+    await matriz.goto("/matriz/reposicao");
+    const aprovar = matriz.locator("button:has-text('Aprovar e enviar'), button:has-text('Enviar parcial')").first();
+    await expect(aprovar).toBeVisible();
+    await aprovar.click();
+    await expect(matriz.getByText(/enviad/i).first()).toBeVisible();
+  });
+
+  test("a filial não acessa o painel da matriz", async ({ page }) => {
+    await entrar(page, "Filial Savassi", /\/admin/);
+    await page.goto("/matriz");
+    await expect(page).not.toHaveURL(/\/matriz$/);
+  });
+});

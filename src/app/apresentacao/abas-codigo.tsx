@@ -11,12 +11,12 @@ export type CardCodigo = {
 };
 
 /** Cards à esquerda; ao clicar, o painel de código à direita mostra o trecho real daquele card. */
-export function AbasCodigo({ cards, rodape }: { cards: CardCodigo[]; rodape?: ReactNode }) {
+export function AbasCodigo({ cards, rodape, compacto = false }: { cards: CardCodigo[]; rodape?: ReactNode; compacto?: boolean }) {
   const [ativo, setAtivo] = useState(cards[0]?.id);
   const card = cards.find((c) => c.id === ativo) ?? cards[0];
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_1.15fr]">
-      <div className="grid content-start gap-3 sm:grid-cols-2">
+      <div className={`grid content-start ${compacto ? "max-h-[640px] gap-2 overflow-auto pr-1" : "gap-3 sm:grid-cols-2"}`}>
         {cards.map((c) => {
           const sel = c.id === card.id;
           return (
@@ -25,16 +25,29 @@ export function AbasCodigo({ cards, rodape }: { cards: CardCodigo[]; rodape?: Re
               type="button"
               onClick={() => setAtivo(c.id)}
               aria-pressed={sel}
-              className={`rounded-3xl border p-5 text-left transition ${
+              className={`${compacto ? "rounded-2xl px-4 py-3" : "rounded-3xl p-5"} border text-left transition ${
                 sel ? "border-marca/50 bg-marca/10 shadow-lg shadow-marca/10" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className={sel ? "text-marca" : "text-white/70"}>{c.icone}</span>
-                {c.status}
-              </div>
-              <h3 className="mt-3 font-semibold">{c.titulo}</h3>
-              <p className="mt-1.5 text-sm text-suave">{c.texto}</p>
+              {compacto ? (
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 shrink-0">{c.icone}</span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-medium leading-snug">{c.titulo}</h3>
+                    <p className="mt-0.5 text-xs text-suave">{c.texto}</p>
+                  </div>
+                  {c.status}
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={sel ? "text-marca" : "text-white/70"}>{c.icone}</span>
+                    {c.status}
+                  </div>
+                  <h3 className="mt-3 font-semibold">{c.titulo}</h3>
+                  <p className="mt-1.5 text-sm text-suave">{c.texto}</p>
+                </>
+              )}
             </button>
           );
         })}

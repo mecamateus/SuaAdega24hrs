@@ -24,7 +24,7 @@ export function Realce({ codigo }: { codigo: string }) {
 
 function pintar(linha: string): ReactNode[] {
   const saida: ReactNode[] = [];
-  const re = /(--.*$|\/\/.*$|\/\*.*?\*\/|\{\/\*.*?\*\/\}|'[^']*'|"[^"]*"|`[^`]*`|\b[A-Za-z_]+\b|\d+(?:\.\d+)?)/g;
+  const re = /(--.*$|\/\/.*$|\/\*.*?\*\/|\{\/\*.*?\*\/\}|'[^']*'|"[^"]*"|`[^`]*`|\b[A-Za-z_][A-Za-z0-9_]*\b|\d+(?:\.\d+)?)/g;
   let ultimo = 0;
   for (const m of linha.matchAll(re)) {
     const t = m[0];
