@@ -218,3 +218,10 @@ html.moldura body {
     animation: none;
   }
 }
+@keyframes aba-enche {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.aba-progresso {
+  animation: aba-enche 2.6s linear forwards;
+}

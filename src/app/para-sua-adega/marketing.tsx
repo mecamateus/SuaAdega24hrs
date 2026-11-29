@@ -178,6 +178,47 @@ function TelasHeroi({ reduzido }: { reduzido: boolean }) {
   );
 }
 
+/** Loja online no computador: as abas trocam sozinhas mostrando as categorias; dá para clicar. */
+function VitrineLoja() {
+  const [ativo, setAtivo] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  useEffect(() => {
+    if (pausado) return;
+    const id = setInterval(() => setAtivo((a) => (a + 1) % VITRINE.length), 2600);
+    return () => clearInterval(id);
+  }, [pausado]);
+  return (
+    <div onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)}>
+      <div className="mb-4 flex flex-wrap gap-2">
+        {VITRINE.map((v, i) => (
+          <button
+            key={v.rotulo}
+            type="button"
+            onClick={() => setAtivo(i)}
+            className={`relative overflow-hidden rounded-full px-4 py-2 text-sm transition ${i === ativo ? "bg-marca font-semibold text-black" : "border border-white/10 text-white/70 hover:text-white"}`}
+          >
+            {v.rotulo}
+            {i === ativo && !pausado && <span key={ativo} className="aba-progresso absolute bottom-0 left-0 h-0.5 bg-black/40" />}
+          </button>
+        ))}
+      </div>
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+          <span className="h-3 w-3 rounded-full bg-red-500/70" />
+          <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+          <span className="h-3 w-3 rounded-full bg-green-500/70" />
+          <span className="ml-3 rounded-md bg-white/5 px-3 py-0.5 text-xs text-suave">suaadega.com.br/{VITRINE[ativo].rotulo === "Início" ? "" : VITRINE[ativo].rotulo.toLowerCase().replace(/ /g, "-")}</span>
+        </div>
+        <div className="relative aspect-[1440/900]">
+          {VITRINE.map((v, i) => (
+            <Celular key={v.img} src={v.img} alt={`Loja online: ${v.rotulo}`} ativo={i === ativo} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Celular({ src, alt, ativo }: { src: string; alt: string; ativo: boolean }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -216,7 +257,17 @@ const PASSOS_GESTAO = [
   { img: "/marketing/reposicao.webp", titulo: "Reposição sem mensagem perdida", texto: "A filial pede, a matriz aprova e envia (total ou parcial), e o estoque das duas pontas se ajusta no recebimento." },
   { img: "/marketing/compras.webp", titulo: "Compra local só entra com nota", texto: "Faltou produto e a filial comprou no atacado? Só dá entrada com a foto da nota fiscal, e a matriz vê tudo." },
   { img: "/marketing/estoque.webp", titulo: "Estoque que não erra", texto: "Site, app, balcão e totem vendem do mesmo estoque. Duas vendas do último item ao mesmo tempo? Só uma passa." },
-  { img: "/marketing/pdv.webp", titulo: "Caixa rápido no balcão", texto: "PDV com busca, categorias e código de barras, e um modo totem para o próprio cliente comprar na loja." },
+];
+
+const VITRINE = [
+  { rotulo: "Início", img: "/marketing/site-home.webp" },
+  { rotulo: "Cervejas", img: "/marketing/site-cervejas.webp" },
+  { rotulo: "Destilados", img: "/marketing/site-destilados.webp" },
+  { rotulo: "Vinhos", img: "/marketing/site-vinhos.webp" },
+  { rotulo: "Energéticos", img: "/marketing/site-energeticos.webp" },
+  { rotulo: "Gelo e carvão", img: "/marketing/site-gelo-carvao-agua.webp" },
+  { rotulo: "Snacks", img: "/marketing/site-snacks-chocolates.webp" },
+  { rotulo: "Produto", img: "/marketing/site-produto.webp" },
 ];
 
 const RECURSOS = [
@@ -318,7 +369,7 @@ export function Marketing() {
       {/* herói: o carrossel 3D gira atrás do título */}
       <Secao className="flex min-h-[82dvh] flex-col items-center justify-center pb-16 pt-10 text-center">
         <span className="heroi-entra inline-flex items-center gap-2 rounded-full border border-marca/30 bg-black/40 px-3 py-1 text-xs font-medium text-marca backdrop-blur" style={{ animationDelay: "1.7s" }}>
-          <Clock className="h-3.5 w-3.5" /> Feito para adegas que não fecham
+          <Clock className="h-3.5 w-3.5" /> Feito para quem quer faturar enquanto dorme
         </span>
         <h1 className="titulo-heroi mt-6 font-display text-[13vw] font-bold uppercase leading-[0.86] tracking-[-0.04em] sm:text-[9vw] lg:text-[8.5rem]">
           {["Sua", "adega", "vende"].map((p, i) => (
@@ -331,7 +382,7 @@ export function Marketing() {
           </span>
         </h1>
         <p className="heroi-entra mt-6 max-w-xl text-lg text-white/80 sm:text-xl" style={{ animationDelay: "2.25s" }}>
-          Seu sistema também. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
+          O sistema é <strong className="text-white">seu</strong>, sem depender de marketplaces. Loja online para cada filial, Pix na hora, estoque que não erra e a matriz enxergando tudo.
         </p>
       </Secao>
 
@@ -406,6 +457,32 @@ export function Marketing() {
         </div>
       </Secao>
 
+      {/* loja online no computador: variedade de produtos */}
+      <Secao className="pt-40">
+        <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+          <Titulo
+            k="A sua loja online"
+            t={<>Tudo o que a sua adega vende, <span className="text-marca">organizado e com foto.</span></>}
+            d="Cervejas, destilados, vinhos, energéticos, gelo, carvão e snacks. Ofertas com selo, gelada ou natural, busca e página de cada produto. Com o seu nome, no seu endereço."
+          />
+          <div data-revelar className="revelar grid grid-cols-3 gap-6 text-center lg:mb-2">
+            {[
+              ["150+", "produtos"],
+              ["8", "categorias"],
+              ["100%", "com foto"],
+            ].map(([n, t]) => (
+              <div key={t}>
+                <div className="font-display text-3xl font-semibold text-marca">{n}</div>
+                <div className="text-xs text-suave">{t}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div data-revelar className="revelar mt-10">
+          <VitrineLoja />
+        </div>
+      </Secao>
+
       {/* gestão: navegador preso + passos */}
       <Secao id="gestao" className="pt-40">
         <Titulo
@@ -448,6 +525,50 @@ export function Marketing() {
               </div>
             </div>
           </div>
+        </div>
+      </Secao>
+
+      {/* caixa (PDV) e totem */}
+      <Secao className="pt-40">
+        <Titulo
+          k="No balcão"
+          t={<>O caixa que <span className="text-marca">não deixa fila.</span></>}
+          d="O mesmo sistema vende no balcão e no totem, e baixa do mesmo estoque da loja online. Vendeu no caixa, some do site na hora."
+        />
+        <div className="mt-12 grid gap-6 lg:grid-cols-[1.45fr_1fr]">
+          <figure data-revelar className="revelar">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b0a] shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
+              <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3">
+                <span className="h-3 w-3 rounded-full bg-red-500/70" />
+                <span className="h-3 w-3 rounded-full bg-yellow-500/70" />
+                <span className="h-3 w-3 rounded-full bg-green-500/70" />
+                <span className="ml-3 text-xs text-suave">Caixa · Filial Savassi</span>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/marketing/pdv.webp" alt="Caixa (PDV) com produtos, carrinho e formas de pagamento" className="block w-full" />
+            </div>
+            <figcaption className="mt-3 text-sm text-suave">Caixa (PDV) no computador do balcão</figcaption>
+          </figure>
+          <figure data-revelar className="revelar" style={{ transitionDelay: "120ms" }}>
+            <div className="rounded-[2rem] border-[10px] border-stone-800 bg-black shadow-2xl shadow-black/70">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/marketing/totem.webp" alt="Totem de autoatendimento" className="block w-full rounded-[1.3rem]" />
+            </div>
+            <figcaption className="mt-3 text-sm text-suave">Totem de autoatendimento no tablet da loja</figcaption>
+          </figure>
+        </div>
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            ["Busca e código de barras", "Achou, tocou, entrou no carrinho. Também lê o código de barras."],
+            ["Pix, débito, crédito e dinheiro", "A forma de pagamento é escolhida com um toque no fechamento da venda."],
+            ["Totem de autoatendimento", "O cliente monta o pedido sozinho no tablet da loja, sem fila no balcão."],
+            ["Um estoque só", "Balcão, totem, site e app vendem do mesmo saldo, sem venda fantasma."],
+          ].map(([t, d], i) => (
+            <div key={t} data-revelar className="revelar vidro-leve rounded-2xl p-5" style={{ transitionDelay: `${i * 70}ms` }}>
+              <h3 className="font-semibold">{t}</h3>
+              <p className="mt-1.5 text-sm text-suave">{d}</p>
+            </div>
+          ))}
         </div>
       </Secao>
 
