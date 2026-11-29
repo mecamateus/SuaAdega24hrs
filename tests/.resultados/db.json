@@ -1,12 +1,12 @@
 {
-  "quando": "2026-11-29T01:37:45.654Z",
+  "quando": "2026-11-29T01:40:09.449Z",
   "testes": [
     {
       "nome": "venda online baixa o estoque da filial e registra a movimentação",
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 15,
-      "ms": 16,
+      "ms": 17,
       "ok": true
     },
     {
@@ -38,7 +38,7 @@
       "suite": "Concorrência",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 52,
-      "ms": 26,
+      "ms": 33,
       "ok": true
     },
     {
@@ -54,7 +54,7 @@
       "suite": "Pagamento",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 96,
-      "ms": 8,
+      "ms": 7,
       "ok": true
     },
     {
@@ -62,39 +62,47 @@
       "suite": "Pagamento",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 108,
-      "ms": 1,
+      "ms": 2,
+      "ok": true
+    },
+    {
+      "nome": "rotinas internas (expirar Pix, encerrar promoções) não são chamáveis pela API",
+      "suite": "Pagamento",
+      "arquivo": "tests/db/regras.test.mjs",
+      "linha": 116,
+      "ms": 3,
       "ok": true
     },
     {
       "nome": "o gerente da Savassi não enxerga pedidos da Pampulha",
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
-      "linha": 125,
-      "ms": 11,
+      "linha": 137,
+      "ms": 9,
       "ok": true
     },
     {
       "nome": "o admin da matriz enxerga as filiais da rede",
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
-      "linha": 136,
-      "ms": 3,
+      "linha": 148,
+      "ms": 4,
       "ok": true
     },
     {
-      "nome": "um visitante anônimo é barrado ao tentar ler pedidos",
+      "nome": "um visitante anônimo não lê pedidos de ninguém",
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
-      "linha": 144,
-      "ms": 1,
+      "linha": 156,
+      "ms": 3,
       "ok": true
     },
     {
       "nome": "compra local sem nota fiscal é recusada",
       "suite": "Compras locais",
       "arquivo": "tests/db/regras.test.mjs",
-      "linha": 152,
-      "ms": 4,
+      "linha": 165,
+      "ms": 5,
       "ok": true
     }
   ]

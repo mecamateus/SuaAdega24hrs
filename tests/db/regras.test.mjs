@@ -106,9 +106,21 @@ describe("Pagamento", () => {
   });
 
   test("só o servidor confirma pagamento: o navegador não consegue chamar registrar_pagamento", async () => {
-    await como(db, { papel: "anon" }, async () => {
-      await assert.rejects(db.query("select registrar_pagamento(gen_random_uuid(), 'x', 'x', true)"), /permission denied/);
-    });
+    for (const papel of ["anon", "authenticated"]) {
+      await como(db, { papel }, async () => {
+        await assert.rejects(db.query("select registrar_pagamento(gen_random_uuid(), 'x', 'x', true)"), /permission denied/);
+      });
+    }
+  });
+
+  test("rotinas internas (expirar Pix, encerrar promoções) não são chamáveis pela API", async () => {
+    for (const fn of ["expirar_pagamentos()", "encerrar_promocoes_vencidas()", "devolver_promocoes(gen_random_uuid())"]) {
+      for (const papel of ["anon", "authenticated"]) {
+        await como(db, { papel }, async () => {
+          await assert.rejects(db.query(`select ${fn}`), /permission denied/, `${papel} conseguiu executar ${fn}`);
+        });
+      }
+    }
   });
 });
 
@@ -141,9 +153,10 @@ describe("Isolamento entre filiais (RLS)", () => {
     });
   });
 
-  test("um visitante anônimo é barrado ao tentar ler pedidos", async () => {
+  test("um visitante anônimo não lê pedidos de ninguém", async () => {
     await como(db, { papel: "anon" }, async () => {
-      await assert.rejects(db.query("select * from pedidos"), /permission denied/);
+      const { rows } = await db.query("select count(*)::int as n from pedidos");
+      assert.equal(rows[0].n, 0);
     });
   });
 });
