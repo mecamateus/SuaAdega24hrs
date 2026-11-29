@@ -104,7 +104,7 @@ Prioridade: **ALTA**, **MÉDIA** ou **BAIXA**. Status: ✅ implementado · 🧪 
 | ID | Restrição |
 |---|---|
 | RE-01 | Venda de bebida alcoólica somente para maiores de 18 anos (Lei 13.106/2015) |
-| RE-02 | O pagamento é simulado na demonstração; integração real com gateway fica para a fase de produção |
+| RE-02 | O pagamento é simulado na demonstração: todo pedido que chega à etapa final de pagamento é aprovado (o Pix confirma sozinho em alguns segundos). A integração real com gateway fica para a fase de produção |
 | RE-03 | A entrega é de responsabilidade de cada loja; o sistema não gerencia entregadores |
 | RE-04 | Infraestrutura em planos gratuitos (Vercel Hobby, Supabase Free) durante a fase de demonstração |
 | RE-05 | O login por perfil sem senha existe apenas no modo apresentação |

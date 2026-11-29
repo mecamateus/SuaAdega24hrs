@@ -56,7 +56,7 @@ test.describe("Loja online", () => {
     expect(pix.startsWith("000201")).toBeTruthy(); // BR Code do Pix
     // não sai para a internet: responde o WhatsApp localmente e só confere o link montado
     await context.route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ body: "whatsapp" }));
-    const [whats] = await Promise.all([context.waitForEvent("page"), page.getByText("Pix recebido").click()]);
+    const [whats] = await Promise.all([context.waitForEvent("page"), page.getByText("Já paguei").click()]);
     await expect(page.getByText("Pagamento aprovado")).toBeVisible();
     await whats.waitForURL(/wa\.me|whatsapp/);
     expect(decodeURIComponent(whats.url())).toMatch(/em preparação|Pedido/i);
@@ -102,4 +102,25 @@ test.describe("Área da empresa", () => {
     const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "CSV" }).nth(1).click()]);
     expect(csv.suggestedFilename()).toBe("rede-30d-ranking-produtos.csv");
   });
+
+  test("na apresentação, \"Abrir o caixa\" entra direto na tela de venda do PDV", async ({ page }) => {
+    await page.goto("/apresentacao");
+    await page.getByRole("button", { name: "Abrir o caixa (PDV)" }).click();
+    await expect(page).toHaveURL(/\/pdv$/);
+  });
+});
+
+test("Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozinho", async ({ page }) => {
+  await maior18(page);
+  await page.goto("/f/centro");
+  const adicionar = page.locator("button[aria-label^='Adicionar']");
+  for (let i = 0; i < 4; i++) await adicionar.nth(i).click();
+  await page.goto("/carrinho");
+  await page.getByText("Retirar na loja").click();
+  await page.fill("input[name=nome]", "Cliente Teste");
+  await page.fill("input[name=telefone]", "31988887777");
+  await page.getByText("Ir para o pagamento").click();
+  await expect(page).toHaveURL(/\/pedido\//);
+  await expect(page.getByText("Pagamento aprovado")).toBeVisible({ timeout: 15000 });
+  await expect(page.getByText("Enviar pedido no WhatsApp da loja")).toBeVisible();
 });

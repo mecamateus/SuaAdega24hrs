@@ -78,7 +78,42 @@
       "file": "loja.spec.ts",
       "column": 0,
       "line": 0,
-      "specs": [],
+      "specs": [
+        {
+          "title": "Pix na demonstração: chegou à etapa final, o pagamento é aprovado sozinho",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T02:01:48.920Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "882b3d1bb25d2ecfa8d2-06dc16d8e534099d11eb",
+          "file": "loja.spec.ts",
+          "line": 113,
+          "column": 5
+        }
+      ],
       "suites": [
         {
           "title": "Loja online",
@@ -102,12 +137,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1444,
+                      "duration": 1559,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:22.123Z",
+                      "startTime": "2026-11-29T02:01:31.596Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -136,12 +171,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2075,
+                      "duration": 1854,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:23.836Z",
+                      "startTime": "2026-11-29T02:01:33.375Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -170,12 +205,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2223,
+                      "duration": 2299,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:25.965Z",
+                      "startTime": "2026-11-29T02:01:35.236Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -204,12 +239,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3004,
+                      "duration": 3316,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:28.200Z",
+                      "startTime": "2026-11-29T02:01:37.542Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -246,12 +281,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 997,
+                      "duration": 1145,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:31.218Z",
+                      "startTime": "2026-11-29T02:01:40.871Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -280,12 +315,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2622,
+                      "duration": 2945,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:32.223Z",
+                      "startTime": "2026-11-29T02:01:42.030Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -314,12 +349,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 937,
+                      "duration": 1116,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:34.857Z",
+                      "startTime": "2026-11-29T02:01:44.984Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -348,12 +383,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1359,
+                      "duration": 1640,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T01:47:35.829Z",
+                      "startTime": "2026-11-29T02:01:46.125Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -365,6 +400,40 @@
               "file": "loja.spec.ts",
               "line": 96,
               "column": 7
+            },
+            {
+              "title": "na apresentação, \"Abrir o caixa\" entra direto na tela de venda do PDV",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1057,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-29T02:01:47.815Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "882b3d1bb25d2ecfa8d2-c4b5e9633f4b1505dd01",
+              "file": "loja.spec.ts",
+              "line": 106,
+              "column": 7
             }
           ]
         }
@@ -373,9 +442,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T01:47:20.786Z",
-    "duration": 16636.512,
-    "expected": 8,
+    "startTime": "2026-11-29T02:01:30.744Z",
+    "duration": 27892.354,
+    "expected": 10,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

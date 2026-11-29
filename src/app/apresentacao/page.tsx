@@ -7,11 +7,19 @@ import {
 
 import { AbasCodigo, type CardCodigo } from "./abas-codigo";
 import { Realce } from "./codigo";
+import { entrarDemo } from "@/app/actions/sessao";
 import { AbasTestes, type GrupoTela } from "./abas-testes";
 import { resultadosDosTestes } from "./testes";
 import { bloco, listar, trecho, type Parte } from "./trechos";
 
 export const metadata = { title: "Apresentação do projeto" };
+
+// No preview de uma branch, o link do app aponta para o preview do app da mesma branch
+const REF = process.env.VERCEL_GIT_COMMIT_REF;
+const URL_APP =
+  process.env.VERCEL_ENV === "preview" && REF
+    ? `https://suaadega24hrs-app-git-${REF.toLowerCase().replace(/[^a-z0-9-]/g, "-")}-up-rp.vercel.app`
+    : "https://suaadega24hrs-app.vercel.app";
 
 const M3 = "supabase/migrations/20261128000003_matriz_filiais.sql";
 const M4 = "supabase/migrations/20261128000004_compras_locais.sql";
@@ -124,7 +132,7 @@ const NUMEROS = [
   ["32", "funções SQL"],
   ["43", "políticas RLS"],
   ["150", "produtos no catálogo"],
-  ["31", "testes automatizados"],
+  ["33", "testes automatizados"],
   ["~11k", "linhas de código"],
 ];
 
@@ -226,7 +234,7 @@ export default function Apresentacao() {
                 Abrir a loja <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
               <Link href="/login" className="vidro rounded-full px-6 py-3 font-medium">Área da empresa</Link>
-              <a href="https://suaadega24hrs-app.vercel.app" className="vidro rounded-full px-6 py-3 font-medium">App do cliente</a>
+              <a href={URL_APP} className="vidro rounded-full px-6 py-3 font-medium">App do cliente</a>
             </div>
           </div>
 
@@ -389,7 +397,10 @@ export default function Apresentacao() {
             <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-marca px-7 py-3.5 font-semibold text-black">
               Escolher um perfil <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/pdv" className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</Link>
+            {/* entra direto como a Filial Savassi e abre a tela de venda do caixa */}
+            <form action={entrarDemo.bind(null, "filial:savassi", "/pdv")}>
+              <button className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</button>
+            </form>
           </div>
         </section>
 
