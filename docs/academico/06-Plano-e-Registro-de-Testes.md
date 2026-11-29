@@ -56,7 +56,7 @@ Os resultados ficam em `tests/.resultados/*.json` e alimentam a seção **Testes
 | CT-25 | Alterar preço sem login não altera nada | `PATCH /produtos` | ✅ |
 | CT-26 | `criar_pedido` recusa filial inexistente | `POST /rpc/criar_pedido` | ✅ |
 | CT-27 | `criar_pedido` recusa venda online da matriz | `POST /rpc/criar_pedido` | ✅ |
-| CT-28 | Navegador não confirma pagamento | `POST /rpc/registrar_pagamento` | ❌ → ✅ após migração 000009 |
+| CT-28 | Navegador não confirma pagamento | `POST /rpc/registrar_pagamento` | ❌ → ✅ após migração 000009 (aplicada em 28/11/2026) |
 | CT-29 | Navegador não recria dados de demonstração | `POST /rpc/demo_reiniciar` | ✅ |
 
 ### Front-end — [`tests/e2e/loja.spec.ts`](../../tests/e2e/loja.spec.ts)
