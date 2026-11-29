@@ -398,6 +398,7 @@ export default function Apresentacao() {
             </Link>
             {/* link simples: entra como a Filial Savassi e abre a tela de venda do caixa (sem prefetch, pois abre sessão) */}
             <a href="/caixa" className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</a>
+            <Link href="/" className="vidro rounded-full px-7 py-3.5 font-medium">Loja Online</Link>
           </div>
         </section>
 
