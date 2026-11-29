@@ -1,8 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  BadgePercent, BarChart3, Bell, Building2, Check, ChevronDown, Clock, FileCheck2, Lock, MessageCircle, Monitor,
+  ArrowRight, BadgePercent, BarChart3, Bell, Building2, Check, ChevronDown, Clock, FileCheck2, Lock, MessageCircle, Monitor,
   PackageCheck, QrCode, Receipt, ShieldCheck, Smartphone, Store, Tablet, Truck, Zap,
 } from "lucide-react";
 
@@ -125,20 +126,17 @@ const RECURSOS = [
 const PLANOS = [
   {
     nome: "Loja",
-    preco: "149",
     para: "Uma adega",
     itens: ["1 loja com loja online própria", "Pix, cartão e NuPay", "Pedido no WhatsApp", "Caixa (PDV) e totem", "Estoque com histórico", "Relatórios de vendas"],
   },
   {
     nome: "Rede",
-    preco: "399",
     para: "Matriz + até 5 filiais",
     destaque: true,
     itens: ["Tudo do plano Loja", "Matriz com visão da rede", "Reposição entre matriz e filiais", "Compras locais com nota fiscal", "Promoções por lote e prazo", "Ranking de filiais e produtos"],
   },
   {
     nome: "Rede+",
-    preco: null,
     para: "Redes maiores",
     itens: ["Tudo do plano Rede", "Filiais ilimitadas", "Domínio próprio", "Emissão de NFC-e", "Integração com marketplaces", "Suporte prioritário"],
   },
@@ -195,10 +193,14 @@ export function Marketing() {
           <img src="/icons/logo-24h.svg" alt="" className="h-9 w-9 rounded-xl" />
           <span className="font-display text-lg font-semibold">SuaAdega24hrs</span>
         </div>
+        <Link href="/para-sua-adega/contato" className="rounded-full border border-marca/40 px-4 py-1.5 text-sm text-marca sm:hidden">
+          Contato
+        </Link>
         <div className="hidden gap-6 text-sm text-suave sm:flex">
           <a href="#cliente" className="hover:text-white">Loja online</a>
           <a href="#gestao" className="hover:text-white">Gestão</a>
           <a href="#planos" className="hover:text-white">Planos</a>
+          <Link href="/para-sua-adega/contato" className="text-marca hover:text-amber-300">Contato</Link>
         </div>
       </nav>
 
@@ -404,28 +406,25 @@ export function Marketing() {
               {p.destaque && <span className="absolute -top-3 left-8 rounded-full bg-marca px-3 py-1 text-xs font-bold text-black">Mais escolhido</span>}
               <h3 className="font-display text-2xl font-semibold">{p.nome}</h3>
               <p className="text-sm text-suave">{p.para}</p>
-              <div className="mt-6 flex items-baseline gap-1">
-                {p.preco ? (
-                  <>
-                    <span className="text-lg text-suave">R$</span>
-                    <span className="font-display text-6xl font-semibold">{p.preco}</span>
-                    <span className="text-suave">/mês</span>
-                  </>
-                ) : (
-                  <span className="font-display text-4xl font-semibold">Sob consulta</span>
-                )}
-              </div>
-              <ul className="mt-8 space-y-3 text-sm">
+              <ul className="mt-8 flex-1 space-y-3 text-sm">
                 {p.itens.map((x) => (
                   <li key={x} className="flex gap-3">
                     <Check className={`mt-0.5 h-4 w-4 shrink-0 ${p.destaque ? "text-marca" : "text-emerald-400"}`} /> {x}
                   </li>
                 ))}
               </ul>
+              <Link
+                href={`/para-sua-adega/contato?plano=${encodeURIComponent(p.nome)}`}
+                className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition ${
+                  p.destaque ? "bg-marca text-black hover:bg-amber-300" : "border border-white/15 hover:border-marca/50 hover:text-marca"
+                }`}
+              >
+                Entrar em contato <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-suave">Valores ilustrativos, para demonstração. Taxas do gateway de pagamento à parte.</p>
+        <p className="mt-6 text-center text-sm text-suave">Valores sob medida para o tamanho da sua rede. Fale com a gente.</p>
       </Secao>
 
       {/* perguntas */}
@@ -450,6 +449,9 @@ export function Marketing() {
           <h2 className="mx-auto max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-7xl">
             Enquanto a cidade dorme, <span className="text-marca">sua adega vende.</span>
           </h2>
+          <Link href="/para-sua-adega/contato" className="mt-10 inline-flex items-center gap-2 rounded-full bg-marca px-8 py-4 font-semibold text-black shadow-lg shadow-marca/30 hover:bg-amber-300">
+            Entrar em contato <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
         <footer className="mt-32 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-suave sm:flex-row">
           <span>SuaAdega24hrs · gestão e vendas para redes de adegas 24h</span>

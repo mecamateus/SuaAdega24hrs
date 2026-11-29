@@ -95,12 +95,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9875,
+                  "duration": 10101,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T14:10:43.283Z",
+                  "startTime": "2026-11-29T15:03:35.374Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -129,12 +129,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 761,
+                  "duration": 1054,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T14:10:53.199Z",
+                  "startTime": "2026-11-29T15:03:45.532Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -145,6 +145,40 @@
           "id": "882b3d1bb25d2ecfa8d2-9613388d1c471e9cce16",
           "file": "loja.spec.ts",
           "line": 129,
+          "column": 5
+        },
+        {
+          "title": "formulário de contato valida os campos e prepara o e-mail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "desktop",
+              "projectName": "desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 982,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T15:03:46.648Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "882b3d1bb25d2ecfa8d2-8b8e217de69b09971c30",
+          "file": "loja.spec.ts",
+          "line": 138,
           "column": 5
         }
       ],
@@ -171,12 +205,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2293,
+                      "duration": 1643,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:23.149Z",
+                      "startTime": "2026-11-29T15:03:14.799Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -205,12 +239,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2000,
+                      "duration": 1937,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:25.820Z",
+                      "startTime": "2026-11-29T15:03:16.652Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -239,12 +273,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2348,
+                      "duration": 2742,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:27.848Z",
+                      "startTime": "2026-11-29T15:03:18.615Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -273,12 +307,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3460,
+                      "duration": 3991,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:30.215Z",
+                      "startTime": "2026-11-29T15:03:21.373Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -315,12 +349,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1634,
+                      "duration": 1328,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:33.693Z",
+                      "startTime": "2026-11-29T15:03:25.372Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -349,12 +383,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3024,
+                      "duration": 3418,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:35.335Z",
+                      "startTime": "2026-11-29T15:03:26.707Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -383,12 +417,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1311,
+                      "duration": 1231,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:38.374Z",
+                      "startTime": "2026-11-29T15:03:30.137Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -417,12 +451,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1837,
+                      "duration": 2139,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:39.738Z",
+                      "startTime": "2026-11-29T15:03:31.430Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -451,12 +485,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1622,
+                      "duration": 1696,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T14:10:41.605Z",
+                      "startTime": "2026-11-29T15:03:33.623Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -476,9 +510,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T14:10:21.905Z",
-    "duration": 32306.070000000003,
-    "expected": 11,
+    "startTime": "2026-11-29T15:03:13.539Z",
+    "duration": 34375.278999999995,
+    "expected": 12,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

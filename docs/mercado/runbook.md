@@ -26,6 +26,8 @@ npm run dev                 # sem .env.local: modo demonstração (estoque em me
 | `SUPABASE_SECRET_KEY` | web | **Só servidor.** Nunca em variável `NEXT_PUBLIC_` |
 | `NEXT_PUBLIC_VARIANTE` | app | `app` = só a loja |
 | `DEMO_APRESENTACAO` | web | `1` = login por perfil (**nunca em produção**) |
+| `RESEND_API_KEY` | web | Envio do formulário de contato da página comercial. Sem ela, o formulário abre o e-mail do visitante |
+| `CONTATO_EMAIL` | web | Destino dos contatos (padrão: contato.mateusafonso@gmail.com) |
 
 ## Rotinas agendadas (pg_cron)
 
