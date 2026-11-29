@@ -1,76 +1,75 @@
 {
-  "quando": "2026-11-29T01:52:09.358Z",
+  "quando": "2026-11-29T02:14:53.043Z",
   "ambiente": "https://ryqmowkmqokcywlwuskt.supabase.co (demonstração)",
   "testes": [
     {
       "nome": "catálogo público: GET /produtos devolve produtos com preço",
       "suite": "GET /produtos",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 253,
+      "ms": 438,
       "ok": true
     },
     {
       "nome": "rede de lojas: GET /lojas traz a matriz e as filiais",
       "suite": "GET /lojas",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 70,
+      "ms": 80,
       "ok": true
     },
     {
       "nome": "vitrine de ofertas: GET /promocoes_vigentes responde com lotes restantes",
       "suite": "GET /promocoes_vigentes",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 68,
+      "ms": 46,
       "ok": true
     },
     {
       "nome": "pedidos são privados: GET /pedidos sem login é barrado",
       "suite": "GET /pedidos",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 66,
+      "ms": 72,
       "ok": true
     },
     {
       "nome": "cadastro protegido: POST /produtos sem login é barrado",
       "suite": "POST /produtos",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 66,
+      "ms": 75,
       "ok": true
     },
     {
       "nome": "preço protegido: PATCH /produtos sem login não altera nada",
       "suite": "PATCH /produtos",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 177,
+      "ms": 158,
       "ok": true
     },
     {
       "nome": "regra no banco via API: criar_pedido recusa filial inexistente",
       "suite": "POST /rpc/criar_pedido",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 58,
+      "ms": 46,
       "ok": true
     },
     {
       "nome": "regra no banco via API: a matriz não vende online",
       "suite": "POST /rpc/criar_pedido",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 48,
+      "ms": 47,
       "ok": true
     },
     {
       "nome": "pagamento só pelo servidor: POST /rpc/registrar_pagamento é negado ao navegador",
       "suite": "POST /rpc/registrar_pagamento",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 46,
-      "ok": false,
-      "erro": "status 400 P0001"
+      "ms": 47,
+      "ok": true
     },
     {
       "nome": "dados de demonstração protegidos: POST /rpc/demo_reiniciar é negado",
       "suite": "POST /rpc/demo_reiniciar",
       "arquivo": "tests/api/casos.mjs",
-      "ms": 69,
+      "ms": 72,
       "ok": true
     }
   ]
