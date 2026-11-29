@@ -105,8 +105,9 @@ test.describe("Área da empresa", () => {
 
   test("na apresentação, o botão Abrir o caixa entra direto na tela de venda do PDV", async ({ page }) => {
     await page.goto("/apresentacao");
-    await page.getByRole("button", { name: "Abrir o caixa (PDV)" }).click();
+    await page.getByRole("link", { name: "Abrir o caixa (PDV)" }).click();
     await expect(page).toHaveURL(/\/pdv$/);
+    await expect(page.getByText("Finalizar venda")).toBeVisible();
   });
 });
 

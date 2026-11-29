@@ -7,7 +7,6 @@ import {
 
 import { AbasCodigo, type CardCodigo } from "./abas-codigo";
 import { Realce } from "./codigo";
-import { entrarDemo } from "@/app/actions/sessao";
 import { AbasTestes, type GrupoTela } from "./abas-testes";
 import { resultadosDosTestes } from "./testes";
 import { bloco, listar, trecho, type Parte } from "./trechos";
@@ -397,10 +396,8 @@ export default function Apresentacao() {
             <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-marca px-7 py-3.5 font-semibold text-black">
               Escolher um perfil <ArrowRight className="h-4 w-4" />
             </Link>
-            {/* entra direto como a Filial Savassi e abre a tela de venda do caixa */}
-            <form action={entrarDemo.bind(null, "filial:savassi", "/pdv")}>
-              <button className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</button>
-            </form>
+            {/* link simples: entra como a Filial Savassi e abre a tela de venda do caixa (sem prefetch, pois abre sessão) */}
+            <a href="/caixa" className="vidro rounded-full px-7 py-3.5 font-medium">Abrir o caixa (PDV)</a>
           </div>
         </section>
 
