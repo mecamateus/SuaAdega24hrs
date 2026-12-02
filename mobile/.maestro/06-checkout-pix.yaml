@@ -1,0 +1,29 @@
+appId: br.com.suaadega24hrs.app
+name: Checkout com Pix até o pagamento aprovado
+tags: [cliente, servidor]
+---
+- runFlow: comum/abrir.yaml
+- runFlow:
+    when:
+      notVisible: "Continuar"
+    file: 04-carrinho.yaml
+- tapOn: "Carrinho"
+- tapOn: "Continuar"
+- tapOn: "Nome"
+- inputText: "Teste Maestro"
+- tapOn: "WhatsApp"
+- inputText: "31999998888"
+- hideKeyboard
+- takeScreenshot: capturas/10-checkout
+- scrollUntilVisible:
+    element: "Fazer pedido · .*"
+    direction: DOWN
+- tapOn: "Fazer pedido · .*"
+- extendedWaitUntil:
+    visible: "Pague com Pix"
+    timeout: 30000
+- takeScreenshot: capturas/11-pix
+- extendedWaitUntil:
+    visible: "Andamento"
+    timeout: 40000
+- takeScreenshot: capturas/12-pedido-pago

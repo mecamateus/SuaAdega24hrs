@@ -1,0 +1,12 @@
+appId: br.com.suaadega24hrs.app
+name: Buscar produto
+tags: [cliente]
+---
+- runFlow: comum/abrir.yaml
+- tapOn: "Buscar"
+- inputText: "gelo"
+- extendedWaitUntil:
+    visible: "Gelo em cubos.*"
+    timeout: 10000
+- hideKeyboard
+- takeScreenshot: capturas/07-busca

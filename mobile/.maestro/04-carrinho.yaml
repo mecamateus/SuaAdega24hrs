@@ -1,0 +1,20 @@
+appId: br.com.suaadega24hrs.app
+name: Adicionar ao carrinho
+tags: [cliente]
+---
+- runFlow: comum/abrir.yaml
+# primeira oferta da vitrine (só aparece oferta com estoque na filial)
+- scrollUntilVisible:
+    element: "Adicionar .*"
+    direction: DOWN
+- repeat:
+    times: 8
+    commands:
+      - tapOn:
+          text: "Adicionar .*"
+          index: 0
+- tapOn: "Carrinho"
+- extendedWaitUntil:
+    visible: "Subtotal"
+    timeout: 10000
+- takeScreenshot: capturas/08-carrinho

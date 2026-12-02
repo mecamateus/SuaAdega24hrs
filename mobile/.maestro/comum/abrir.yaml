@@ -1,0 +1,11 @@
+appId: br.com.suaadega24hrs.app
+---
+- launchApp
+- runFlow:
+    when:
+      visible: "Você tem 18 anos ou mais?"
+    commands:
+      - tapOn: "Sim, tenho"
+- extendedWaitUntil:
+    visible: "Bebida gelada,.*"
+    timeout: 30000

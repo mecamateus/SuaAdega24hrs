@@ -1,0 +1,10 @@
+appId: br.com.suaadega24hrs.app
+name: Tela de acesso da equipe
+tags: [equipe]
+---
+- runFlow: comum/abrir.yaml
+- tapOn: "Equipe"
+- extendedWaitUntil:
+    visible: "Admin da matriz"
+    timeout: 15000
+- takeScreenshot: capturas/09-equipe-login

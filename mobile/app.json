@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "SuaAdega24hrs",
+    "slug": "suaadega24hrs",
+    "scheme": "suaadega24hrs",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0908",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "br.com.suaadega24hrs.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "O SuaAdega24hrs usa a câmera para ler o código de barras dos produtos no estoque."
+      }
+    },
+    "android": {
+      "package": "br.com.suaadega24hrs.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0a0908",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.VIBRATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-image",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain",
+          "backgroundColor": "#0a0908"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O SuaAdega24hrs usa a câmera para ler o código de barras dos produtos no estoque.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
