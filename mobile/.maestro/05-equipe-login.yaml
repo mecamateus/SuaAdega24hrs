@@ -2,7 +2,7 @@ appId: br.com.suaadega24hrs.app
 name: Tela de acesso da equipe
 tags: [equipe]
 ---
-- launchApp
+- runFlow: comum/abrir.yaml
 - tapOn: "Equipe"
 - extendedWaitUntil:
     visible: "Admin da matriz"

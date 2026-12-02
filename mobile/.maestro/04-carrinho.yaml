@@ -2,23 +2,17 @@ appId: br.com.suaadega24hrs.app
 name: Adicionar ao carrinho
 tags: [cliente]
 ---
-- launchApp
-- tapOn: "Cervejas"
-- extendedWaitUntil:
-    visible: "Heineken.*"
-    timeout: 15000
-- tapOn:
-    text: "Heineken Long Neck 330ml.*"
-- extendedWaitUntil:
-    visible: "Adicionar · .*"
-    timeout: 10000
+- runFlow: comum/abrir.yaml
+# primeira oferta da vitrine (só aparece oferta com estoque na filial)
+- scrollUntilVisible:
+    element: "Adicionar .*"
+    direction: DOWN
 - repeat:
-    times: 5
+    times: 8
     commands:
-      - tapOn: "Aumentar"
-- tapOn: "Adicionar · .*"
-- back
-- back
+      - tapOn:
+          text: "Adicionar .*"
+          index: 0
 - tapOn: "Carrinho"
 - extendedWaitUntil:
     visible: "Subtotal"

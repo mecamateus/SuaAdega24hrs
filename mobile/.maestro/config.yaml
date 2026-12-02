@@ -1,13 +1,14 @@
 # Testes de sistema do app (Maestro): rodam num emulador Android no GitHub Actions.
+# Cada fluxo é independente (abre o app e confirma a idade se precisar).
 flows:
   - "*.yaml"
 executionOrder:
   continueOnFailure: true
   flowsOrder:
-    - 01-loja
-    - 02-filial
-    - 03-busca
-    - 04-carrinho
-    - 05-equipe-login
-    - 06-checkout-pix
-    - 07-equipe-painel
+    - "Verificação de idade, vitrine, categoria e produto"
+    - "Trocar de filial"
+    - "Buscar produto"
+    - "Adicionar ao carrinho"
+    - "Tela de acesso da equipe"
+    - "Checkout com Pix até o pagamento aprovado"
+    - "Login por perfil, pedidos e estoque da filial"

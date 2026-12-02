@@ -2,14 +2,14 @@ appId: br.com.suaadega24hrs.app
 name: Trocar de filial
 tags: [cliente]
 ---
-- launchApp
-- extendedWaitUntil:
-    visible: "Comprando em.*"
-    timeout: 30000
+- runFlow: comum/abrir.yaml
 - tapOn: "Comprando em.*"
 - extendedWaitUntil:
     visible: "Cada filial tem o próprio estoque.*"
     timeout: 10000
+- waitForAnimationToEnd
 - takeScreenshot: capturas/06-escolher-filial
-- tapOn: "Filial Pampulha"
-- assertVisible: ".*Filial Pampulha.*"
+- tapOn: "Filial Savassi"
+- extendedWaitUntil:
+    visible: ".*Filial Savassi.*"
+    timeout: 10000

@@ -2,7 +2,7 @@ appId: br.com.suaadega24hrs.app
 name: Buscar produto
 tags: [cliente]
 ---
-- launchApp
+- runFlow: comum/abrir.yaml
 - tapOn: "Buscar"
 - inputText: "gelo"
 - extendedWaitUntil:
