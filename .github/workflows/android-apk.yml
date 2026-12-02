@@ -44,7 +44,7 @@ jobs:
         run: npx expo prebuild --platform android --no-install
       - name: Compilar (Gradle, release)
         working-directory: mobile/android
-        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
       - name: Copiar o APK
         run: |
           mkdir -p apk
@@ -52,13 +52,67 @@ jobs:
           ls -lh apk/SuaAdega24hrs.apk
           sha256sum apk/SuaAdega24hrs.apk | tee apk/SuaAdega24hrs.apk.sha256
       - uses: actions/upload-artifact@v4
-        with: { name: SuaAdega24hrs-apk, path: mobile/apk/SuaAdega24hrs.apk }
-      - name: Gravar o APK no repositório
+        with: { name: SuaAdega24hrs-apk, path: "mobile/apk/SuaAdega24hrs.apk*" }
+      - name: Gravar o APK no repositório (só na main, para não inflar o histórico)
+        if: github.ref_name == 'main'
         run: |
           git config user.name "Mateus Afonso"
           git config user.email "mecamateus@users.noreply.github.com"
           git add apk/SuaAdega24hrs.apk apk/SuaAdega24hrs.apk.sha256
           git diff --cached --quiet && exit 0
           git commit -m "APK do app mobile (build ${GITHUB_SHA::7}) [skip ci]"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  testes-sistema:
+    name: Testes de sistema no emulador (Maestro)
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: SuaAdega24hrs-apk, path: mobile/apk }
+      - name: Habilitar KVM (aceleração do emulador)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Instalar Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - name: Rodar os fluxos no emulador Android 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./mobile/scripts/testes-emulador.sh
+      - name: Juntar as capturas de tela
+        if: always()
+        run: |
+          mkdir -p docs/mobile/img/emulador
+          find mobile -path "*capturas*" -name "*.png" -exec cp {} docs/mobile/img/emulador/ \;
+          ls -la docs/mobile/img/emulador
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testes-sistema-mobile
+          path: |
+            docs/mobile/img/emulador
+            mobile/relatorio-maestro.xml
+            ~/.maestro/tests
+      - name: Gravar capturas e relatório no repositório
+        if: always()
+        run: |
+          git config user.name "Mateus Afonso"
+          git config user.email "mecamateus@users.noreply.github.com"
+          cp mobile/relatorio-maestro.xml docs/mobile/relatorio-maestro.xml 2>/dev/null || true
+          git add docs/mobile/img/emulador docs/mobile/relatorio-maestro.xml 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Capturas e relatório dos testes de sistema do app (build ${GITHUB_SHA::7}) [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

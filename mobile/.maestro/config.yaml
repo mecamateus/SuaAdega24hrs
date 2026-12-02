@@ -1,0 +1,13 @@
+# Testes de sistema do app (Maestro): rodam num emulador Android no GitHub Actions.
+flows:
+  - "*.yaml"
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - 01-loja
+    - 02-filial
+    - 03-busca
+    - 04-carrinho
+    - 05-equipe-login
+    - 06-checkout-pix
+    - 07-equipe-painel

@@ -1,0 +1,33 @@
+appId: br.com.suaadega24hrs.app
+name: Verificação de idade, vitrine, categoria e produto
+tags: [cliente]
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Você tem 18 anos ou mais?"
+    timeout: 30000
+- takeScreenshot: capturas/01-verificacao-idade
+- tapOn: "Sim, tenho"
+- extendedWaitUntil:
+    visible: "Bebida gelada,.*"
+    timeout: 30000
+- takeScreenshot: capturas/02-inicio
+- scrollUntilVisible:
+    element: "Mais pedidos"
+    direction: DOWN
+- takeScreenshot: capturas/03-mais-pedidos
+- scrollUntilVisible:
+    element: "Categorias"
+    direction: UP
+- tapOn: "Cervejas"
+- extendedWaitUntil:
+    visible: "Heineken.*"
+    timeout: 15000
+- takeScreenshot: capturas/04-categoria-cervejas
+- tapOn:
+    text: "Heineken Long Neck 330ml.*"
+- extendedWaitUntil:
+    visible: "Ficha técnica"
+    timeout: 15000
+- takeScreenshot: capturas/05-produto

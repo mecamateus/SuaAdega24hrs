@@ -1,0 +1,26 @@
+appId: br.com.suaadega24hrs.app
+name: Adicionar ao carrinho
+tags: [cliente]
+---
+- launchApp
+- tapOn: "Cervejas"
+- extendedWaitUntil:
+    visible: "Heineken.*"
+    timeout: 15000
+- tapOn:
+    text: "Heineken Long Neck 330ml.*"
+- extendedWaitUntil:
+    visible: "Adicionar · .*"
+    timeout: 10000
+- repeat:
+    times: 5
+    commands:
+      - tapOn: "Aumentar"
+- tapOn: "Adicionar · .*"
+- back
+- back
+- tapOn: "Carrinho"
+- extendedWaitUntil:
+    visible: "Subtotal"
+    timeout: 10000
+- takeScreenshot: capturas/08-carrinho

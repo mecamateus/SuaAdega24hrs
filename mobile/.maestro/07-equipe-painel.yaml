@@ -1,0 +1,24 @@
+appId: br.com.suaadega24hrs.app
+name: Login por perfil, pedidos e estoque da filial
+tags: [equipe, servidor]
+---
+- launchApp
+- tapOn: "Equipe"
+- tapOn: "Admin — Filial Savassi"
+- extendedWaitUntil:
+    visible: "Pedidos da filial"
+    timeout: 30000
+- takeScreenshot: capturas/13-equipe-painel
+- tapOn: "Pedidos da filial"
+- extendedWaitUntil:
+    visible: "Em aberto"
+    timeout: 15000
+- takeScreenshot: capturas/14-pedidos-filial
+- back
+- tapOn: "Estoque"
+- extendedWaitUntil:
+    visible: "Abaixo do mínimo"
+    timeout: 15000
+- takeScreenshot: capturas/15-estoque
+- tapOn: "Abaixo do mínimo"
+- takeScreenshot: capturas/16-estoque-baixo
