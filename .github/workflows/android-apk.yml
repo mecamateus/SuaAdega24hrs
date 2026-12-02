@@ -1,0 +1,64 @@
+# Compila o app mobile (pasta mobile/) e publica o .apk no próprio repositório (mobile/apk/).
+# Roda nos servidores do GitHub, que já têm o Android SDK e o Java.
+name: App Android (APK)
+
+on:
+  push:
+    branches: [main, mobile-expo]
+    paths: ["mobile/**", ".github/workflows/android-apk.yml", "!mobile/apk/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Lint, tipos e testes do app
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx expo lint
+      - run: npm test
+
+  apk:
+    name: Gerar APK
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Gerar o projeto Android (expo prebuild)
+        run: npx expo prebuild --platform android --no-install
+      - name: Compilar (Gradle, release)
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Copiar o APK
+        run: |
+          mkdir -p apk
+          cp android/app/build/outputs/apk/release/app-release.apk apk/SuaAdega24hrs.apk
+          ls -lh apk/SuaAdega24hrs.apk
+          sha256sum apk/SuaAdega24hrs.apk | tee apk/SuaAdega24hrs.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with: { name: SuaAdega24hrs-apk, path: mobile/apk/SuaAdega24hrs.apk }
+      - name: Gravar o APK no repositório
+        run: |
+          git config user.name "Mateus Afonso"
+          git config user.email "mecamateus@users.noreply.github.com"
+          git add apk/SuaAdega24hrs.apk apk/SuaAdega24hrs.apk.sha256
+          git diff --cached --quiet && exit 0
+          git commit -m "APK do app mobile (build ${GITHUB_SHA::7}) [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
