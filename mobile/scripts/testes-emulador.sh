@@ -18,7 +18,7 @@ adb exec-out screencap -p > capturas/00-abertura.png
 adb logcat -d -v brief ReactNative:V ReactNativeJS:V AndroidRuntime:E ExpoModulesCore:V expo:V "*:F" > logcat-abertura.txt || true
 grep -iE "error|exception|fatal" logcat-abertura.txt | head -40 || true
 adb shell am force-stop br.com.suaadega24hrs.app
-"$HOME/.maestro/bin/maestro" test .maestro "${EXTRA[@]}" --format junit --output relatorio-maestro.xml
+"$HOME/.maestro/bin/maestro" test .maestro "${EXTRA[@]}" --format junit --output relatorio-maestro.xml --test-output-dir saida-maestro
 STATUS=$?
 echo "maestro terminou com status $STATUS"
 exit $STATUS

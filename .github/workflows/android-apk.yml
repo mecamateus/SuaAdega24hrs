@@ -96,7 +96,7 @@ jobs:
         if: always()
         run: |
           mkdir -p docs/mobile/img/emulador
-          find mobile -path "*capturas*" -name "*.png" -exec cp {} docs/mobile/img/emulador/ \;
+          find mobile/capturas mobile/.maestro mobile/saida-maestro ~/.maestro/tests -name "*.png" ! -name "screenshot-*" -exec cp {} docs/mobile/img/emulador/ \; 2>/dev/null || true
           ls -la docs/mobile/img/emulador
       - uses: actions/upload-artifact@v4
         if: always()

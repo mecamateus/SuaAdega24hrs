@@ -15,6 +15,8 @@ export default function Abas() {
       iconColor={{ default: cor.suave, selected: cor.marca }}
       indicatorColor="rgba(251,191,36,0.18)"
       badgeBackgroundColor={cor.marca}
+      // Android: todos os rótulos sempre visíveis (Material 3 "labeled"), mais claro para quem usa pouco o app
+      labelVisibilityMode="labeled"
       labelStyle={{ default: { color: cor.suave }, selected: { color: cor.marca } }}
     >
       <NativeTabs.Trigger name="index">

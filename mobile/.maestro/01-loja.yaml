@@ -23,7 +23,7 @@ tags: [cliente]
     direction: UP
 - tapOn: "Cervejas"
 - extendedWaitUntil:
-    visible: "R\\$ .*"
+    visible: "R\\$.*"
     timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: capturas/04-categoria-cervejas
