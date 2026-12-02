@@ -20,6 +20,10 @@ Plataforma de vendas e gestão para redes de adegas 24 horas: matriz, filiais, l
 8. [Referências](08-Referencias.md)
 9. [Roteiro de Apresentação](09-Roteiro-de-Apresentacao.md): demonstração em 10 minutos e perguntas prováveis da banca
 
+## Modelo de dados NoSQL (documental)
+
+Seleção, modelagem, implementação e evidências do modelo de documentos (JSONB) usado na ficha técnica dos produtos e no log de eventos dos pedidos: [`docs/nosql`](../nosql).
+
 ## Documentação de mercado (complementar)
 
 Artefatos que equipes de engenharia usam no dia a dia, em [`docs/mercado`](../mercado):

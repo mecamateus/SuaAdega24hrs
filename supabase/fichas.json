@@ -1,0 +1,1248 @@
+{
+ "esquemas": {
+  "cervejas": [
+   {
+    "chave": "estilo",
+    "rotulo": "Estilo"
+   },
+   {
+    "chave": "origem",
+    "rotulo": "Origem"
+   },
+   {
+    "chave": "amargor",
+    "rotulo": "Amargor"
+   },
+   {
+    "chave": "harmoniza",
+    "rotulo": "Harmoniza com"
+   },
+   {
+    "chave": "puro_malte",
+    "rotulo": "Puro malte"
+   },
+   {
+    "chave": "artesanal",
+    "rotulo": "Artesanal"
+   },
+   {
+    "chave": "sem_alcool",
+    "rotulo": "Sem álcool"
+   }
+  ],
+  "destilados": [
+   {
+    "chave": "tipo",
+    "rotulo": "Tipo"
+   },
+   {
+    "chave": "origem",
+    "rotulo": "Origem"
+   },
+   {
+    "chave": "base",
+    "rotulo": "Feito de"
+   },
+   {
+    "chave": "envelhecimento_anos",
+    "rotulo": "Envelhecimento (anos)"
+   },
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   },
+   {
+    "chave": "drinks",
+    "rotulo": "Vai bem em"
+   }
+  ],
+  "vinhos": [
+   {
+    "chave": "tipo",
+    "rotulo": "Tipo"
+   },
+   {
+    "chave": "uvas",
+    "rotulo": "Uvas"
+   },
+   {
+    "chave": "pais",
+    "rotulo": "País"
+   },
+   {
+    "chave": "regiao",
+    "rotulo": "Região"
+   },
+   {
+    "chave": "linha",
+    "rotulo": "Linha"
+   },
+   {
+    "chave": "docura",
+    "rotulo": "Doçura"
+   },
+   {
+    "chave": "harmoniza",
+    "rotulo": "Harmoniza com"
+   }
+  ],
+  "drinks-prontos": [
+   {
+    "chave": "base",
+    "rotulo": "Base"
+   },
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   }
+  ],
+  "energeticos": [
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   },
+   {
+    "chave": "sem_acucar",
+    "rotulo": "Sem açúcar"
+   }
+  ],
+  "refrigerantes": [
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   },
+   {
+    "chave": "sem_acucar",
+    "rotulo": "Sem açúcar"
+   },
+   {
+    "chave": "usar_em",
+    "rotulo": "Usar em"
+   }
+  ],
+  "gelo-carvao-agua": [
+   {
+    "chave": "tipo",
+    "rotulo": "Tipo"
+   },
+   {
+    "chave": "formato",
+    "rotulo": "Formato"
+   },
+   {
+    "chave": "peso_kg",
+    "rotulo": "Peso (kg)"
+   },
+   {
+    "chave": "com_gas",
+    "rotulo": "Com gás"
+   },
+   {
+    "chave": "unidades",
+    "rotulo": "Unidades"
+   },
+   {
+    "chave": "uso",
+    "rotulo": "Uso"
+   },
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   }
+  ],
+  "snacks-chocolates": [
+   {
+    "chave": "tipo",
+    "rotulo": "Tipo"
+   },
+   {
+    "chave": "sabor",
+    "rotulo": "Sabor"
+   },
+   {
+    "chave": "peso_g",
+    "rotulo": "Peso (g)"
+   }
+  ]
+ },
+ "fichas": {
+  "heineken-long-neck-330ml": {
+   "estilo": "Premium Lager",
+   "origem": "Holanda",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "frutos do mar"
+   ],
+   "puro_malte": true
+  },
+  "heineken-lata-350ml-pack-12": {
+   "estilo": "Premium Lager",
+   "origem": "Holanda",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "frutos do mar"
+   ],
+   "puro_malte": true
+  },
+  "heineken-lata-473ml": {
+   "estilo": "Premium Lager",
+   "origem": "Holanda",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "frutos do mar"
+   ],
+   "puro_malte": true
+  },
+  "heineken-garrafa-600ml": {
+   "estilo": "Premium Lager",
+   "origem": "Holanda",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "frutos do mar"
+   ],
+   "puro_malte": true
+  },
+  "heineken-zero-long-neck-330ml": {
+   "estilo": "Lager sem álcool",
+   "origem": "Holanda",
+   "amargor": "baixo",
+   "harmoniza": [
+    "saladas",
+    "petiscos"
+   ],
+   "puro_malte": true,
+   "sem_alcool": true
+  },
+  "brahma-duplo-malte-lata-269ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ]
+  },
+  "skol-pilsen-lata-269ml": {
+   "estilo": "American Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ]
+  },
+  "original-600ml-retornavel": {
+   "estilo": "Pilsen",
+   "origem": "Brasil",
+   "amargor": "médio",
+   "harmoniza": [
+    "feijoada",
+    "torresmo"
+   ]
+  },
+  "stella-artois-lata-350ml": {
+   "estilo": "Premium Lager",
+   "origem": "Bélgica",
+   "amargor": "médio",
+   "harmoniza": [
+    "queijos",
+    "massas"
+   ],
+   "puro_malte": true
+  },
+  "corona-extra-long-neck-330ml": {
+   "estilo": "Pale Lager",
+   "origem": "México",
+   "amargor": "baixo",
+   "harmoniza": [
+    "comida mexicana",
+    "frutos do mar"
+   ]
+  },
+  "spaten-lata-350ml": {
+   "estilo": "Munich Helles",
+   "origem": "Alemanha",
+   "amargor": "médio",
+   "harmoniza": [
+    "salsichas",
+    "joelho de porco"
+   ],
+   "puro_malte": true
+  },
+  "budweiser-long-neck-330ml": {
+   "estilo": "American Lager",
+   "origem": "Estados Unidos",
+   "amargor": "baixo",
+   "harmoniza": [
+    "hambúrguer",
+    "pizza"
+   ]
+  },
+  "amstel-lata-350ml": {
+   "estilo": "Lager",
+   "origem": "Holanda",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "brahma-chopp-lata-350ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ]
+  },
+  "itaipava-lata-350ml": {
+   "estilo": "Pilsen",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ]
+  },
+  "eisenbahn-unfiltered-lata-350ml": {
+   "estilo": "Lager não filtrada",
+   "origem": "Brasil",
+   "amargor": "médio",
+   "harmoniza": [
+    "queijos",
+    "embutidos"
+   ],
+   "puro_malte": true
+  },
+  "michelob-ultra-long-neck-330ml": {
+   "estilo": "Light Lager",
+   "origem": "Estados Unidos",
+   "amargor": "baixo",
+   "harmoniza": [
+    "saladas",
+    "grelhados"
+   ]
+  },
+  "petra-puro-malte-lata-350ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "devassa-puro-malte-lata-350ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "bohemia-puro-malte-lata-350ml": {
+   "estilo": "Pilsen",
+   "origem": "Brasil",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "colorado-appia-long-neck-355ml": {
+   "estilo": "Wheat Ale com mel",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "sobremesas",
+    "queijos suaves"
+   ],
+   "artesanal": true
+  },
+  "colorado-ribeirao-lager-long-neck-355ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "médio",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "artesanal": true,
+   "puro_malte": true
+  },
+  "baden-baden-golden-ale-600ml": {
+   "estilo": "Golden Ale",
+   "origem": "Brasil",
+   "amargor": "médio",
+   "harmoniza": [
+    "aves",
+    "queijos"
+   ],
+   "artesanal": true
+  },
+  "patagonia-amber-lager-long-neck-355ml": {
+   "estilo": "Amber Lager",
+   "origem": "Argentina",
+   "amargor": "médio",
+   "harmoniza": [
+    "carnes vermelhas",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "imperio-puro-malte-lata-350ml": {
+   "estilo": "Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ],
+   "puro_malte": true
+  },
+  "skol-litrao-1l-retornavel": {
+   "estilo": "American Lager",
+   "origem": "Brasil",
+   "amargor": "baixo",
+   "harmoniza": [
+    "petiscos",
+    "churrasco"
+   ]
+  },
+  "vodka-smirnoff-998ml": {
+   "tipo": "Vodka",
+   "origem": "Brasil",
+   "base": "cereais",
+   "drinks": [
+    "caipiroska",
+    "moscow mule"
+   ],
+   "destilacoes": 3
+  },
+  "vodka-absolut-1l": {
+   "tipo": "Vodka",
+   "origem": "Suécia",
+   "base": "trigo",
+   "drinks": [
+    "cosmopolitan",
+    "caipiroska"
+   ]
+  },
+  "vodka-absolut-citron-1l": {
+   "tipo": "Vodka saborizada",
+   "origem": "Suécia",
+   "base": "trigo",
+   "drinks": [
+    "cosmopolitan",
+    "vodka tônica"
+   ],
+   "sabor": "limão"
+  },
+  "vodka-grey-goose-1l": {
+   "tipo": "Vodka",
+   "origem": "França",
+   "base": "trigo",
+   "drinks": [
+    "martini",
+    "vodka tônica"
+   ]
+  },
+  "vodka-ketel-one-1l": {
+   "tipo": "Vodka",
+   "origem": "Holanda",
+   "base": "trigo",
+   "drinks": [
+    "martini",
+    "bloody mary"
+   ]
+  },
+  "whisky-johnnie-walker-red-label-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com gelo",
+    "highball"
+   ]
+  },
+  "whisky-johnnie-walker-black-label-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com gelo",
+    "old fashioned"
+   ],
+   "envelhecimento_anos": 12
+  },
+  "whisky-chivas-regal-12-anos-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com gelo"
+   ],
+   "envelhecimento_anos": 12
+  },
+  "whisky-white-horse-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com energético",
+    "highball"
+   ]
+  },
+  "whisky-old-parr-12-anos-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com gelo"
+   ],
+   "envelhecimento_anos": 12
+  },
+  "gin-tanqueray-london-dry-750ml": {
+   "tipo": "Gin London Dry",
+   "origem": "Inglaterra",
+   "base": "grãos",
+   "drinks": [
+    "gin tônica",
+    "negroni"
+   ]
+  },
+  "gin-beefeater-london-dry-750ml": {
+   "tipo": "Gin London Dry",
+   "origem": "Inglaterra",
+   "base": "grãos",
+   "drinks": [
+    "gin tônica",
+    "negroni"
+   ]
+  },
+  "gin-bombay-sapphire-750ml": {
+   "tipo": "Gin London Dry",
+   "origem": "Inglaterra",
+   "base": "grãos",
+   "drinks": [
+    "gin tônica"
+   ]
+  },
+  "cachaca-51-965ml": {
+   "tipo": "Cachaça",
+   "origem": "Brasil",
+   "base": "cana-de-açúcar",
+   "drinks": [
+    "caipirinha"
+   ]
+  },
+  "cachaca-velho-barreiro-700ml": {
+   "tipo": "Cachaça",
+   "origem": "Brasil",
+   "base": "cana-de-açúcar",
+   "drinks": [
+    "caipirinha"
+   ]
+  },
+  "cachaca-leblon-750ml": {
+   "tipo": "Cachaça",
+   "origem": "Brasil",
+   "base": "cana-de-açúcar",
+   "drinks": [
+    "caipirinha",
+    "batida"
+   ],
+   "envelhecida": true
+  },
+  "jagermeister-700ml": {
+   "tipo": "Licor de ervas",
+   "origem": "Alemanha",
+   "base": "ervas e especiarias",
+   "drinks": [
+    "shot gelado",
+    "jägerbomb"
+   ]
+  },
+  "tequila-jose-cuervo-especial-750ml": {
+   "tipo": "Tequila",
+   "origem": "México",
+   "base": "agave",
+   "drinks": [
+    "margarita",
+    "shot com sal e limão"
+   ]
+  },
+  "rum-bacardi-carta-blanca-980ml": {
+   "tipo": "Rum branco",
+   "origem": "Porto Rico",
+   "base": "cana-de-açúcar",
+   "drinks": [
+    "mojito",
+    "cuba libre"
+   ]
+  },
+  "campari-998ml": {
+   "tipo": "Bitter",
+   "origem": "Itália",
+   "base": "ervas e frutas",
+   "drinks": [
+    "negroni",
+    "spritz"
+   ]
+  },
+  "licor-43-700ml": {
+   "tipo": "Licor",
+   "origem": "Espanha",
+   "base": "frutas e baunilha",
+   "drinks": [
+    "licor 43 com café",
+    "on the rocks"
+   ]
+  },
+  "licor-baileys-750ml": {
+   "tipo": "Licor de creme",
+   "origem": "Irlanda",
+   "base": "creme e whiskey",
+   "drinks": [
+    "on the rocks",
+    "com café"
+   ]
+  },
+  "casillero-del-diablo-reserva-merlot-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Merlot"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "massas",
+    "carnes"
+   ],
+   "linha": "Reserva"
+  },
+  "pergola-tinto-suave-1l": {
+   "tipo": "tinto",
+   "uvas": [
+    "Bordô",
+    "Isabel"
+   ],
+   "pais": "Brasil",
+   "docura": "suave",
+   "harmoniza": [
+    "sobremesas",
+    "petiscos"
+   ]
+  },
+  "chandon-brut-750ml": {
+   "tipo": "espumante",
+   "uvas": [
+    "Chardonnay",
+    "Pinot Noir"
+   ],
+   "pais": "Brasil",
+   "docura": "brut",
+   "harmoniza": [
+    "frutos do mar",
+    "aperitivos"
+   ]
+  },
+  "chandon-brut-rose-750ml": {
+   "tipo": "espumante rosé",
+   "uvas": [
+    "Pinot Noir",
+    "Chardonnay"
+   ],
+   "pais": "Brasil",
+   "docura": "brut",
+   "harmoniza": [
+    "salmão",
+    "frutas vermelhas"
+   ]
+  },
+  "santa-emiliana-reserva-cabernet-sauvignon-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Cabernet Sauvignon"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes vermelhas"
+   ],
+   "linha": "Reserva"
+  },
+  "vina-dalbosco-reserva-merlot-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Merlot"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "massas",
+    "aves"
+   ],
+   "linha": "Reserva"
+  },
+  "los-vascos-cromas-gran-reserva-cabernet-sauvignon-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Cabernet Sauvignon"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes vermelhas",
+    "queijos curados"
+   ],
+   "linha": "Gran Reserva"
+  },
+  "toro-de-piedra-gran-reserva-syrah-cabernet-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Syrah",
+    "Cabernet Sauvignon"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "churrasco",
+    "cordeiro"
+   ],
+   "linha": "Gran Reserva"
+  },
+  "espumante-francisco-de-aguirre-vfa-brut-750ml": {
+   "tipo": "espumante",
+   "uvas": [
+    "Chardonnay"
+   ],
+   "pais": "Chile",
+   "docura": "brut",
+   "harmoniza": [
+    "aperitivos"
+   ]
+  },
+  "santa-helena-reservado-cabernet-sauvignon-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Cabernet Sauvignon"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes",
+    "massas"
+   ]
+  },
+  "concha-y-toro-reservado-cabernet-sauvignon-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Cabernet Sauvignon"
+   ],
+   "pais": "Chile",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes",
+    "massas"
+   ]
+  },
+  "miolo-selecao-cabernet-sauvignon-merlot-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Cabernet Sauvignon",
+    "Merlot"
+   ],
+   "pais": "Brasil",
+   "docura": "seco",
+   "harmoniza": [
+    "massas",
+    "carnes"
+   ]
+  },
+  "periquita-tinto-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Castelão",
+    "Trincadeira",
+    "Aragonez"
+   ],
+   "pais": "Portugal",
+   "docura": "seco",
+   "harmoniza": [
+    "bacalhau",
+    "carnes"
+   ]
+  },
+  "espumante-salton-brut-750ml": {
+   "tipo": "espumante",
+   "uvas": [
+    "Chardonnay",
+    "Riesling Itálico"
+   ],
+   "pais": "Brasil",
+   "docura": "brut",
+   "harmoniza": [
+    "aperitivos",
+    "frutos do mar"
+   ]
+  },
+  "casal-garcia-vinho-verde-750ml": {
+   "tipo": "branco",
+   "uvas": [
+    "Loureiro",
+    "Arinto",
+    "Trajadura"
+   ],
+   "pais": "Portugal",
+   "docura": "seco",
+   "harmoniza": [
+    "peixes",
+    "saladas"
+   ],
+   "regiao": "Vinho Verde"
+  },
+  "trapiche-malbec-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Malbec"
+   ],
+   "pais": "Argentina",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes vermelhas",
+    "churrasco"
+   ],
+   "regiao": "Mendoza"
+  },
+  "alamos-malbec-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Malbec"
+   ],
+   "pais": "Argentina",
+   "docura": "seco",
+   "harmoniza": [
+    "carnes vermelhas",
+    "churrasco"
+   ],
+   "regiao": "Mendoza"
+  },
+  "quinta-do-morgado-tinto-suave-750ml": {
+   "tipo": "tinto",
+   "uvas": [
+    "Bordô",
+    "Isabel"
+   ],
+   "pais": "Brasil",
+   "docura": "suave",
+   "harmoniza": [
+    "sobremesas",
+    "petiscos"
+   ]
+  },
+  "smirnoff-ice-long-neck-275ml": {
+   "base": "vodka",
+   "sabor": "limão"
+  },
+  "smirnoff-ice-lata-269ml": {
+   "base": "vodka",
+   "sabor": "limão"
+  },
+  "beats-senses-lata-269ml": {
+   "base": "destilado + bebida mista",
+   "sabor": "frutas vermelhas"
+  },
+  "skol-beats-caipi-lata-269ml": {
+   "base": "destilado + bebida mista",
+   "sabor": "limão (caipirinha)"
+  },
+  "skol-beats-gt-lata-269ml": {
+   "base": "destilado + bebida mista",
+   "sabor": "gin tônica"
+  },
+  "beats-red-mix-lata-269ml": {
+   "base": "destilado + bebida mista",
+   "sabor": "frutas vermelhas"
+  },
+  "51-ice-balada-275ml": {
+   "base": "cachaça",
+   "sabor": "frutas"
+  },
+  "absolut-vodka-sprite-lata-269ml": {
+   "base": "vodka",
+   "sabor": "limão"
+  },
+  "xeque-mate-355ml": {
+   "base": "rum",
+   "sabor": "mate, guaraná e limão"
+  },
+  "catuaba-selvagem-1l": {
+   "base": "vinho composto",
+   "sabor": "catuaba"
+  },
+  "red-bull-250ml": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "red-bull-tropical-250ml": {
+   "sabor": "frutas tropicais",
+   "sem_acucar": false
+  },
+  "red-bull-sugarfree-250ml": {
+   "sabor": "tradicional",
+   "sem_acucar": true
+  },
+  "red-bull-melancia-250ml": {
+   "sabor": "melancia",
+   "sem_acucar": false
+  },
+  "monster-energy-473ml": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "monster-energy-ultra-lata-473ml": {
+   "sabor": "cítrico",
+   "sem_acucar": true
+  },
+  "monster-ultra-fiesta-mango-473ml": {
+   "sabor": "manga",
+   "sem_acucar": true
+  },
+  "monster-pipeline-punch-473ml": {
+   "sabor": "frutas tropicais",
+   "sem_acucar": false
+  },
+  "tnt-energy-drink-lata-473ml": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "burn-energy-drink-lata-260ml": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "fusion-energy-drink-1l": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "baly-energy-drink-2l": {
+   "sabor": "tradicional",
+   "sem_acucar": false
+  },
+  "coca-cola-2-5l": {
+   "sabor": "cola",
+   "sem_acucar": false
+  },
+  "coca-cola-lata-310ml": {
+   "sabor": "cola",
+   "sem_acucar": false
+  },
+  "coca-cola-600ml": {
+   "sabor": "cola",
+   "sem_acucar": false
+  },
+  "coca-cola-sem-acucar-2-5l": {
+   "sabor": "cola",
+   "sem_acucar": true
+  },
+  "pepsi-2l": {
+   "sabor": "cola",
+   "sem_acucar": false
+  },
+  "pepsi-black-lata-350ml": {
+   "sabor": "cola",
+   "sem_acucar": true
+  },
+  "guarana-antarctica-lata-269ml": {
+   "sabor": "guaraná",
+   "sem_acucar": false
+  },
+  "guarana-antarctica-lata-350ml": {
+   "sabor": "guaraná",
+   "sem_acucar": false
+  },
+  "guarana-antarctica-2l": {
+   "sabor": "guaraná",
+   "sem_acucar": false
+  },
+  "kuat-guarana-2l": {
+   "sabor": "guaraná",
+   "sem_acucar": false
+  },
+  "sprite-lata-350ml": {
+   "sabor": "limão",
+   "sem_acucar": false
+  },
+  "sprite-2l": {
+   "sabor": "limão",
+   "sem_acucar": false
+  },
+  "fanta-laranja-lata-350ml": {
+   "sabor": "laranja",
+   "sem_acucar": false
+  },
+  "fanta-uva-lata-350ml": {
+   "sabor": "uva",
+   "sem_acucar": false
+  },
+  "agua-tonica-antarctica-lata-350ml": {
+   "sabor": "tônica",
+   "sem_acucar": false,
+   "usar_em": [
+    "gin tônica"
+   ]
+  },
+  "schweppes-agua-tonica-lata-350ml": {
+   "sabor": "tônica",
+   "sem_acucar": false,
+   "usar_em": [
+    "gin tônica"
+   ]
+  },
+  "schweppes-citrus-lata-350ml": {
+   "sabor": "citrus",
+   "sem_acucar": false
+  },
+  "h2oh-limoneto-500ml": {
+   "sabor": "limão",
+   "sem_acucar": true
+  },
+  "agua-mineral-minalba-510ml": {
+   "tipo": "água mineral",
+   "com_gas": false
+  },
+  "agua-mineral-minalba-com-gas-300ml": {
+   "tipo": "água mineral",
+   "com_gas": true
+  },
+  "agua-mineral-crystal-1-5l": {
+   "tipo": "água mineral",
+   "com_gas": false
+  },
+  "agua-mineral-crystal-500ml": {
+   "tipo": "água mineral",
+   "com_gas": false
+  },
+  "agua-com-gas-crystal-500ml": {
+   "tipo": "água mineral",
+   "com_gas": true
+  },
+  "gelo-em-cubos-5kg": {
+   "tipo": "gelo",
+   "formato": "cubos",
+   "peso_kg": 5
+  },
+  "gelo-em-cubos-10kg": {
+   "tipo": "gelo",
+   "formato": "cubos",
+   "peso_kg": 10
+  },
+  "gelo-triturado-2kg": {
+   "tipo": "gelo",
+   "formato": "triturado",
+   "peso_kg": 2
+  },
+  "carvao-vegetal-3kg": {
+   "tipo": "carvão",
+   "peso_kg": 3,
+   "uso": "churrasco"
+  },
+  "carvao-vegetal-5kg": {
+   "tipo": "carvão",
+   "peso_kg": 5,
+   "uso": "churrasco"
+  },
+  "copo-descartavel-300ml-50-un": {
+   "tipo": "descartável",
+   "unidades": 50
+  },
+  "guardanapo-de-papel-50-un": {
+   "tipo": "descartável",
+   "unidades": 50
+  },
+  "agua-de-coco-sococo-1l": {
+   "tipo": "água de coco"
+  },
+  "agua-de-coco-kero-coco-1l": {
+   "tipo": "água de coco"
+  },
+  "gatorade-tangerina-500ml": {
+   "tipo": "isotônico",
+   "sabor": "tangerina"
+  },
+  "doritos-queijo-nacho-120g": {
+   "tipo": "salgadinho",
+   "sabor": "queijo nacho",
+   "peso_g": 120
+  },
+  "ruffles-original-115g": {
+   "tipo": "batata chips",
+   "sabor": "original",
+   "peso_g": 115
+  },
+  "ruffles-cebola-e-salsa-115g": {
+   "tipo": "batata chips",
+   "sabor": "cebola e salsa",
+   "peso_g": 115
+  },
+  "pringles-original-104g": {
+   "tipo": "batata chips",
+   "sabor": "original",
+   "peso_g": 104
+  },
+  "pringles-creme-e-cebola-104g": {
+   "tipo": "batata chips",
+   "sabor": "creme e cebola",
+   "peso_g": 104
+  },
+  "amendoim-crocante-dori-pettiz-cebola-e-salsa-120g": {
+   "tipo": "amendoim",
+   "sabor": "cebola e salsa",
+   "peso_g": 120
+  },
+  "cheetos-160g": {
+   "tipo": "salgadinho",
+   "sabor": "requeijão",
+   "peso_g": 160
+  },
+  "fandangos-presunto-140g": {
+   "tipo": "salgadinho",
+   "sabor": "presunto",
+   "peso_g": 140
+  },
+  "cebolitos-91g": {
+   "tipo": "salgadinho",
+   "sabor": "cebola",
+   "peso_g": 91
+  },
+  "torcida-pimenta-mexicana-70g": {
+   "tipo": "salgadinho",
+   "sabor": "pimenta mexicana",
+   "peso_g": 70
+  },
+  "chocolate-lacta-laka-80g": {
+   "tipo": "chocolate",
+   "sabor": "chocolate branco",
+   "peso_g": 80
+  },
+  "chocolate-lacta-ao-leite-80g": {
+   "tipo": "chocolate",
+   "sabor": "ao leite",
+   "peso_g": 80
+  },
+  "kitkat-dark-41-5g": {
+   "tipo": "chocolate",
+   "sabor": "meio amargo",
+   "peso_g": 41.5
+  },
+  "bis-ao-leite-140g": {
+   "tipo": "chocolate",
+   "sabor": "ao leite",
+   "peso_g": 140
+  },
+  "bis-xtra-ao-leite-45g": {
+   "tipo": "chocolate",
+   "sabor": "ao leite",
+   "peso_g": 45
+  },
+  "sonho-de-valsa-20g": {
+   "tipo": "bombom",
+   "sabor": "ao leite",
+   "peso_g": 20
+  },
+  "ouro-branco-20g": {
+   "tipo": "bombom",
+   "sabor": "chocolate branco",
+   "peso_g": 20
+  },
+  "snickers-45g": {
+   "tipo": "chocolate",
+   "sabor": "amendoim",
+   "peso_g": 45
+  },
+  "halls-mentol-28g": {
+   "tipo": "bala",
+   "sabor": "mentol",
+   "peso_g": 28
+  },
+  "halls-extra-forte-28g": {
+   "tipo": "bala",
+   "sabor": "extra forte",
+   "peso_g": 28
+  },
+  "mentos-menta-37-5g": {
+   "tipo": "bala",
+   "sabor": "menta",
+   "peso_g": 37.5
+  },
+  "trident-menta-25-2g": {
+   "tipo": "chiclete",
+   "sabor": "menta",
+   "peso_g": 25.2
+  },
+  "becks-long-neck-330ml": {
+   "estilo": "German Pilsner",
+   "origem": "Alemanha",
+   "amargor": "médio",
+   "harmoniza": [
+    "salsichas",
+    "petiscos"
+   ],
+   "puro_malte": true
+  },
+  "whisky-buchanans-deluxe-12-anos-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "whisky com gelo"
+   ],
+   "envelhecimento_anos": 12
+  },
+  "whisky-ballantines-finest-1l": {
+   "tipo": "Blended Scotch Whisky",
+   "origem": "Escócia",
+   "base": "malte e grãos",
+   "drinks": [
+    "highball",
+    "whisky com energético"
+   ]
+  },
+  "whiskey-jack-daniels-tennessee-honey-1l": {
+   "tipo": "Licor de whiskey com mel",
+   "origem": "Estados Unidos",
+   "base": "Tennessee whiskey e mel",
+   "drinks": [
+    "on the rocks",
+    "com limão"
+   ],
+   "sabor": "mel"
+  },
+  "gin-gordons-london-dry-750ml": {
+   "tipo": "Gin London Dry",
+   "origem": "Inglaterra",
+   "base": "grãos",
+   "drinks": [
+    "gin tônica"
+   ]
+  },
+  "gordons-gin-tonica-lata-269ml": {
+   "base": "gin",
+   "sabor": "gin tônica"
+  },
+  "jack-daniels-coca-cola-lata-350ml": {
+   "base": "whiskey",
+   "sabor": "whiskey com cola"
+  }
+ }
+}

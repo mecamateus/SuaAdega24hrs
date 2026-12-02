@@ -6,6 +6,7 @@ import { AdicionarAoCarrinho } from "./adicionar";
 import { carregarVitrine } from "@/lib/catalogo";
 import { reais, volume } from "@/lib/formatar";
 import { precoFinal, temAlcool } from "@/lib/tipos";
+import { linhasDaFicha } from "@/lib/ficha";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,8 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
   const p = produtos.find((x) => x.slug === slug);
   if (!p) notFound();
   const c = categorias.find((x) => x.id === p.categoria_id);
+  // ficha técnica: documento JSONB com campos próprios da categoria (estilo, uvas, sabor...)
+  const tecnica = await linhasDaFicha(p.id, p.slug, p.categoria_id, c?.slug);
 
   const ficha = [
     ["Marca", p.marca],
@@ -70,6 +73,21 @@ export default async function ProdutoPage(props: PageProps<"/produto/[slug]">) {
             {p.estoque > 0 ? `${p.estoque} em estoque agora` : "Esgotado no momento"}
           </p>
           <AdicionarAoCarrinho produto={p} />
+          {tecnica.length > 0 && (
+            <section className="mt-6" aria-labelledby="ficha-tecnica">
+              <h2 id="ficha-tecnica" className="text-xs font-medium uppercase tracking-[0.18em] text-white/40">
+                Ficha técnica
+              </h2>
+              <dl className="mt-2 divide-y divide-white/[0.06] text-sm">
+                {tecnica.map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-4 py-2.5">
+                    <dt className="text-white/45">{k}</dt>
+                    <dd className="text-right first-letter:uppercase">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
           {ficha.length > 0 && (
             <dl className="mt-auto divide-y divide-white/[0.06] pt-6 text-sm">
               {ficha.map(([k, v]) => (

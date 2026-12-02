@@ -1,12 +1,100 @@
 {
-  "quando": "2026-11-29T03:38:08.485Z",
+  "quando": "2026-12-02T19:04:52.405Z",
   "testes": [
+    {
+      "nome": "todo produto ativo do catálogo tem uma ficha documental",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 18,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "cada categoria guarda campos diferentes, sem colunas vazias",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 23,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "busca por conteúdo do documento (operador @>)",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 36,
+      "ms": 3,
+      "ok": true
+    },
+    {
+      "nome": "a busca por documento usa o índice GIN",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 48,
+      "ms": 2,
+      "ok": true
+    },
+    {
+      "nome": "facetas agregam os valores da ficha e desenrolam as listas",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 59,
+      "ms": 2,
+      "ok": true
+    },
+    {
+      "nome": "um campo novo entra sem migração (esquema flexível)",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 67,
+      "ms": 4,
+      "ok": true
+    },
+    {
+      "nome": "a ficha precisa ser um objeto: lista ou texto são recusados",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 77,
+      "ms": 1,
+      "ok": true
+    },
+    {
+      "nome": "o visitante anônimo consulta a ficha pela API pública",
+      "suite": "Ficha do produto (documento)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 81,
+      "ms": 2,
+      "ok": true
+    },
+    {
+      "nome": "cada pedido gera um documento com o retrato do pedido e seus itens",
+      "suite": "Log de eventos (coleção de documentos)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 90,
+      "ms": 12,
+      "ok": true
+    },
+    {
+      "nome": "mudança de status gera novo documento com o status anterior",
+      "suite": "Log de eventos (coleção de documentos)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 102,
+      "ms": 6,
+      "ok": true
+    },
+    {
+      "nome": "eventos seguem o isolamento entre filiais e não são graváveis pela API",
+      "suite": "Log de eventos (coleção de documentos)",
+      "arquivo": "tests/db/documental.test.mjs",
+      "linha": 113,
+      "ms": 8,
+      "ok": true
+    },
     {
       "nome": "venda online baixa o estoque da filial e registra a movimentação",
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 15,
-      "ms": 14,
+      "ms": 16,
       "ok": true
     },
     {
@@ -14,7 +102,7 @@
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 25,
-      "ms": 3,
+      "ms": 5,
       "ok": true
     },
     {
@@ -22,7 +110,7 @@
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 34,
-      "ms": 2,
+      "ms": 3,
       "ok": true
     },
     {
@@ -30,7 +118,7 @@
       "suite": "Venda",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 41,
-      "ms": 3,
+      "ms": 4,
       "ok": true
     },
     {
@@ -38,7 +126,7 @@
       "suite": "Concorrência",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 52,
-      "ms": 21,
+      "ms": 31,
       "ok": true
     },
     {
@@ -46,7 +134,7 @@
       "suite": "Promoções",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 76,
-      "ms": 5,
+      "ms": 6,
       "ok": true
     },
     {
@@ -70,7 +158,7 @@
       "suite": "Pagamento",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 116,
-      "ms": 7,
+      "ms": 5,
       "ok": true
     },
     {
@@ -78,7 +166,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 137,
-      "ms": 7,
+      "ms": 9,
       "ok": true
     },
     {
@@ -86,7 +174,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 148,
-      "ms": 2,
+      "ms": 4,
       "ok": true
     },
     {
@@ -94,7 +182,7 @@
       "suite": "Isolamento entre filiais (RLS)",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 156,
-      "ms": 1,
+      "ms": 2,
       "ok": true
     },
     {
@@ -102,7 +190,7 @@
       "suite": "Compras locais",
       "arquivo": "tests/db/regras.test.mjs",
       "linha": 165,
-      "ms": 3,
+      "ms": 5,
       "ok": true
     }
   ]
