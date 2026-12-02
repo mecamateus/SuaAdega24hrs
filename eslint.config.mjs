@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // app mobile tem a própria configuração (mobile/eslint.config.js)
     "mobile/**",
+    // build web do app (gerado por: cd mobile && npm run web:site)
+    "public/app-movel/**",
   ]),
 ]);
 
