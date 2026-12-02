@@ -96,6 +96,32 @@ export function casos({ get, post, patch }) {
         ok(negado(r), `status ${r.status} ${r.json?.code ?? ""}`);
       },
     },
+    {
+      nome: "modelo documental: POST /rpc/produtos_por_ficha busca pelo conteúdo do documento",
+      rota: "POST /rpc/produtos_por_ficha",
+      async executar(ok) {
+        const r = await post("/rpc/produtos_por_ficha?select=slug,ficha", { p_tenant: "loja-modelo", p_filtro: { uvas: ["Malbec"] }, p_categoria: "vinhos" });
+        ok(r.status === 200, `status ${r.status}`);
+        ok(r.json.length >= 2 && r.json.every((p) => p.ficha.uvas.includes("Malbec")), "só vinhos com Malbec na lista de uvas");
+      },
+    },
+    {
+      nome: "modelo documental: POST /rpc/facetas_ficha agrega os campos da ficha",
+      rota: "POST /rpc/facetas_ficha",
+      async executar(ok) {
+        const r = await post("/rpc/facetas_ficha", { p_tenant: "loja-modelo", p_categoria: "vinhos" });
+        ok(r.status === 200, `status ${r.status}`);
+        ok(r.json.some((f) => f.chave === "pais" && f.valor === "Chile" && f.total > 0), "faceta país = Chile com contagem");
+      },
+    },
+    {
+      nome: "log de eventos é privado: GET /eventos sem login não devolve nada",
+      rota: "GET /eventos",
+      async executar(ok) {
+        const r = await get("/eventos?select=id&limit=1");
+        ok(negado(r) || (r.status === 200 && r.json.length === 0), `status ${r.status}`);
+      },
+    }
   ];
 }
 

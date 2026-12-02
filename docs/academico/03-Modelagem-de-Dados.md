@@ -172,3 +172,8 @@ erDiagram
 | `criar_promocao`, `encerrar_promocao`, `encerrar_promocoes_vencidas` | matriz / filial / servidor | Lote promocional com encerramento automático |
 | `incluir_produto_na_rede` | matriz | Cria o saldo do produto em todas as filiais |
 | `pode_na_loja`, `eh_matriz`, `eh_membro` | usadas pela RLS | Respondem se o usuário logado pode agir naquela loja |
+
+## Modelo documental (NoSQL)
+
+Além do modelo relacional acima, duas partes do domínio são guardadas como **documentos JSON (JSONB)**: a **ficha técnica** de cada produto (`produtos.ficha`, com campos próprios de cada categoria) e o **log de eventos dos pedidos** (`eventos.documento`). A seleção do modelo, a modelagem dos documentos, a implementação e as evidências estão em [`docs/nosql`](../nosql/README.md).
+

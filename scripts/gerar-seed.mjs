@@ -58,5 +58,14 @@ for (const pr of dados.promocoes ?? []) {
   );
 }
 
+// Fichas documentais (JSONB) por produto e esquema de exibição por categoria — ver migração 000011
+const docs = JSON.parse(readFileSync(new URL("../supabase/fichas.json", import.meta.url), "utf8"));
+for (const [cat, esquema] of Object.entries(docs.esquemas)) {
+  out.push(`update categorias set esquema_ficha = ${q(JSON.stringify(esquema))}::jsonb where tenant_id = ${q(tid)} and slug = ${q(cat)};`);
+}
+for (const [slug, ficha] of Object.entries(docs.fichas)) {
+  out.push(`update produtos set ficha = ${q(JSON.stringify(ficha))}::jsonb where tenant_id = ${q(tid)} and slug = ${q(slug)};`);
+}
+
 writeFileSync(new URL("../supabase/seed.sql", import.meta.url), out.join("\n") + "\n");
 console.log(`seed.sql: ${lojas.length} lojas, ${dados.categorias.length} categorias, ${dados.produtos.length} produtos`);

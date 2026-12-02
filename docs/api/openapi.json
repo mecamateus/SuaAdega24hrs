@@ -28,6 +28,10 @@
     {
       "name": "Gestão",
       "description": "Somente equipe autenticada"
+    },
+    {
+      "name": "Documental (NoSQL)",
+      "description": "Modelo de documentos em JSONB: ficha flexível de cada produto (campos próprios por categoria), facetas e log de eventos dos pedidos. Ver docs/nosql."
     }
   ],
   "paths": {
@@ -283,6 +287,168 @@
           }
         }
       }
+    },
+    "/rpc/produtos_por_ficha": {
+      "post": {
+        "tags": [
+          "Documental (NoSQL)"
+        ],
+        "summary": "Busca produtos pelo conteúdo da ficha (documento @> filtro, índice GIN)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "p_tenant",
+                  "p_filtro"
+                ],
+                "properties": {
+                  "p_tenant": {
+                    "type": "string",
+                    "example": "loja-modelo"
+                  },
+                  "p_filtro": {
+                    "$ref": "#/components/schemas/Ficha"
+                  },
+                  "p_categoria": {
+                    "type": "string",
+                    "example": "vinhos"
+                  }
+                }
+              },
+              "example": {
+                "p_tenant": "loja-modelo",
+                "p_filtro": {
+                  "uvas": [
+                    "Malbec"
+                  ]
+                },
+                "p_categoria": "vinhos"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Produtos cuja ficha contém o filtro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string"
+                      },
+                      "nome": {
+                        "type": "string"
+                      },
+                      "preco": {
+                        "type": "number"
+                      },
+                      "ficha": {
+                        "$ref": "#/components/schemas/Ficha"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/rpc/facetas_ficha": {
+      "post": {
+        "tags": [
+          "Documental (NoSQL)"
+        ],
+        "summary": "Agrega os valores de cada campo da ficha numa categoria (listas desenroladas)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "p_tenant",
+                  "p_categoria"
+                ],
+                "properties": {
+                  "p_tenant": {
+                    "type": "string",
+                    "example": "loja-modelo"
+                  },
+                  "p_categoria": {
+                    "type": "string",
+                    "example": "vinhos"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Facetas com contagem e o filtro pronto para /rpc/produtos_por_ficha",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Faceta"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eventos": {
+      "get": {
+        "tags": [
+          "Documental (NoSQL)"
+        ],
+        "summary": "Log de eventos dos pedidos (coleção de documentos, só leitura; RLS por loja)",
+        "security": [
+          {
+            "apikey": [],
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "documento",
+            "in": "query",
+            "description": "Filtro de documento do PostgREST, ex.: cs.{\"canal\":\"site\"} (contém)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Eventos visíveis ao usuário (equipe da loja ou matriz)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Evento"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Negado"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -493,6 +659,71 @@
           "hint": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "Ficha": {
+        "type": "object",
+        "description": "Documento livre da ficha técnica. Os campos variam por categoria (cerveja: estilo, amargor; vinho: uvas, país, doçura; snack: sabor, peso_g...).",
+        "additionalProperties": true,
+        "example": {
+          "tipo": "tinto",
+          "uvas": [
+            "Malbec"
+          ],
+          "pais": "Argentina",
+          "regiao": "Mendoza",
+          "docura": "seco",
+          "harmoniza": [
+            "carnes vermelhas",
+            "churrasco"
+          ]
+        }
+      },
+      "Faceta": {
+        "type": "object",
+        "properties": {
+          "chave": {
+            "type": "string",
+            "example": "pais"
+          },
+          "valor": {
+            "type": "string",
+            "example": "Chile"
+          },
+          "total": {
+            "type": "integer",
+            "example": 8
+          },
+          "filtro": {
+            "$ref": "#/components/schemas/Ficha"
+          }
+        }
+      },
+      "Evento": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "loja_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "pedido.criado",
+              "pedido.status"
+            ]
+          },
+          "documento": {
+            "type": "object",
+            "description": "Retrato do pedido no momento do evento: status, status_anterior, canal, total e itens[]"
+          },
+          "criado_em": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }

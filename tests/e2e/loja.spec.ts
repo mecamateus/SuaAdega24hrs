@@ -28,6 +28,18 @@ test.describe("Loja online", () => {
     await expect(page).toHaveURL(/\/$/);
   });
 
+  test("filtro pela ficha técnica (documento JSONB) e ficha na página do produto", async ({ page }) => {
+    await maior18(page);
+    await page.goto("/categoria/vinhos");
+    await page.getByRole("navigation", { name: "Filtrar pela ficha técnica" }).getByRole("link", { name: /^Argentina/ }).click();
+    await expect(page).toHaveURL(/f=/);
+    await expect(page.getByText("2 produtos")).toBeVisible();
+    await page.getByText("Alamos Malbec 750ml").click();
+    const ficha = page.getByRole("region", { name: "Ficha técnica" });
+    await expect(ficha).toContainText("Malbec");
+    await expect(ficha).toContainText("Mendoza");
+  });
+
   test("o carrinho é separado por filial", async ({ page }) => {
     await maior18(page);
     await page.goto("/f/savassi");

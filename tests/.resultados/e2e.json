@@ -95,12 +95,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9575,
+                  "duration": 8991,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T15:33:31.022Z",
+                  "startTime": "2026-12-02T19:06:06.150Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -110,7 +110,7 @@
           ],
           "id": "882b3d1bb25d2ecfa8d2-06dc16d8e534099d11eb",
           "file": "loja.spec.ts",
-          "line": 114,
+          "line": 126,
           "column": 5
         },
         {
@@ -129,12 +129,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 955,
+                  "duration": 893,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T15:33:40.630Z",
+                  "startTime": "2026-12-02T19:06:15.168Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -144,7 +144,7 @@
           ],
           "id": "882b3d1bb25d2ecfa8d2-9613388d1c471e9cce16",
           "file": "loja.spec.ts",
-          "line": 129,
+          "line": 141,
           "column": 5
         },
         {
@@ -163,12 +163,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 975,
+                  "duration": 831,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T15:33:41.621Z",
+                  "startTime": "2026-12-02T19:06:16.101Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -178,7 +178,7 @@
           ],
           "id": "882b3d1bb25d2ecfa8d2-8b8e217de69b09971c30",
           "file": "loja.spec.ts",
-          "line": 138,
+          "line": 150,
           "column": 5
         }
       ],
@@ -205,12 +205,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1821,
+                      "duration": 1644,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:11.861Z",
+                      "startTime": "2026-12-02T19:05:47.810Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -239,12 +239,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2060,
+                      "duration": 1550,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:14.234Z",
+                      "startTime": "2026-12-02T19:05:49.688Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -255,6 +255,40 @@
               "id": "882b3d1bb25d2ecfa8d2-20829bbe3b7a8cf4b803",
               "file": "loja.spec.ts",
               "line": 20,
+              "column": 7
+            },
+            {
+              "title": "filtro pela ficha técnica (documento JSONB) e ficha na página do produto",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T19:05:51.264Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "882b3d1bb25d2ecfa8d2-cc35c7fd7ebcdb522b67",
+              "file": "loja.spec.ts",
+              "line": 31,
               "column": 7
             },
             {
@@ -273,12 +307,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2430,
+                      "duration": 2125,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:16.312Z",
+                      "startTime": "2026-12-02T19:05:52.897Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -288,7 +322,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-7c94868d8c88c30af6d6",
               "file": "loja.spec.ts",
-              "line": 31,
+              "line": 43,
               "column": 7
             },
             {
@@ -307,12 +341,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3511,
+                      "duration": 3086,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:18.752Z",
+                      "startTime": "2026-12-02T19:05:55.032Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -322,7 +356,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-3c461356d04287dbb9d8",
               "file": "loja.spec.ts",
-              "line": 42,
+              "line": 54,
               "column": 7
             }
           ]
@@ -330,7 +364,7 @@
         {
           "title": "Área da empresa",
           "file": "loja.spec.ts",
-          "line": 66,
+          "line": 78,
           "column": 6,
           "specs": [
             {
@@ -349,12 +383,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1401,
+                      "duration": 1112,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:22.276Z",
+                      "startTime": "2026-12-02T19:05:58.137Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -364,7 +398,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-1f3a575bf3c81531d814",
               "file": "loja.spec.ts",
-              "line": 67,
+              "line": 79,
               "column": 7
             },
             {
@@ -383,12 +417,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2982,
+                      "duration": 2660,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:23.700Z",
+                      "startTime": "2026-12-02T19:05:59.255Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -398,7 +432,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-d24f7aca0d22a41ef98a",
               "file": "loja.spec.ts",
-              "line": 74,
+              "line": 86,
               "column": 7
             },
             {
@@ -417,12 +451,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1209,
+                      "duration": 1344,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:26.693Z",
+                      "startTime": "2026-12-02T19:06:01.923Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -432,7 +466,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-c5f2cf33a77227d8b963",
               "file": "loja.spec.ts",
-              "line": 90,
+              "line": 102,
               "column": 7
             },
             {
@@ -451,12 +485,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1937,
+                      "duration": 1623,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:27.932Z",
+                      "startTime": "2026-12-02T19:06:03.312Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -466,7 +500,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-03099a48672e4e35897f",
               "file": "loja.spec.ts",
-              "line": 96,
+              "line": 108,
               "column": 7
             },
             {
@@ -485,12 +519,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1053,
+                      "duration": 1156,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-29T15:33:29.926Z",
+                      "startTime": "2026-12-02T19:06:04.977Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -500,7 +534,7 @@
               ],
               "id": "882b3d1bb25d2ecfa8d2-132596fca978585b2e9b",
               "file": "loja.spec.ts",
-              "line": 106,
+              "line": 118,
               "column": 7
             }
           ]
@@ -510,9 +544,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T15:33:10.603Z",
-    "duration": 32247.489,
-    "expected": 12,
+    "startTime": "2026-12-02T19:05:46.571Z",
+    "duration": 30600.548000000003,
+    "expected": 13,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
