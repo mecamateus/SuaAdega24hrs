@@ -45,7 +45,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "android:apk": "expo prebuild -p android --clean && cd android && ./gradlew assembleRelease"
+    "android:apk": "expo prebuild -p android --clean && cd android && ./gradlew assembleRelease",
+    "web:site": "expo export --platform web --output-dir ../public/app-movel && cp ../docs/mobile/celular.html ../public/app-movel/celular.html"
   },
   "private": true
 }

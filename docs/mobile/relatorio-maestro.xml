@@ -1,27 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <testsuites>
-  <testsuite name="Test Suite" device="test" tests="5" failures="0" time="105.185" timestamp="2026-12-02T21:13:14">
-    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="37.974" timestamp="2026-12-02T21:13:14" status="SUCCESS">
+  <testsuite name="Test Suite" device="test" tests="5" failures="0" time="110.598" timestamp="2026-12-02T21:39:51">
+    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="41.043" timestamp="2026-12-02T21:39:51" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="15.247" timestamp="2026-12-02T21:13:52" status="SUCCESS">
+    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="17.45" timestamp="2026-12-02T21:40:33" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="14.836" timestamp="2026-12-02T21:14:07" status="SUCCESS">
+    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="15.026" timestamp="2026-12-02T21:40:50" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="25.86" timestamp="2026-12-02T21:14:22" status="SUCCESS">
+    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="26.09" timestamp="2026-12-02T21:41:05" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="11.235" timestamp="2026-12-02T21:14:48" status="SUCCESS">
+    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="10.941" timestamp="2026-12-02T21:41:31" status="SUCCESS">
       <properties>
         <property name="tags" value="equipe"/>
       </properties>

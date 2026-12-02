@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "upload.wikimedia.org", pathname: "/wikipedia/commons/**" },
     ],
   },
+  // app mobile (versão web do Expo, em public/app-movel): rotas internas caem no index.html do app
+  async rewrites() {
+    return { beforeFiles: [], afterFiles: [], fallback: [{ source: "/app-movel/:caminho*", destination: "/app-movel/index.html" }] };
+  },
   turbopack: {
     rules: {
       "*.css": {
