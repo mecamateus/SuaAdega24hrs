@@ -60,8 +60,9 @@ export function ProvedorLoja({ children }: { children: React.ReactNode }) {
       vivo = false;
     };
   }, [filial]);
-  const carregando = !!filial && catalogo?.lojaId !== filial.id;
-  const produtos = catalogo?.lojaId === filial?.id ? catalogo.produtos : (catalogo?.produtos ?? []);
+  const carregando = !filial || !catalogo || catalogo.lojaId !== filial.id;
+  // enquanto troca de filial, mantém a lista anterior na tela até a nova chegar
+  const produtos = catalogo?.produtos ?? [];
 
   const escolherFilial = useCallback((novo: string) => {
     setSlug(novo);

@@ -9,6 +9,7 @@ import { ProvedorCarrinho } from "@/contexto/carrinho";
 import { ProvedorLoja } from "@/contexto/loja";
 import { ProvedorSessao } from "@/contexto/sessao";
 import { VerificacaoIdade } from "@/componentes/verificacao-idade";
+import { TelaDeErro } from "@/componentes/tela-de-erro";
 import { cor } from "@/tema";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -73,4 +74,9 @@ export default function Raiz() {
       </ThemeProvider>
     </SafeAreaProvider>
   );
+}
+
+/** Se uma tela falhar, mostra uma mensagem com "tentar de novo" em vez de fechar o app. */
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Promise<void> }) {
+  return <TelaDeErro mensagem={error.message} tentarDeNovo={retry} />;
 }
