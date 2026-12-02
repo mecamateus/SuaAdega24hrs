@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="5" failures="5" time="123.032" timestamp="2026-12-02T20:11:06">
+    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="35.193" timestamp="2026-12-02T20:11:06" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+      <failure>Assertion is false: "Comprando em.*" is visible</failure>
+    </testcase>
+    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="32.502" timestamp="2026-12-02T20:11:41" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+      <failure>Assertion is false: "Você tem 18 anos ou mais?" is visible</failure>
+    </testcase>
+    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="18.4" timestamp="2026-12-02T20:12:13" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Buscar</failure>
+    </testcase>
+    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="18.364" timestamp="2026-12-02T20:12:32" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Cervejas</failure>
+    </testcase>
+    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="18.531" timestamp="2026-12-02T20:12:50" status="ERROR">
+      <properties>
+        <property name="tags" value="equipe"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Equipe</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
