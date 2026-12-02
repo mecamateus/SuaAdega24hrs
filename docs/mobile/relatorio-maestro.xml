@@ -1,29 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <testsuites>
-  <testsuite name="Test Suite" device="test" tests="5" failures="2" time="130.405" timestamp="2026-12-02T20:50:25">
-    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="39.116" timestamp="2026-12-02T20:50:25" status="ERROR">
-      <properties>
-        <property name="tags" value="cliente"/>
-      </properties>
-      <failure>Assertion is false: "R\$ .*" is visible</failure>
-    </testcase>
-    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="14.496" timestamp="2026-12-02T20:51:04" status="SUCCESS">
+  <testsuite name="Test Suite" device="test" tests="5" failures="0" time="105.185" timestamp="2026-12-02T21:13:14">
+    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="37.974" timestamp="2026-12-02T21:13:14" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="15.752" timestamp="2026-12-02T20:51:19" status="SUCCESS">
+    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="15.247" timestamp="2026-12-02T21:13:52" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="50.151" timestamp="2026-12-02T20:51:34" status="ERROR">
+    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="14.836" timestamp="2026-12-02T21:14:07" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
-      <failure>Element not found: Text matching regex: Carrinho</failure>
     </testcase>
-    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="10.859" timestamp="2026-12-02T20:52:24" status="SUCCESS">
+    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="25.86" timestamp="2026-12-02T21:14:22" status="SUCCESS">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+    </testcase>
+    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="11.235" timestamp="2026-12-02T21:14:48" status="SUCCESS">
       <properties>
         <property name="tags" value="equipe"/>
       </properties>

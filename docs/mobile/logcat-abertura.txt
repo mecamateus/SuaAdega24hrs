@@ -1,6 +1,6 @@
 --------- beginning of main
-I/ExpoModulesCore( 3697): ✅ AppContext was initialized
-I/ExpoModulesCore( 3697): ✅ JSI interop was installed
-I/ExpoModulesCore( 3697): ✅ Expo Modules v2 installed 1 module(s) on globalThis.expo.modules
-I/ExpoModulesCore( 3697): ✅ Constants were exported
-I/ReactNativeJS( 3697): Running "main"
+I/ExpoModulesCore( 3085): ✅ AppContext was initialized
+I/ExpoModulesCore( 3085): ✅ JSI interop was installed
+I/ExpoModulesCore( 3085): ✅ Expo Modules v2 installed 1 module(s) on globalThis.expo.modules
+I/ExpoModulesCore( 3085): ✅ Constants were exported
+I/ReactNativeJS( 3085): Running "main"
