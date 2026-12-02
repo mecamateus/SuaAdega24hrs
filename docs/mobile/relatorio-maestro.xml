@@ -1,30 +1,29 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <testsuites>
-  <testsuite name="Test Suite" device="test" tests="5" failures="3" time="116.176" timestamp="2026-12-02T20:31:58">
-    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="33.799" timestamp="2026-12-02T20:31:58" status="ERROR">
+  <testsuite name="Test Suite" device="test" tests="5" failures="2" time="130.405" timestamp="2026-12-02T20:50:25">
+    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="39.116" timestamp="2026-12-02T20:50:25" status="ERROR">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
-      <failure>Assertion is false: "Comprando em.*" is visible</failure>
+      <failure>Assertion is false: "R\$ .*" is visible</failure>
     </testcase>
-    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="41.031" timestamp="2026-12-02T20:32:32" status="ERROR">
-      <properties>
-        <property name="tags" value="cliente"/>
-      </properties>
-      <failure>Assertion is false: "Heineken.*" is visible</failure>
-    </testcase>
-    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="11.541" timestamp="2026-12-02T20:33:13" status="SUCCESS">
+    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="14.496" timestamp="2026-12-02T20:51:04" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="23.428" timestamp="2026-12-02T20:33:24" status="ERROR">
+    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="15.752" timestamp="2026-12-02T20:51:19" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
-      <failure>Assertion is false: "Heineken.*" is visible</failure>
     </testcase>
-    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="6.339" timestamp="2026-12-02T20:33:48" status="SUCCESS">
+    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="50.151" timestamp="2026-12-02T20:51:34" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Carrinho</failure>
+    </testcase>
+    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="10.859" timestamp="2026-12-02T20:52:24" status="SUCCESS">
       <properties>
         <property name="tags" value="equipe"/>
       </properties>
