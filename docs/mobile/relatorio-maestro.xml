@@ -1,30 +1,42 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <testsuites>
-  <testsuite name="Test Suite" device="test" tests="5" failures="0" time="110.598" timestamp="2026-12-02T21:39:51">
-    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="41.043" timestamp="2026-12-02T21:39:51" status="SUCCESS">
+  <testsuite name="Test Suite" device="test" tests="7" failures="2" time="258.431" timestamp="2026-12-02T22:00:44">
+    <testcase id="Verificação de idade, vitrine, categoria e produto" name="Verificação de idade, vitrine, categoria e produto" classname="Verificação de idade, vitrine, categoria e produto" file=".maestro/01-loja.yaml" time="45.909" timestamp="2026-12-02T22:00:44" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="17.45" timestamp="2026-12-02T21:40:33" status="SUCCESS">
+    <testcase id="Trocar de filial" name="Trocar de filial" classname="Trocar de filial" file=".maestro/02-filial.yaml" time="24.8" timestamp="2026-12-02T22:01:30" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="15.026" timestamp="2026-12-02T21:40:50" status="SUCCESS">
+    <testcase id="Buscar produto" name="Buscar produto" classname="Buscar produto" file=".maestro/03-busca.yaml" time="18.49" timestamp="2026-12-02T22:01:55" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="26.09" timestamp="2026-12-02T21:41:05" status="SUCCESS">
+    <testcase id="Adicionar ao carrinho" name="Adicionar ao carrinho" classname="Adicionar ao carrinho" file=".maestro/04-carrinho.yaml" time="27.782" timestamp="2026-12-02T22:02:14" status="SUCCESS">
       <properties>
         <property name="tags" value="cliente"/>
       </properties>
     </testcase>
-    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="10.941" timestamp="2026-12-02T21:41:31" status="SUCCESS">
+    <testcase id="Tela de acesso da equipe" name="Tela de acesso da equipe" classname="Tela de acesso da equipe" file=".maestro/05-equipe-login.yaml" time="11.872" timestamp="2026-12-02T22:02:41" status="SUCCESS">
       <properties>
         <property name="tags" value="equipe"/>
       </properties>
+    </testcase>
+    <testcase id="Checkout com Pix até o pagamento aprovado" name="Checkout com Pix até o pagamento aprovado" classname="Checkout com Pix até o pagamento aprovado" file=".maestro/06-checkout-pix.yaml" time="88.255" timestamp="2026-12-02T22:02:53" status="ERROR">
+      <properties>
+        <property name="tags" value="cliente, servidor"/>
+      </properties>
+      <failure>Assertion is false: "Pague com Pix" is visible</failure>
+    </testcase>
+    <testcase id="Login por perfil, pedidos e estoque da filial" name="Login por perfil, pedidos e estoque da filial" classname="Login por perfil, pedidos e estoque da filial" file=".maestro/07-equipe-painel.yaml" time="41.265" timestamp="2026-12-02T22:04:22" status="ERROR">
+      <properties>
+        <property name="tags" value="equipe, servidor"/>
+      </properties>
+      <failure>Element not found: Text matching regex: Estoque</failure>
     </testcase>
   </testsuite>
 </testsuites>
